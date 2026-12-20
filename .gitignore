@@ -4,3 +4,11 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Raw elevation sources stay outside git (see scripts/prepare_elevation_data.py)
+*.tif
+*.tiff
+*.laz
+*.las
+*.npz
+*.gpkg

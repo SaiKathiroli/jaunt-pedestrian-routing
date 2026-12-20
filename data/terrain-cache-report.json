@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-20T22:33:53Z",
+  "command": "python scripts/prepare_elevation_data.py terrain",
+  "dem_tiles": [
+    {
+      "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y451_NY_CMPG_2013.tif",
+      "sha256": "212a8b14b1f2b4976c88f8bcd7f54f6b8d12e202856c89e6ffe49f91173d1aaa"
+    },
+    {
+      "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y452_NY_CMPG_2013.tif",
+      "sha256": "5d7d24e5ed9c5d74c856b3e12cb2c264cbd837645a0edbab279715da34950fb8"
+    }
+  ],
+  "sites": [
+    {
+      "site": "brooklyn-bridge",
+      "file": "terrain-cache-brooklyn-bridge.json",
+      "artifact_sha256": "c34208b791a50b83cddedc450e95e2b19d6ac61c8e9f2e776e0f6acc10bec561",
+      "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+      "grid_spacing_m": 15.0,
+      "buffer_m": 50.0,
+      "native_raster_resolution_m": 1.0,
+      "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+      "rows": 265,
+      "cols": 212,
+      "graph_bounds": {
+        "south": 40.6884201,
+        "west": -74.0144906,
+        "north": 40.7230148,
+        "east": -73.9781354
+      },
+      "cache_bounds": {
+        "south": 40.6879704,
+        "west": -74.0150841,
+        "north": 40.723584,
+        "east": -73.977505
+      },
+      "covered": true,
+      "graph_version_matches": true,
+      "snapshot_matches": true,
+      "no_data_posts": 0,
+      "graph_nodes_without_terrain": 0,
+      "graph_node_count": 15920,
+      "epqs_residuals": [
+        {
+          "record_id": "bb_centre_street",
+          "epqs_m": 11.950000763,
+          "cache_m": 11.982056527831482,
+          "residual_m": 0.032
+        },
+        {
+          "record_id": "bb_pearl_crossing",
+          "epqs_m": 7.210002422,
+          "cache_m": 7.16593025632155,
+          "residual_m": -0.044
+        },
+        {
+          "record_id": "bb_midspan",
+          "epqs_m": -1.620000005,
+          "cache_m": -1.6199999999999999,
+          "residual_m": 0.0
+        },
+        {
+          "record_id": "bb_dumbo_street",
+          "epqs_m": 16.450016022,
+          "cache_m": 16.870634857927413,
+          "residual_m": 0.421
+        },
+        {
+          "record_id": "bb_dumbo_deck",
+          "epqs_m": 20.740076065,
+          "cache_m": 20.247950406397447,
+          "residual_m": -0.492
+        },
+        {
+          "record_id": "bb_tillary_street",
+          "epqs_m": 18.910041809,
+          "cache_m": 19.11715017549725,
+          "residual_m": 0.207
+        },
+        {
+          "record_id": "bb_tillary_landing",
+          "epqs_m": 18.68003273,
+          "cache_m": 18.708940746338257,
+          "residual_m": 0.029
+        }
+      ],
+      "max_abs_residual_m": 0.492,
+      "mean_abs_residual_m": 0.175
+    },
+    {
+      "site": "high-line",
+      "file": "terrain-cache-high-line.json",
+      "artifact_sha256": "e2de6e41b4d1510ecbac69922d98be6e4ed89de2dede2a9710606484254c4afa",
+      "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+      "grid_spacing_m": 15.0,
+      "buffer_m": 50.0,
+      "native_raster_resolution_m": 1.0,
+      "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+      "rows": 405,
+      "cols": 315,
+      "graph_bounds": {
+        "south": 40.7178746,
+        "west": -74.0419015,
+        "north": 40.7714552,
+        "east": -73.9872076
+      },
+      "cache_bounds": {
+        "south": 40.7174249,
+        "west": -74.042495,
+        "north": 40.7719245,
+        "east": -73.9865716
+      },
+      "covered": true,
+      "graph_version_matches": true,
+      "snapshot_matches": true,
+      "no_data_posts": 29243,
+      "graph_nodes_without_terrain": 0,
+      "graph_node_count": 6737,
+      "epqs_residuals": [
+        {
+          "record_id": "hl_gansevoort_street",
+          "epqs_m": 3.107013226,
+          "cache_m": 3.1657460826250454,
+          "residual_m": 0.059
+        },
+        {
+          "record_id": "hl_w19_crossing",
+          "epqs_m": 2.184096336,
+          "cache_m": 1.7142895792211128,
+          "residual_m": -0.47
+        },
+        {
+          "record_id": "hl_w23_crossing",
+          "epqs_m": 3.02001214,
+          "cache_m": 2.8643636873693996,
+          "residual_m": -0.156
+        },
+        {
+          "record_id": "hl_w30_crossing",
+          "epqs_m": 4.260003567,
+          "cache_m": 4.344433612514676,
+          "residual_m": 0.084
+        },
+        {
+          "record_id": "hl_w34_street",
+          "epqs_m": 5.174028873,
+          "cache_m": 5.153669884221445,
+          "residual_m": -0.02
+        }
+      ],
+      "max_abs_residual_m": 0.47,
+      "mean_abs_residual_m": 0.158
+    }
+  ]
+}
