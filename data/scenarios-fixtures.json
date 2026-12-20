@@ -1,0 +1,838 @@
+{
+  "schema_version": "1.0",
+  "osm_snapshots": {
+    "high-line": {
+      "osm_base_timestamp": "2026-12-19T21:20:56Z",
+      "sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd"
+    },
+    "brooklyn-bridge": {
+      "osm_base_timestamp": "2026-12-20T13:47:58Z",
+      "sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015"
+    }
+  },
+  "bridge_forbidden_way_inventory": {
+    "file": "data/audit-brooklyn-bridge.json",
+    "corridor_keys": [
+      "roadway",
+      "bike_only"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "site": "high-line",
+      "title": "Walk the High Line from Gansevoort to West 23rd Street",
+      "description": "Start and finish on the deck to test continuous elevated travel through Chelsea Market.",
+      "requirements": [
+        "continuous_elevated_walk"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7398395,
+          "lon": -74.0081812
+        },
+        "destination": {
+          "lat": 40.7481564,
+          "lon": -74.0045028
+        },
+        "origin_level": "elevated",
+        "destination_level": "elevated",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "High Line deck at Gansevoort",
+          "kind": "osm_node",
+          "node_id": 2823299571,
+          "way_id": 277885764,
+          "lat": 40.7398395,
+          "lon": -74.0081812
+        },
+        "destination": {
+          "label": "High Line deck near the West 23rd Street stairs",
+          "kind": "osm_node",
+          "node_id": 2823833543,
+          "way_id": 350563861,
+          "lat": 40.7481564,
+          "lon": -74.0045028
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "elevated",
+            "elevated"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "value": [
+            900,
+            1200
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "deck_distance_fraction",
+          "operator": "gte",
+          "value": 0.95
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "value": 0
+        },
+        {
+          "stage": "M3",
+          "arm": "elevation_aware",
+          "metric": "w19_elevation_m",
+          "operator": "between_inclusive",
+          "value": [
+            10.8,
+            11.8
+          ]
+        },
+        {
+          "stage": "M3",
+          "arm": "baseline",
+          "metric": "w19_terrain_elevation_m",
+          "operator": "between_inclusive",
+          "value": [
+            1.7,
+            2.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2A",
+      "site": "high-line",
+      "title": "Enter the High Line from the West 19th Street overlap",
+      "description": "Snap to the street at the overlap, then reach the West 28th Street deck through an audited access point.",
+      "requirements": [
+        "mid_route_access",
+        "stacked_endpoint_snap"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "lat": 40.7510085,
+          "lon": -74.0025103
+        },
+        "origin_level": "ground",
+        "destination_level": "elevated",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "West 19th Street projected deck and street crossing",
+          "kind": "projected_crossing",
+          "deck_way_id": 350563861,
+          "street_way_id": 22914182,
+          "ground_witness_way_id": 1111964125,
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "label": "High Line deck at the West 28th Street stair landing",
+          "kind": "osm_node",
+          "node_id": 2823833569,
+          "way_id": 558490192,
+          "lat": 40.7510085,
+          "lon": -74.0025103
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "elevated"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "origin_vertical_ambiguity",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "gte",
+          "value": 1
+        },
+        {
+          "stage": "M4",
+          "arm": "elevation_aware",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "value": [
+            "vertical_entry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2B",
+      "site": "high-line",
+      "title": "Compare the High Line with the parallel street route",
+      "description": "Keep identical ground endpoint selections and vary only the elevation-aware route preference.",
+      "requirements": [
+        "high_line_vs_street"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "lat": 40.7508332,
+          "lon": -74.0020573
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "elevated_vs_street"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "West 19th Street projected deck and street crossing",
+          "kind": "projected_crossing",
+          "deck_way_id": 350563861,
+          "street_way_id": 22914182,
+          "ground_witness_way_id": 1111964125,
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "label": "Public sidewalk near West 28th Street and Tenth Avenue",
+          "kind": "osm_node",
+          "node_id": 8262308983,
+          "way_id": 888695639,
+          "lat": 40.7508332,
+          "lon": -74.0020573
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "comparison",
+          "metric": "identical_snaps",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "stage": "M2",
+          "arm": "comparison",
+          "metric": "same_graph_version",
+          "operator": "equals",
+          "value": true
+        },
+        {
+          "stage": "M2",
+          "arm": "elevated",
+          "metric": "deck_distance_fraction",
+          "operator": "gte",
+          "value": 0.4
+        },
+        {
+          "stage": "M2",
+          "arm": "elevated",
+          "metric": "verified_transfer_count",
+          "operator": "gte",
+          "value": 2
+        },
+        {
+          "stage": "M2",
+          "arm": "street",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "value": [
+            "street",
+            "underpass"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "street",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "value": 0
+        },
+        {
+          "stage": "M4",
+          "arm": "elevated",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "value": [
+            "vertical_entry",
+            "vertical_exit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "site": "brooklyn-bridge",
+      "title": "Cross Brooklyn Bridge and descend the DUMBO stairs",
+      "description": "Use the wooden pedestrian span and the audited Washington and Prospect streets stair chain.",
+      "requirements": [
+        "brooklyn_bridge_crossing"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "lat": 40.7006828,
+          "lon": -73.9898262
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "Centre Street sidewalk at the Manhattan entrance",
+          "kind": "osm_node",
+          "node_id": 9368823898,
+          "way_id": 779745482,
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "label": "Washington and Prospect streets at the DUMBO stairs",
+          "kind": "osm_node",
+          "node_id": 9368823924,
+          "way_id": 1153282558,
+          "lat": 40.7006828,
+          "lon": -73.9898262
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "ground"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "value": [
+            375157261,
+            1256165016,
+            1256165018,
+            39513382
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "baseline",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "value": [
+            375157261
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "value": [
+            1600,
+            2200
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "value": 3
+        },
+        {
+          "stage": "M3",
+          "arm": "baseline",
+          "metric": "brooklyn_midspan_terrain_elevation_m",
+          "operator": "between_inclusive",
+          "value": [
+            -2.12,
+            -1.12
+          ]
+        },
+        {
+          "stage": "M3",
+          "arm": "elevation_aware",
+          "metric": "brooklyn_midspan_walking_elevation_m",
+          "operator": "equals",
+          "value": null
+        },
+        {
+          "stage": "M4",
+          "arm": "elevation_aware",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "value": [
+            "vertical_exit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4A",
+      "site": "high-line",
+      "title": "Stay on the sidewalk from West 18th to West 19th Street",
+      "description": "A short walk by the viaduct should remain on the ground under auto preference.",
+      "requirements": [
+        "avoid_unnecessary_elevated_path"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7447695,
+          "lon": -74.0064666
+        },
+        "destination": {
+          "lat": 40.7452412,
+          "lon": -74.0061216
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "West 18th Street and Tenth Avenue sidewalk",
+          "kind": "osm_node",
+          "node_id": 10168486355,
+          "way_id": 1111358097,
+          "lat": 40.7447695,
+          "lon": -74.0064666
+        },
+        "destination": {
+          "label": "West 19th Street and Tenth Avenue sidewalk",
+          "kind": "osm_node",
+          "node_id": 10173035614,
+          "way_id": 1111964125,
+          "lat": 40.7452412,
+          "lon": -74.0061216
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "ground"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "value": [
+            "street",
+            "underpass"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "value": 0
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "value": [
+            45,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4B",
+      "site": "brooklyn-bridge",
+      "title": "Follow ground sidewalks near the Pearl and South Street crossings",
+      "description": "Both endpoints have mapped sidewalks below or beside the Manhattan approach.",
+      "requirements": [
+        "avoid_unnecessary_elevated_path",
+        "bridge_underpass"
+      ],
+      "endpoint": "/api/compare",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7096885,
+          "lon": -74.001344
+        },
+        "destination": {
+          "lat": 40.7083455,
+          "lon": -73.999549
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "Pearl Street sidewalk near the Manhattan underpass",
+          "kind": "osm_node",
+          "node_id": 11033251529,
+          "way_id": 1188167853,
+          "lat": 40.7096885,
+          "lon": -74.001344
+        },
+        "destination": {
+          "label": "Ground sidewalk near the South Street bridge crossing",
+          "kind": "osm_node",
+          "node_id": 11032985357,
+          "way_id": 890862850,
+          "lat": 40.7083455,
+          "lon": -73.999549
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "ground"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "value": [
+            "street",
+            "underpass"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "value": 0
+        },
+        {
+          "stage": "M2",
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "value": [
+            180,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "site": "high-line",
+      "title": "Use a verified elevator and preserve a covered elevated path",
+      "description": "Use the West 14th Street elevator to reach the Chelsea Market deck. Companion graph checks cover missing structure tags and the isolated West 23rd Street elevator.",
+      "requirements": [
+        "incomplete_osm",
+        "point_elevator",
+        "covered_elevated_path"
+      ],
+      "endpoint": "/api/route",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7419342,
+          "lon": -74.0079124
+        },
+        "destination": {
+          "lat": 40.7432546,
+          "lon": -74.0070436
+        },
+        "origin_level": "ground",
+        "destination_level": "elevated",
+        "step_free": true,
+        "mode": "elevation_aware",
+        "preference": "auto"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "West 14th Street sidewalk at the mapped lower elevator approach",
+          "kind": "osm_node",
+          "node_id": 11002480618,
+          "way_id": 1054120756,
+          "lat": 40.7419342,
+          "lon": -74.0079124
+        },
+        "destination": {
+          "label": "High Line deck by Chelsea Market passage",
+          "kind": "osm_node",
+          "node_id": 2823833443,
+          "way_id": 277885765,
+          "lat": 40.7432546,
+          "lon": -74.0070436
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "elevated"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "traversed_source_elevator_node_ids",
+          "operator": "contains_all",
+          "value": [
+            2823300832
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "value": 0
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "traversed_osm_way_ids",
+          "operator": "intersects",
+          "value": [
+            277885765,
+            277951750
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "covered_passage_class",
+          "operator": "equals",
+          "value": "elevated-path"
+        },
+        {
+          "stage": "M3",
+          "arm": "route",
+          "metric": "elevator_grade_pct",
+          "operator": "equals",
+          "value": null
+        },
+        {
+          "stage": "M4",
+          "arm": "route",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "value": [
+            "vertical_entry"
+          ]
+        },
+        {
+          "stage": "M4",
+          "arm": "route",
+          "metric": "vertical_entry_action",
+          "operator": "equals",
+          "value": "elevator"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "site": "brooklyn-bridge",
+      "title": "Cross Brooklyn Bridge step-free to Tillary and Adams",
+      "description": "Use the promenade and the reviewed crosswalk and landing at the step-free Brooklyn approach.",
+      "requirements": [
+        "step_free_bridge_crossing"
+      ],
+      "endpoint": "/api/route",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "lat": 40.6963927,
+          "lon": -73.9890042
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": true,
+        "mode": "elevation_aware",
+        "preference": "auto"
+      },
+      "witnesses": {
+        "origin": {
+          "label": "Centre Street sidewalk at the Manhattan entrance",
+          "kind": "osm_node",
+          "node_id": 9368823898,
+          "way_id": 779745482,
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "label": "Tillary and Adams streets, marked crossing at flush kerb",
+          "kind": "osm_node",
+          "node_id": 9368823921,
+          "way_id": 607096788,
+          "lat": 40.6963927,
+          "lon": -73.9890042
+        }
+      },
+      "checks": [
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "value": [
+            "ground",
+            "ground"
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "value": [
+            375157261,
+            607096788,
+            1154283454
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "value": [
+            2100,
+            2700
+          ]
+        },
+        {
+          "stage": "M2",
+          "arm": "route",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "graph_regressions": [
+    {
+      "id": "S5-covered",
+      "site": "high-line",
+      "reviewed_osm_way_ids": [
+        277885765,
+        277945776,
+        277951750
+      ],
+      "check": "All reviewed covered deck ways classify as elevated-path."
+    },
+    {
+      "id": "S5-isolated-lift",
+      "site": "high-line",
+      "osm_node_id": 5208498560,
+      "expected_incident_osm_ways": 0,
+      "expected_transfer_edges": 0,
+      "check": "The isolated West 23rd Street lift creates no vertical transfer."
+    },
+    {
+      "id": "S5-connected-lift",
+      "site": "high-line",
+      "osm_node_id": 2823300832,
+      "landing_osm_way_ids": [
+        1184565792,
+        277885775
+      ],
+      "expected_landing_states": 2,
+      "expected_horizontal_length_m": 0,
+      "check": "West 14th Street has distinct landing states and an explicit verified transfer. No implicit adjacency may bypass it."
+    },
+    {
+      "id": "S5-unresolved-spur",
+      "site": "high-line",
+      "osm_way_id": 1021760834,
+      "expected_raw_layer": null,
+      "check": "Keep the unresolved West 34th Street spur from becoming a verified transfer or confirmed deck solely through propagation."
+    },
+    {
+      "id": "S5-controlled-tag-omission",
+      "site": "high-line",
+      "osm_way_id": 1077054295,
+      "remove_tags_from_test_copy": [
+        "layer",
+        "bridge"
+      ],
+      "neighbor_osm_way_ids": [
+        277945777,
+        277945775
+      ],
+      "expected_surface_kind": "elevated",
+      "check": "Rebuild from a test-only omission and recover elevated continuity from corroborated deck neighbors without adding any junction. Verify that defaulting the omission to ground would fail this check."
+    }
+  ]
+}
