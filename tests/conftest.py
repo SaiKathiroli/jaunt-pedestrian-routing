@@ -6,8 +6,24 @@ import pytest
 from app.graph import build_graph_from_dataset, import_osm_extract
 from app.graph.evidence import load_corridor_evidence
 from app.models import SiteId, load_scenario_fixtures
+from m2_reporting import EVIDENCE, ValidationReporter
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
+
+def pytest_addoption(parser):
+    parser.addoption("--write-m2-validation", action="store_true", help="Regenerate the M2 JSON and Markdown reports")
+
+
+def pytest_configure(config):
+    config.stash[EVIDENCE] = {}
+    if config.getoption("--write-m2-validation"):
+        config.pluginmanager.register(ValidationReporter(config), "m2-validation-reporter")
+
+
+@pytest.fixture(scope="session")
+def m2_evidence(pytestconfig):
+    return pytestconfig.stash[EVIDENCE]
 
 
 @pytest.fixture(scope="session")

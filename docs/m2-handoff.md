@@ -1,4 +1,33 @@
-# Offline terrain input handoff for M3
+# Milestone 2 handoff to M3
+
+The [Milestone 2 validation report](m2-validation-results.md) records the executed route, graph, and terrain checks. The [JSON evidence](../data/m2-validation-results.json) carries the exact inputs and observed metrics. M3 can use these results as regression baselines.
+
+## Routing interfaces
+
+| Interface | M3 use |
+| --- | --- |
+| `load_site_graph(site, data_dir)` and `PedestrianGraph` | Load once at startup. Retain the immutable topology, `GraphMetadata`, `graph_version`, physical connector registry, and disjoint crossing evidence. The parent `DirectedEdge` holds source tags, structure and layer evidence, and the unmodified geometry. |
+| `Router(graphs).route(RouteRequest)` | Consume `RouteResult` with ordered `TraversedEdge` records, original OSM identifiers and directed fractions, sliced geometry, physical length, weighted cost, class, step-free status, and connector ID. Use the parent edge by `edge_id` for covered-passage tags and `under_structure_id`. Resolve connector status and landing IDs through the graph registry. |
+| `Router(graphs).compare(CompareRequest)` | Consume named `CompareResult` arms, actual snap diagnostics, shared graph identity, and the internal first-minus-second `diff`. Keep equal paths visible. When implementing HTTP, apply the public [comparison contract](architecture.md#43-comparisons), including its second-minus-first distance field and per-arm failure envelopes. |
+| `SnapResult` and `TraversalDiagnostics` | Preserve the selected edge, fraction, projected coordinate, ambiguity, ordered source ways, physical transfer count, verified connectors, and unresolved notes. Use the route fractions to place profiles and cues along the exact walked geometry. |
+| `OfflineTerrainStore` | Load checked site caches during startup. Pair bare-earth lookup with separate walking-surface observations. Keep source, datum, resolution, confidence, and unknown values visible. |
+
+A `no_snap` result carries the endpoint and level intent in its diagnostics. A `no_path` result preserves successful snaps with empty route geometry. An `outside_coverage` result means the endpoint pair is outside the selected graph's coverage. See the [HTTP error contract](architecture.md#44-scenarios-health-and-errors) when wiring these statuses to responses.
+
+## Capability and next use
+
+| Capability | M1 evidence | M2 result | M3 work |
+| --- | --- | --- | --- |
+| Geographic data and topology | Pinned OSM snapshots and audited crossings | Deterministic graph and projected index, with 42 audited disjoint crossings preserved | Load and expose versioned data at service startup |
+| Vertical access | Audited stairs, ramps, and lifts | Verified transfer edges and explicit unresolved access records | Attach defensible connector heights and generate entry and exit cues |
+| Standard and aware routing | ADRs and API design | Two policies on one legal directed graph, with paired comparisons and routed OSM provenance | Serialize routes and comparisons and attach the respective ground or walking-surface profile |
+| Elevation | Sample evidence and source methods | Offline data contract, terrain lookups, and explicit nulls | Prepare graph-bound terrain caches and reconstruct structurally supported deck profiles |
+| Validation | Eight pinned fixture records and graph witnesses | Executable M2 acceptance and separate deferred assertions | Enable each later assertion when its capability is implemented |
+| Audio and HTTP | Navigation and public API contracts | Internal path and diagnostic models ready for consumption | Complete classification and ordered cues, and implement `POST /api/route` and `POST /api/compare` |
+
+For profiles, bind on `graph_version` and sample both models at the same positions along the ordered route. Keep physical run separate from effort cost and preserve null walking heights across unsupported intervals. A point lift can have a vertical delta once supported and still has zero horizontal run and null grade. Use the [classification, profile, and cue rules](architecture.md#3-routing-classification-and-cues) when assembling public responses.
+
+## Offline terrain input
 
 M2‑T03 delivers the terrain input contract and offline reader under M2‑R11 and M2‑D06. The pinned [M1 evidence file](../data/elevation-samples.json) contains twelve observed terrain samples. [The M2‑V11 tests](../tests/test_terrain_input.py) exercise validation, no-data handling, graph bounds, and local lookup.
 
@@ -33,4 +62,55 @@ For these NYC inputs, the reader normalizes provider no-data values at or below 
 
 ## Brooklyn Bridge walking-surface risk
 
-The M1 `bb_midspan` witness at OSM node `1390643953` reports −1.620000005 m of bare-earth terrain and an unknown walking-surface elevation. M3 needs datum-compatible height controls for both approaches and the interior crest before presenting the bridge climb and descent as an elevation profile. Candidate evidence includes survey or structural drawings that identify the walking deck, or filtered LiDAR returns corroborated against the promenade geometry. Use the [M1 structural elevation methodology](elevation-methodology.md) for the High Line, bridge, and connector cases.
+The M1 `bb_midspan` witness at OSM node `1390643953` reports `-1.620000005` m of bare-earth terrain and an unknown walking-surface elevation. M3 needs datum-compatible height controls for both approaches and the interior crest before presenting the bridge climb and descent as an elevation profile. Candidate evidence includes survey or structural drawings that identify the walking deck, or filtered LiDAR returns corroborated against the promenade geometry. Use the [M1 structural elevation methodology](elevation-methodology.md) for the High Line, bridge, and connector cases.
+
+## Open risks and follow-up
+
+| Priority | Evidence and impact | Follow-up |
+| --- | --- | --- |
+| High | The Brooklyn Bridge midspan walking-surface height is unknown. The final bridge profile needs source-backed coverage of the climb, crest, and descent. | Acquire walking-deck controls in a compatible datum, document uncertainty, and verify profiles on S3 and S6. |
+| Medium | The West 28th Street stairs join a mapped carriageway at the lower endpoint. The separately mapped sidewalk shares no junction there. The accepted S2B elevated route uses West 18th Street and West 26th Street. The audit recorded a temporary closure notice for West 26th Street. | Name the routed facilities in cues. Keep the West 28th Street connector unresolved and make the static availability caveat visible. |
+| Medium | The M1 and M2 personal viva checks remain pending. The automated technical gates are tracked separately in the validation report. | Complete the personal checks before final technical review. |
+| Continuing | The isolated West 23rd Street lift and West 34th Street spur have no verified transfer. The West 14th Street elevator is mapped with two landings and its current operating status is unverified. | Preserve connectivity and availability distinctions in the HTTP response and UI. |
+
+## Milestone 2 completion tracker
+
+The [technical exit gates](m2-validation-results.md#technical-exit-gates) record the executable evidence behind the checked items.
+
+- [x] Reviewed M1 architecture, ADRs, and fixture schema.
+- [x] Verified the project scaffold and typed records.
+- [x] Verified both pinned dataset snapshots.
+- [x] Verified pedestrian access filtering.
+- [x] Preserved disjoint audited crossings.
+- [x] Modeled mapped stairs, ramps, and resolved lifts.
+- [x] Preserved unresolved elevator and spur evidence.
+- [x] Verified covered passages and controlled tag omission.
+- [x] Verified the spatial index and level-aware snapping.
+- [x] Verified the fair standard 2D baseline.
+- [x] Verified elevation-aware cost and preferences.
+- [x] Verified step-free routing constraints.
+- [x] Verified ordered paths, exact geometry, and provenance.
+- [x] Verified non-preset routes and failure cases.
+- [x] Verified the offline terrain input interface.
+- [x] Executed M2 assertions for all eight fixtures.
+- [x] Verified independent graph regressions and route invariants.
+- [x] Recorded validation evidence and open risks.
+- [x] Documented and checked the M3 handoff contract.
+- [ ] Personal M2 Exit Viva completed by the developer.
+
+## M2 Exit Viva
+
+| # | Question | Evidence to cite in your answer |
+| --- | --- | --- |
+| 1 | How does a pinned OSM extract become a routable pedestrian graph? | Manifest verification, preserved node and way IDs, directed legal edges, and indexed metric geometry. |
+| 2 | Why are nearby lines or nodes insufficient to form a junction? | The West 19th Street deck and road overlap in projection and have disjoint OSM node IDs. |
+| 3 | How do you represent a point elevator? | Two physical landing states, directed transfer edges, zero horizontal distance, and a positive route cost. |
+| 4 | Why is West 14th Street routable through the lift while West 23rd Street remains unresolved? | The first has both mapped approaches. The second has zero incident OSM ways. |
+| 5 | How do missing bridge or layer tags get recovered? | Corroborated elevated neighbors or an audited passage, a retained inference reason, and unchanged topology. |
+| 6 | What happens when an endpoint falls inside a long edge? | Projection, mode and level ranking, ambiguity diagnostics, and the query-local directed fraction overlay. |
+| 7 | What makes the standard baseline fair? | The same graph, access rules, and one-way topology, with horizontal snapping and distance-based cost plus a small lift charge. |
+| 8 | How do preferences shape the route? | Soft costs change traversal after eligibility checks. The S2B preference arms share both snaps. |
+| 9 | What does a step-free result guarantee about accessibility? | The modeled path excludes blocked or unresolved links. Discuss uptime, closures, kerbs, widths, and missing measured grades separately. |
+| 10 | How do distance and generalized cost differ? | One sums walked horizontal geometry. The other is the objective in equivalent metres, including class weights and transfer effort. |
+| 11 | What shows the solver works beyond the presets? | Non-preset and reversed routes, exact source edge provenance, a controlled no-path case, tampered-data rejection, and offline execution. |
+| 12 | Which M2 outputs does M3 directly consume? | The versioned graph, ordered route and comparison traces, navigation-relevant diagnostics, and the offline terrain interface. |

@@ -1,2 +1,4 @@
 # Preserve the snapshot bytes covered by data/manifest.json.
 data/*.osm -text
+# JSON provenance includes byte hashes of the audits, fixtures, and terrain evidence.
+data/*.json text eol=lf

@@ -1,0 +1,3095 @@
+{
+  "schema_version": "1.0",
+  "run_timestamp_utc": "2026-12-20T21:35:20+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytest": "8.3.4",
+    "shapely": "2.0.6",
+    "networkx": "3.4.2",
+    "pydantic": "2.9.2"
+  },
+  "technical_exit": "pass",
+  "personal_viva": "pending",
+  "pytest_outcomes": {
+    "passed": 114
+  },
+  "builder_rules_versions": [
+    "m2-t04-v1:continuity=1"
+  ],
+  "assertion_summary": {
+    "pass": 35,
+    "fail": 0,
+    "deferred_future_milestone": 10
+  },
+  "deferred_assertion_counts": {
+    "M3": 5,
+    "M4": 5
+  },
+  "common_invariants_summary": {
+    "arms_evaluated": 14,
+    "passed": 140,
+    "failed": 0,
+    "illegal_transfers": 0,
+    "forbidden_way_uses": 0,
+    "unsupported_crossing_transitions": 0
+  },
+  "robustness_checks": [
+    {
+      "check": "Broken dataset checksum",
+      "status": "pass",
+      "test_selectors": [
+        "test_import.py::test_tamper_check_runs_before_xml_parse",
+        "test_scenarios.py::test_preflight_rejects_snapshot_graph_version_and_timestamp_drift"
+      ],
+      "test_outcomes": {
+        "tests/test_import.py::test_tamper_check_runs_before_xml_parse": "passed",
+        "tests/test_scenarios.py::test_preflight_rejects_snapshot_graph_version_and_timestamp_drift": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Disconnected projected crossings",
+      "status": "pass",
+      "test_selectors": [
+        "test_topology.py::test_all_audited_projected_crossings_remain_disjoint"
+      ],
+      "test_outcomes": {
+        "tests/test_topology.py::test_all_audited_projected_crossings_remain_disjoint[high-line-30]": "passed",
+        "tests/test_topology.py::test_all_audited_projected_crossings_remain_disjoint[brooklyn-bridge-12]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Unresolved West 23rd Street elevator",
+      "status": "pass",
+      "test_selectors": [
+        "test_connectors.py::test_isolated_west_23rd_lift_and_unresolved_spur"
+      ],
+      "test_outcomes": {
+        "tests/test_connectors.py::test_isolated_west_23rd_lift_and_unresolved_spur": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "West 14th Street point elevator",
+      "status": "pass",
+      "test_selectors": [
+        "test_connectors.py::test_west_14th_lift_has_two_states_and_no_bypass",
+        "test_costs.py::test_zero_run_lift_is_positive_in_both_modes"
+      ],
+      "test_outcomes": {
+        "tests/test_connectors.py::test_west_14th_lift_has_two_states_and_no_bypass": "passed",
+        "tests/test_costs.py::test_zero_run_lift_is_positive_in_both_modes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Missing structural tags",
+      "status": "pass",
+      "test_selectors": [
+        "test_connectors.py::test_controlled_layer_tag_omission_preserves_topology"
+      ],
+      "test_outcomes": {
+        "tests/test_connectors.py::test_controlled_layer_tag_omission_preserves_topology": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Same-edge partial and coincident endpoints",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_same_edge_interiors_follow_the_actual_direction"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_same_edge_interiors_follow_the_actual_direction[False]": "passed",
+        "tests/test_routing.py::test_same_edge_interiors_follow_the_actual_direction[True]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Reverse direction and one-way detours",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_reversed_one_way_uses_only_a_real_detour"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_reversed_one_way_uses_only_a_real_detour[False]": "passed",
+        "tests/test_routing.py::test_reversed_one_way_uses_only_a_real_detour[True]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Unknown level or out-of-coverage endpoint",
+      "status": "pass",
+      "test_selectors": [
+        "test_snapping.py::test_coverage_and_incompatible_hints_use_existing_status_contract"
+      ],
+      "test_outcomes": {
+        "tests/test_snapping.py::test_coverage_and_incompatible_hints_use_existing_status_contract": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Unreachable endpoint",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_unknown_link_cannot_bridge_two_known_planes"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_unknown_link_cannot_bridge_two_known_planes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Order independence and graph immutability",
+      "status": "pass",
+      "test_selectors": [
+        "test_snapping.py::test_comparison_snap_diagnostics_are_order_independent",
+        "test_topology.py::test_source_segment_provenance_and_immutable_graph"
+      ],
+      "test_outcomes": {
+        "tests/test_snapping.py::test_comparison_snap_diagnostics_are_order_independent": "passed",
+        "tests/test_topology.py::test_source_segment_provenance_and_immutable_graph[high-line]": "passed",
+        "tests/test_topology.py::test_source_segment_provenance_and_immutable_graph[brooklyn-bridge]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Non-preset coordinate pairs",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_non_preset_routes_are_continuous_and_offline"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_non_preset_routes_are_continuous_and_offline": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Identical snaps with differing preferences",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_s2b_preference_changes_route_with_identical_snaps"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_s2b_preference_changes_route_with_identical_snaps": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Offline graph, terrain and routing",
+      "status": "pass",
+      "test_selectors": [
+        "test_scenarios.py::test_full_graph_terrain_and_routing_pipeline_offline"
+      ],
+      "test_outcomes": {
+        "tests/test_scenarios.py::test_full_graph_terrain_and_routing_pipeline_offline": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ],
+  "exit_gates": [
+    {
+      "check": "Project scaffolding",
+      "status": "pass",
+      "test_selectors": [
+        "test_scaffolding.py"
+      ],
+      "test_outcomes": {
+        "tests/test_scaffolding.py::test_core_modules_import_cleanly": "passed",
+        "tests/test_scaffolding.py::test_bounding_box_and_coordinates": "passed",
+        "tests/test_scaffolding.py::test_graph_models_preserve_provenance_and_unknown_elevation": "passed",
+        "tests/test_scaffolding.py::test_graph_version_changes_with_build_inputs": "passed",
+        "tests/test_scaffolding.py::test_route_result_serialization_and_distance_cost_separation": "passed",
+        "tests/test_scaffolding.py::test_default_cost_configuration_matches_architecture": "passed",
+        "tests/test_scaffolding.py::test_pinned_eight_scenarios_fixture_file_validates": "passed",
+        "tests/test_scaffolding.py::test_assertion_operators_validation": "passed",
+        "tests/test_scaffolding.py::test_fixture_loader_reports_missing_files_and_invalid_json": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[origin-bad_value0-latitude|less than]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[endpoint-/api/route-endpoint must match]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[operator-magic_op-operator]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[arm-route-does not exist]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[witnesses-bad_value4-witness coordinate]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[duplicate-S1-duplicate fixture IDs]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[sha256-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-sha256]": "passed",
+        "tests/test_scaffolding.py::test_invalid_fixture_schemas_raise_meaningful_errors[preference-elevated-Extra inputs]": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V01"
+    },
+    {
+      "check": "Pinned data integrity",
+      "status": "pass",
+      "test_selectors": [
+        "test_import.py::test_pinned_extracts_and_deterministic_graphs",
+        "test_import.py::test_tamper_check_runs_before_xml_parse",
+        "test_scenarios.py::test_preflight_rejects_snapshot_graph_version_and_timestamp_drift"
+      ],
+      "test_outcomes": {
+        "tests/test_import.py::test_pinned_extracts_and_deterministic_graphs[high-line-counts0]": "passed",
+        "tests/test_import.py::test_pinned_extracts_and_deterministic_graphs[brooklyn-bridge-counts1]": "passed",
+        "tests/test_import.py::test_tamper_check_runs_before_xml_parse": "passed",
+        "tests/test_scenarios.py::test_preflight_rejects_snapshot_graph_version_and_timestamp_drift": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V02"
+    },
+    {
+      "check": "Legal walking graph",
+      "status": "pass",
+      "test_selectors": [
+        "test_import.py::test_walking_access_and_directions",
+        "test_import.py::test_bridge_corridor_exclusions_keep_promenade_and_shared_crossings"
+      ],
+      "test_outcomes": {
+        "tests/test_import.py::test_walking_access_and_directions[tags0-directions0]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags1-directions1]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags2-directions2]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags3-directions3]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags4-directions4]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags5-directions5]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags6-directions6]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags7-directions7]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags8-directions8]": "passed",
+        "tests/test_import.py::test_walking_access_and_directions[tags9-directions9]": "passed",
+        "tests/test_import.py::test_bridge_corridor_exclusions_keep_promenade_and_shared_crossings": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V03"
+    },
+    {
+      "check": "Vertical topology",
+      "status": "pass",
+      "test_selectors": [
+        "test_topology.py"
+      ],
+      "test_outcomes": {
+        "tests/test_topology.py::test_source_segment_provenance_and_immutable_graph[high-line]": "passed",
+        "tests/test_topology.py::test_source_segment_provenance_and_immutable_graph[brooklyn-bridge]": "passed",
+        "tests/test_topology.py::test_all_audited_projected_crossings_remain_disjoint[high-line-30]": "passed",
+        "tests/test_topology.py::test_all_audited_projected_crossings_remain_disjoint[brooklyn-bridge-12]": "passed",
+        "tests/test_topology.py::test_west_19th_query_returns_distinct_ground_and_deck_hits": "passed",
+        "tests/test_topology.py::test_high_line_main_deck_remains_continuous": "passed",
+        "tests/test_topology.py::test_segment_projection_and_true_stacking": "passed",
+        "tests/test_topology.py::test_duplicate_zero_run_vertices_do_not_invent_connectivity": "passed",
+        "tests/test_topology.py::test_brooklyn_bridge_preserves_both_audited_crossing_traces": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V04"
+    },
+    {
+      "check": "Connector correctness",
+      "status": "pass",
+      "test_selectors": [
+        "test_connectors.py"
+      ],
+      "test_outcomes": {
+        "tests/test_connectors.py::test_west_14th_lift_has_two_states_and_no_bypass": "passed",
+        "tests/test_connectors.py::test_isolated_west_23rd_lift_and_unresolved_spur": "passed",
+        "tests/test_connectors.py::test_gansevoort_area_lift_uses_audited_portals": "passed",
+        "tests/test_connectors.py::test_dumbo_stairs_group_flights_and_tillary_ramp_stays_step_free": "passed",
+        "tests/test_connectors.py::test_west_28th_stairs_stop_at_the_unjoined_mapped_landing": "passed",
+        "tests/test_connectors.py::test_chelsea_market_covered_passages_are_elevated": "passed",
+        "tests/test_connectors.py::test_controlled_layer_tag_omission_preserves_topology": "passed",
+        "tests/test_connectors.py::test_only_a_short_unambiguous_stub_resolves_the_upper_landing[-74.0029--resolved]": "passed",
+        "tests/test_connectors.py::test_only_a_short_unambiguous_stub_resolves_the_upper_landing[-74.0029-<way id=\"14\"><nd ref=\"3\"/><nd ref=\"5\"/><tag k=\"highway\" v=\"residential\"/></way>-unresolved]": "passed",
+        "tests/test_connectors.py::test_only_a_short_unambiguous_stub_resolves_the_upper_landing[-74.0021--unresolved]": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V05"
+    },
+    {
+      "check": "Structural continuity",
+      "status": "pass",
+      "test_selectors": [
+        "test_connectors.py::test_chelsea_market_covered_passages_are_elevated",
+        "test_connectors.py::test_controlled_layer_tag_omission_preserves_topology"
+      ],
+      "test_outcomes": {
+        "tests/test_connectors.py::test_chelsea_market_covered_passages_are_elevated": "passed",
+        "tests/test_connectors.py::test_controlled_layer_tag_omission_preserves_topology": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V06"
+    },
+    {
+      "check": "Endpoint snapping",
+      "status": "pass",
+      "test_selectors": [
+        "test_snapping.py"
+      ],
+      "test_outcomes": {
+        "tests/test_snapping.py::test_west_19th_ground_snap_reports_stacked_candidates": "passed",
+        "tests/test_snapping.py::test_elevated_deck_hints_stay_on_the_deck": "passed",
+        "tests/test_snapping.py::test_interior_snap_has_exact_projected_fraction": "passed",
+        "tests/test_snapping.py::test_fallback_expands_after_required_level_filter": "passed",
+        "tests/test_snapping.py::test_coverage_and_incompatible_hints_use_existing_status_contract": "passed",
+        "tests/test_snapping.py::test_comparison_snap_diagnostics_are_order_independent": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V07"
+    },
+    {
+      "check": "Fair standard 2D baseline",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py::test_bridge_baseline_and_aware_share_audited_dumbo_route",
+        "test_routing.py::test_comparison_reports_when_horizontal_and_level_aware_snaps_differ"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_bridge_baseline_and_aware_share_audited_dumbo_route": "passed",
+        "tests/test_routing.py::test_comparison_reports_when_horizontal_and_level_aware_snaps_differ": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V08"
+    },
+    {
+      "check": "Aware cost and hard constraints",
+      "status": "pass",
+      "test_selectors": [
+        "test_costs.py",
+        "test_routing.py::test_step_free_routing_uses_only_verified_mapped_connectors",
+        "test_routing.py::test_s2b_preference_changes_route_with_identical_snaps"
+      ],
+      "test_outcomes": {
+        "tests/test_costs.py::test_cost_is_finite_for_all_eligible_pinned_edges": "passed",
+        "tests/test_costs.py::test_zero_run_lift_is_positive_in_both_modes": "passed",
+        "tests/test_costs.py::test_three_dumbo_flights_share_one_fallback_allowance[12.0]": "passed",
+        "tests/test_costs.py::test_three_dumbo_flights_share_one_fallback_allowance[45.0]": "passed",
+        "tests/test_costs.py::test_way_step_count_is_distributed_by_length_and_ramp_incline_is_directional": "passed",
+        "tests/test_costs.py::test_preference_changes_only_the_aware_cost": "passed",
+        "tests/test_routing.py::test_step_free_routing_uses_only_verified_mapped_connectors[S5]": "passed",
+        "tests/test_routing.py::test_step_free_routing_uses_only_verified_mapped_connectors[S6]": "passed",
+        "tests/test_routing.py::test_s2b_preference_changes_route_with_identical_snaps": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V09"
+    },
+    {
+      "check": "Reusable route computation",
+      "status": "pass",
+      "test_selectors": [
+        "test_routing.py"
+      ],
+      "test_outcomes": {
+        "tests/test_routing.py::test_bridge_baseline_and_aware_share_audited_dumbo_route": "passed",
+        "tests/test_routing.py::test_s2b_preference_changes_route_with_identical_snaps": "passed",
+        "tests/test_routing.py::test_step_free_routing_uses_only_verified_mapped_connectors[S5]": "passed",
+        "tests/test_routing.py::test_step_free_routing_uses_only_verified_mapped_connectors[S6]": "passed",
+        "tests/test_routing.py::test_same_edge_interiors_follow_the_actual_direction[False]": "passed",
+        "tests/test_routing.py::test_same_edge_interiors_follow_the_actual_direction[True]": "passed",
+        "tests/test_routing.py::test_reversed_one_way_uses_only_a_real_detour[False]": "passed",
+        "tests/test_routing.py::test_reversed_one_way_uses_only_a_real_detour[True]": "passed",
+        "tests/test_routing.py::test_unknown_link_cannot_bridge_two_known_planes": "passed",
+        "tests/test_routing.py::test_comparison_reports_when_horizontal_and_level_aware_snaps_differ": "passed",
+        "tests/test_routing.py::test_non_preset_routes_are_continuous_and_offline": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V10"
+    },
+    {
+      "check": "Terrain input readiness",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_input.py"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_input.py::test_preserved_m1_evidence_is_immutable_and_keeps_original_measurements": "passed",
+        "tests/test_terrain_input.py::test_sample_lookup_respects_site_tolerance_and_ground_surface_separation": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[schema_version-2.0]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[units-feet]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[vertical_datum-]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[coverage_bounds-value3]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[source_identifier-]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[generated_at_utc-0000]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[generated_at_utc-2026-12-20T16:17:33+01:00]": "passed",
+        "tests/test_terrain_input.py::test_invalid_terrain_metadata_rejected[graph_version-None]": "passed",
+        "tests/test_terrain_input.py::test_requires_datum_and_explicit_unknown_elevation": "passed",
+        "tests/test_terrain_input.py::test_bad_numeric_types_rejected[-1000000]": "passed",
+        "tests/test_terrain_input.py::test_bad_numeric_types_rejected[True]": "passed",
+        "tests/test_terrain_input.py::test_bad_numeric_types_rejected[nan]": "passed",
+        "tests/test_terrain_input.py::test_bad_numeric_types_rejected[inf]": "passed",
+        "tests/test_terrain_input.py::test_json_numeric_overflow_cannot_masquerade_as_no_data": "passed",
+        "tests/test_terrain_input.py::test_grid_interpolation_uses_terrain_and_preserves_zero_and_negative": "passed",
+        "tests/test_terrain_input.py::test_grid_nodata_does_not_cross_fill_or_block_unrelated_boundary_posts": "passed",
+        "tests/test_terrain_input.py::test_grid_rejects_incomplete_lattice_and_node_cache_requires_exact_point": "passed",
+        "tests/test_terrain_input.py::test_coverage_uses_pinned_graph_bounds_and_checks_graph_binding": "passed",
+        "tests/test_terrain_input.py::test_terrain_input_and_graph_query_work_with_network_blocked": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V11"
+    },
+    {
+      "check": "Fixture acceptance",
+      "status": "pass",
+      "test_selectors": [
+        "test_scenarios.py"
+      ],
+      "test_outcomes": {
+        "tests/test_scenarios.py::test_independent_graph_regressions": "passed",
+        "tests/test_scenarios.py::test_pinned_scenario_acceptance": "passed",
+        "tests/test_scenarios.py::test_preflight_rejects_snapshot_graph_version_and_timestamp_drift": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[equals-actual0-expected0-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[equals-1.0000009-1.0-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[equals-2.0-2-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[gte-0.4-0.4-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[gte-True-0-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[between_inclusive-1200-expected5-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[between_inclusive-899.999-expected6-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[contains_all-actual7-expected7-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[contains_all-actual8-expected8-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[intersects-actual9-expected9-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[intersects-actual10-expected10-False]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[subset_of-actual11-expected11-True]": "passed",
+        "tests/test_scenarios.py::test_assertion_operators_apply_strict_typed_rules[subset_of-actual12-expected12-False]": "passed",
+        "tests/test_scenarios.py::test_full_graph_terrain_and_routing_pipeline_offline": "passed",
+        "tests/test_scenarios.py::test_m3_handoff_has_routing_terrain_and_risk_contracts": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V12"
+    },
+    {
+      "check": "M3 interface and risk handoff",
+      "status": "pass",
+      "test_selectors": [
+        "test_scenarios.py::test_m3_handoff_has_routing_terrain_and_risk_contracts",
+        "test_scaffolding.py::test_route_result_serialization_and_distance_cost_separation",
+        "test_terrain_input.py::test_coverage_uses_pinned_graph_bounds_and_checks_graph_binding"
+      ],
+      "test_outcomes": {
+        "tests/test_scenarios.py::test_m3_handoff_has_routing_terrain_and_risk_contracts": "passed",
+        "tests/test_scaffolding.py::test_route_result_serialization_and_distance_cost_separation": "passed",
+        "tests/test_terrain_input.py::test_coverage_uses_pinned_graph_bounds_and_checks_graph_binding": "passed"
+      },
+      "missing_test_selectors": [],
+      "id": "M2-V13"
+    }
+  ],
+  "inputs": {
+    "scenarios-fixtures.json": "14d41b4b0f4e73409c8f47c3a24aa89b92d66c61731c922c5c2fe0405ff3ae69",
+    "manifest.json": "8d1ac1e2c54d40442e4f88d419f6b6b1ca0d8229384c681a6f6e4e2dfb644b5c",
+    "elevation-samples.json": "8e27d49dcdc035c274ff127ed40515be9ddb80c7bb7672bded942ef196a537dc"
+  },
+  "sites": {
+    "high-line": {
+      "sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd",
+      "osm_base_timestamp": "2026-12-19T21:20:56+00:00",
+      "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+      "builder_rules_version": "m2-t04-v1:continuity=1",
+      "audit_sha256": "89df45d3f237c2374480255cbc01c577b2ff321c76428be049d8d9c249254e16",
+      "nodes": 6737,
+      "directed_edges": 15885,
+      "disjoint_projected_crossings": 30,
+      "forbidden_bridge_ways": 0
+    },
+    "brooklyn-bridge": {
+      "sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015",
+      "osm_base_timestamp": "2026-12-20T13:47:58+00:00",
+      "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+      "builder_rules_version": "m2-t04-v1:continuity=1",
+      "audit_sha256": "d08adb6430cb6dc189c868bf3febb674e040e629a77b77114a29d444e11904c3",
+      "nodes": 15920,
+      "directed_edges": 35447,
+      "disjoint_projected_crossings": 12,
+      "forbidden_bridge_ways": 63
+    }
+  },
+  "independent_graph_regressions": [
+    {
+      "id": "S5-covered",
+      "site": "high-line",
+      "check": "All reviewed covered deck ways classify as elevated-path.",
+      "expected": [
+        277885765,
+        277945776,
+        277951750
+      ],
+      "actual": [
+        277885765,
+        277945776,
+        277951750
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "S5-isolated-lift",
+      "site": "high-line",
+      "check": "The isolated West 23rd Street lift creates no vertical transfer.",
+      "expected": {
+        "incident_ways": 0,
+        "status": "unresolved",
+        "transfer_edges": 0
+      },
+      "actual": {
+        "incident_ways": 0,
+        "status": "unresolved",
+        "transfer_edges": 0
+      },
+      "status": "pass"
+    },
+    {
+      "id": "S5-connected-lift",
+      "site": "high-line",
+      "check": "West 14th Street has distinct landing states and an explicit verified transfer. No implicit adjacency may bypass it.",
+      "expected": {
+        "status": "resolved",
+        "landing_count": 2,
+        "transfer_count": 2,
+        "bidirectional": true,
+        "distinct_approaches": true,
+        "bypass_edges": 0,
+        "transfer_length_m": 0.0
+      },
+      "actual": {
+        "status": "resolved",
+        "landing_count": 2,
+        "transfer_count": 2,
+        "bidirectional": true,
+        "distinct_approaches": true,
+        "bypass_edges": 0,
+        "transfer_length_m": 0.0
+      },
+      "status": "pass"
+    },
+    {
+      "id": "S5-unresolved-spur",
+      "site": "high-line",
+      "check": "Keep the unresolved West 34th Street spur from becoming a verified transfer or confirmed deck solely through propagation.",
+      "expected": {
+        "source_edges_present": true,
+        "raw_layer": null,
+        "all_unresolved": true,
+        "transfer_edges": 0
+      },
+      "actual": {
+        "source_edges_present": true,
+        "raw_layer": null,
+        "all_unresolved": true,
+        "transfer_edges": 0
+      },
+      "status": "pass"
+    },
+    {
+      "id": "S5-controlled-tag-omission",
+      "site": "high-line",
+      "check": "Rebuild from a test-only omission and recover elevated continuity from corroborated deck neighbors without adding any junction. Verify that defaulting the omission to ground would fail this check.",
+      "expected": {
+        "without_recovery": "ground",
+        "recovered": "elevated",
+        "tags_removed_from_copy": true,
+        "inferred_from_pinned_witnesses": true,
+        "junctions_unchanged": true,
+        "pinned_sha256_unchanged": true
+      },
+      "actual": {
+        "without_recovery": "ground",
+        "recovered": "elevated",
+        "tags_removed_from_copy": true,
+        "inferred_from_pinned_witnesses": true,
+        "junctions_unchanged": true,
+        "pinned_sha256_unchanged": true
+      },
+      "status": "pass"
+    }
+  ],
+  "fixture_results": [
+    {
+      "id": "S1",
+      "site": "high-line",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7398395,
+          "lon": -74.0081812
+        },
+        "destination": {
+          "lat": 40.7481564,
+          "lon": -74.0045028
+        },
+        "origin_level": "elevated",
+        "destination_level": "elevated",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "standard_2d",
+          "preference": null,
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7398395,
+                "lon": -74.0081812
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277885764:0:f",
+              "selected_osm_way_id": "277885764",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7398395,
+                "lon": -74.0081812
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 6.589953004493268,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7481564,
+                "lon": -74.0045028
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277945801:1:f",
+              "selected_osm_way_id": "277945801",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7481564,
+                "lon": -74.0045028
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 19.88530218909446,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            }
+          },
+          "distance_m": 1021.6566120767442,
+          "generalized_cost": 1021.6566120767442,
+          "deck_distance_fraction": 1.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            277885764,
+            1077054297,
+            277885766,
+            277945772,
+            277945775,
+            1077054296,
+            277885758,
+            1077054294,
+            277945776,
+            277951749,
+            277951750,
+            1501251547,
+            350563861
+          ],
+          "traversed_segment_classes": [
+            "elevated-path"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 68,
+          "snapped_surface_kinds": [
+            "elevated",
+            "elevated"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": "elevated-path",
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        },
+        "elevation_aware": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7398395,
+                "lon": -74.0081812
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277885764:0:f",
+              "selected_osm_way_id": "277885764",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7398395,
+                "lon": -74.0081812
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 6.589953004493268,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_elevated_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7481564,
+                "lon": -74.0045028
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277945801:1:f",
+              "selected_osm_way_id": "277945801",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7481564,
+                "lon": -74.0045028
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 19.88530218909446,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_elevated_level_hint"
+            }
+          },
+          "distance_m": 1021.6566120767442,
+          "generalized_cost": 868.4081202652324,
+          "deck_distance_fraction": 1.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            277885764,
+            1077054297,
+            277885766,
+            277945772,
+            277945775,
+            1077054296,
+            277885758,
+            1077054294,
+            277945776,
+            277951749,
+            277951750,
+            1501251547,
+            350563861
+          ],
+          "traversed_segment_classes": [
+            "elevated-path"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 68,
+          "snapped_surface_kinds": [
+            "elevated",
+            "elevated"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": "elevated-path",
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "elevated",
+            "elevated"
+          ],
+          "actual": [
+            "elevated",
+            "elevated"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "expected": [
+            900,
+            1200
+          ],
+          "actual": 1021.6566120767442,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "deck_distance_fraction",
+          "operator": "gte",
+          "expected": 0.95,
+          "actual": 1.0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "w19_elevation_m",
+          "operator": "between_inclusive",
+          "expected": [
+            10.8,
+            11.8
+          ],
+          "actual": null,
+          "milestone": "M3",
+          "status": "deferred_future_milestone",
+          "details": {}
+        },
+        {
+          "arm": "baseline",
+          "metric": "w19_terrain_elevation_m",
+          "operator": "between_inclusive",
+          "expected": [
+            1.7,
+            2.7
+          ],
+          "actual": null,
+          "milestone": "M3",
+          "status": "deferred_future_milestone",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S2A",
+      "site": "high-line",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "lat": 40.7510085,
+          "lon": -74.0025103
+        },
+        "origin_level": "ground",
+        "destination_level": "elevated",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "standard_2d",
+          "preference": null,
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7454371,
+                "lon": -74.0064434
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:22914182:1:f",
+              "selected_osm_way_id": "22914182",
+              "edge_fraction": 0.8031531823878955,
+              "snapped_coord": {
+                "lat": 40.745437091734246,
+                "lon": -74.00644340616361
+              },
+              "horizontal_snap_distance_m": 0.001055630932970519,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.001055630932970519,
+              "nearest_elevated_m": 0.0013696388626357329,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7510085,
+                "lon": -74.0025103
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277945804:1:f",
+              "selected_osm_way_id": "277945804",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7510085,
+                "lon": -74.0025103
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 1.2420637570810174,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            }
+          },
+          "distance_m": 784.1871453333042,
+          "generalized_cost": 784.1871453333042,
+          "deck_distance_fraction": 0.46832672053304475,
+          "verified_transfer_count": 1,
+          "verified_connector_ids": [
+            "high-line:stairs:277945798"
+          ],
+          "stair_osm_way_ids": [
+            277945798,
+            277945800
+          ],
+          "distinct_stair_way_count": 2,
+          "traversed_osm_way_ids": [
+            22914182,
+            1111358096,
+            1111358100,
+            1418250016,
+            1316057292,
+            1418250018,
+            1111358102,
+            1418250010,
+            1316057295,
+            1418250008,
+            1111358104,
+            1418247887,
+            1418247886,
+            1418247885,
+            1202209705,
+            1418247877,
+            1418247878,
+            1111964121,
+            277945798,
+            277945799,
+            277945800,
+            277945801,
+            350563861,
+            1169896439,
+            1169896440,
+            558490192
+          ],
+          "traversed_segment_classes": [
+            "elevated-path",
+            "stairs",
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 51,
+          "snapped_surface_kinds": [
+            "ground",
+            "elevated"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        },
+        "elevation_aware": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7454371,
+                "lon": -74.0064434
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:22914182:1:f",
+              "selected_osm_way_id": "22914182",
+              "edge_fraction": 0.8031531823878955,
+              "snapped_coord": {
+                "lat": 40.745437091734246,
+                "lon": -74.00644340616361
+              },
+              "horizontal_snap_distance_m": 0.001055630932970519,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.001055630932970519,
+              "nearest_elevated_m": 0.0013696388626357329,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7510085,
+                "lon": -74.0025103
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277945804:1:f",
+              "selected_osm_way_id": "277945804",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7510085,
+                "lon": -74.0025103
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 1.2420637570810174,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_elevated_level_hint"
+            }
+          },
+          "distance_m": 784.1871453333042,
+          "generalized_cost": 742.4861506237953,
+          "deck_distance_fraction": 0.46832672053304475,
+          "verified_transfer_count": 1,
+          "verified_connector_ids": [
+            "high-line:stairs:277945798"
+          ],
+          "stair_osm_way_ids": [
+            277945798,
+            277945800
+          ],
+          "distinct_stair_way_count": 2,
+          "traversed_osm_way_ids": [
+            22914182,
+            1111358096,
+            1111358100,
+            1418250016,
+            1316057292,
+            1418250018,
+            1111358102,
+            1418250010,
+            1316057295,
+            1418250008,
+            1111358104,
+            1418247887,
+            1418247886,
+            1418247885,
+            1202209705,
+            1418247877,
+            1418247878,
+            1111964121,
+            277945798,
+            277945799,
+            277945800,
+            277945801,
+            350563861,
+            1169896439,
+            1169896440,
+            558490192
+          ],
+          "traversed_segment_classes": [
+            "elevated-path",
+            "stairs",
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 51,
+          "snapped_surface_kinds": [
+            "ground",
+            "elevated"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": [
+            "Stair effort uses a provisional cost where step counts and heights are unavailable."
+          ]
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "elevated"
+          ],
+          "actual": [
+            "ground",
+            "elevated"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "origin_vertical_ambiguity",
+          "operator": "equals",
+          "expected": true,
+          "actual": true,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "gte",
+          "expected": 1,
+          "actual": 1,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "expected": [
+            "vertical_entry"
+          ],
+          "actual": null,
+          "milestone": "M4",
+          "status": "deferred_future_milestone",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S2B",
+      "site": "high-line",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7454371,
+          "lon": -74.0064434
+        },
+        "destination": {
+          "lat": 40.7508332,
+          "lon": -74.0020573
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "elevated_vs_street"
+      },
+      "arms": {
+        "elevated": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "elevated",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7454371,
+                "lon": -74.0064434
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:22914182:1:f",
+              "selected_osm_way_id": "22914182",
+              "edge_fraction": 0.8031531823878955,
+              "snapped_coord": {
+                "lat": 40.745437091734246,
+                "lon": -74.00644340616361
+              },
+              "horizontal_snap_distance_m": 0.001055630932970519,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.001055630932970519,
+              "nearest_elevated_m": 0.0013696388626357329,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7508332,
+                "lon": -74.0020573
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1427725988:0:f",
+              "selected_osm_way_id": "1427725988",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7508332,
+                "lon": -74.0020573
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 42.828763067147186,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 1021.3381168341856,
+          "generalized_cost": 800.0443043512535,
+          "deck_distance_fraction": 0.6520944476211658,
+          "verified_transfer_count": 2,
+          "verified_connector_ids": [
+            "high-line:stairs:261569305",
+            "high-line:stairs:469001908"
+          ],
+          "stair_osm_way_ids": [
+            277945792,
+            277945788,
+            277945785,
+            469001908
+          ],
+          "distinct_stair_way_count": 4,
+          "traversed_osm_way_ids": [
+            22914182,
+            1111358096,
+            1111358097,
+            1163503048,
+            1163503049,
+            194923794,
+            261569305,
+            277945793,
+            277945792,
+            277945789,
+            277945788,
+            277945786,
+            277945785,
+            277945787,
+            1501251547,
+            350563861,
+            1169896439,
+            1169896440,
+            469001908,
+            888695648,
+            1312941706,
+            1312941708,
+            1427725988
+          ],
+          "traversed_segment_classes": [
+            "elevated-path",
+            "stairs",
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 61,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": [
+            "Stair effort uses a provisional cost where step counts and heights are unavailable."
+          ]
+        },
+        "street": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "street",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7454371,
+                "lon": -74.0064434
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:22914182:1:f",
+              "selected_osm_way_id": "22914182",
+              "edge_fraction": 0.8031531823878955,
+              "snapped_coord": {
+                "lat": 40.745437091734246,
+                "lon": -74.00644340616361
+              },
+              "horizontal_snap_distance_m": 0.001055630932970519,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.001055630932970519,
+              "nearest_elevated_m": 0.0013696388626357329,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7508332,
+                "lon": -74.0020573
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1427725988:0:f",
+              "selected_osm_way_id": "1427725988",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7508332,
+                "lon": -74.0020573
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 42.828763067147186,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 738.5696527563283,
+          "generalized_cost": 738.5696527563283,
+          "deck_distance_fraction": 0.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            22914182,
+            1111358096,
+            1111358100,
+            1418250016,
+            1316057292,
+            1418250018,
+            1111358102,
+            1418250010,
+            1316057295,
+            1418250008,
+            1111358104,
+            1418247887,
+            1418247886,
+            1418247885,
+            1202209705,
+            1418247877,
+            1418247878,
+            1111971937,
+            1571023154,
+            1111935808,
+            1111957726,
+            1312939989,
+            1312941706,
+            1312941708,
+            1427725988
+          ],
+          "traversed_segment_classes": [
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 37,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "comparison",
+          "metric": "identical_snaps",
+          "operator": "equals",
+          "expected": true,
+          "actual": true,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "comparison",
+          "metric": "same_graph_version",
+          "operator": "equals",
+          "expected": true,
+          "actual": true,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevated",
+          "metric": "deck_distance_fraction",
+          "operator": "gte",
+          "expected": 0.4,
+          "actual": 0.6520944476211658,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevated",
+          "metric": "verified_transfer_count",
+          "operator": "gte",
+          "expected": 2,
+          "actual": 2,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "street",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "expected": [
+            "street",
+            "underpass"
+          ],
+          "actual": [
+            "street",
+            "underpass"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "street",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevated",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "expected": [
+            "vertical_entry",
+            "vertical_exit"
+          ],
+          "actual": null,
+          "milestone": "M4",
+          "status": "deferred_future_milestone",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "site": "brooklyn-bridge",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "lat": 40.7006828,
+          "lon": -73.9898262
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+          "mode": "standard_2d",
+          "preference": null,
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1015701475:0:f",
+              "selected_osm_way_id": "1015701475",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": null,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7006828,
+                "lon": -73.9898262
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1153282558:1:f",
+              "selected_osm_way_id": "1153282558",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7006828,
+                "lon": -73.9898262
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 13.640413295513808,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            }
+          },
+          "distance_m": 1857.9531890801647,
+          "generalized_cost": 1857.9531890801647,
+          "deck_distance_fraction": 0.9328208215852254,
+          "verified_transfer_count": 2,
+          "verified_connector_ids": [
+            "brooklyn-bridge:ramp:439842773",
+            "brooklyn-bridge:stairs:39513382"
+          ],
+          "stair_osm_way_ids": [
+            1256165016,
+            1256165018,
+            39513382
+          ],
+          "distinct_stair_way_count": 3,
+          "traversed_osm_way_ids": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            40534362,
+            808611023,
+            1256165015,
+            1256165016,
+            1256165017,
+            1256165018,
+            1256165019,
+            39513382,
+            1256165020,
+            1256165022,
+            1256175368,
+            1153282558
+          ],
+          "traversed_segment_classes": [
+            "bridge",
+            "ramp",
+            "stairs",
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 62,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": false,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        },
+        "elevation_aware": {
+          "status": "ok",
+          "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1015701475:0:f",
+              "selected_osm_way_id": "1015701475",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": null,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7006828,
+                "lon": -73.9898262
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1153282558:1:f",
+              "selected_osm_way_id": "1153282558",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7006828,
+                "lon": -73.9898262
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 13.640413295513808,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 1857.9531890801647,
+          "generalized_cost": 1877.309102403158,
+          "deck_distance_fraction": 0.9328208215852254,
+          "verified_transfer_count": 2,
+          "verified_connector_ids": [
+            "brooklyn-bridge:ramp:439842773",
+            "brooklyn-bridge:stairs:39513382"
+          ],
+          "stair_osm_way_ids": [
+            1256165016,
+            1256165018,
+            39513382
+          ],
+          "distinct_stair_way_count": 3,
+          "traversed_osm_way_ids": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            40534362,
+            808611023,
+            1256165015,
+            1256165016,
+            1256165017,
+            1256165018,
+            1256165019,
+            39513382,
+            1256165020,
+            1256165022,
+            1256175368,
+            1153282558
+          ],
+          "traversed_segment_classes": [
+            "bridge",
+            "ramp",
+            "stairs",
+            "street",
+            "underpass"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 62,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": false,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": [
+            "Ramp effort uses a provisional cost where incline and height are unavailable.",
+            "Stair effort uses a provisional cost where step counts and heights are unavailable."
+          ]
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "ground"
+          ],
+          "actual": [
+            "ground",
+            "ground"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "expected": [
+            375157261,
+            1256165016,
+            1256165018,
+            39513382
+          ],
+          "actual": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            40534362,
+            808611023,
+            1256165015,
+            1256165016,
+            1256165017,
+            1256165018,
+            1256165019,
+            39513382,
+            1256165020,
+            1256165022,
+            1256175368,
+            1153282558
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "baseline",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "expected": [
+            375157261
+          ],
+          "actual": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            40534362,
+            808611023,
+            1256165015,
+            1256165016,
+            1256165017,
+            1256165018,
+            1256165019,
+            39513382,
+            1256165020,
+            1256165022,
+            1256175368,
+            1153282558
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "expected": [
+            1600,
+            2200
+          ],
+          "actual": 1857.9531890801647,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "expected": 3,
+          "actual": 3,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "baseline",
+          "metric": "brooklyn_midspan_terrain_elevation_m",
+          "operator": "between_inclusive",
+          "expected": [
+            -2.12,
+            -1.12
+          ],
+          "actual": null,
+          "milestone": "M3",
+          "status": "deferred_future_milestone",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "brooklyn_midspan_walking_elevation_m",
+          "operator": "equals",
+          "expected": null,
+          "actual": null,
+          "milestone": "M3",
+          "status": "deferred_future_milestone",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "expected": [
+            "vertical_exit"
+          ],
+          "actual": null,
+          "milestone": "M4",
+          "status": "deferred_future_milestone",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S4A",
+      "site": "high-line",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7447695,
+          "lon": -74.0064666
+        },
+        "destination": {
+          "lat": 40.7452412,
+          "lon": -74.0061216
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "standard_2d",
+          "preference": null,
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7447695,
+                "lon": -74.0064666
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1111358097:0:f",
+              "selected_osm_way_id": "1111358097",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7447695,
+                "lon": -74.0064666
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 32.65281860230473,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7452412,
+                "lon": -74.0061216
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1111358096:1:f",
+              "selected_osm_way_id": "1111358096",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7452412,
+                "lon": -74.0061216
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 33.38617548990261,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            }
+          },
+          "distance_m": 59.96432261601353,
+          "generalized_cost": 59.96432261601353,
+          "deck_distance_fraction": 0.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1111358097,
+            1111358096
+          ],
+          "traversed_segment_classes": [
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 2,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": false,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        },
+        "elevation_aware": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7447695,
+                "lon": -74.0064666
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1111358097:0:f",
+              "selected_osm_way_id": "1111358097",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7447695,
+                "lon": -74.0064666
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 32.65281860230473,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7452412,
+                "lon": -74.0061216
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1111358096:1:f",
+              "selected_osm_way_id": "1111358096",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7452412,
+                "lon": -74.0061216
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 33.38617548990261,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 59.96432261601353,
+          "generalized_cost": 59.96432261601353,
+          "deck_distance_fraction": 0.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1111358097,
+            1111358096
+          ],
+          "traversed_segment_classes": [
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 2,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": false,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "ground"
+          ],
+          "actual": [
+            "ground",
+            "ground"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "expected": [
+            "street",
+            "underpass"
+          ],
+          "actual": [
+            "street"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "expected": [
+            45,
+            200
+          ],
+          "actual": 59.96432261601353,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S4B",
+      "site": "brooklyn-bridge",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7096885,
+          "lon": -74.001344
+        },
+        "destination": {
+          "lat": 40.7083455,
+          "lon": -73.999549
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": false,
+        "comparison_type": "baseline_vs_elevation_aware"
+      },
+      "arms": {
+        "baseline": {
+          "status": "ok",
+          "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+          "mode": "standard_2d",
+          "preference": null,
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7096885,
+                "lon": -74.001344
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1188167853:0:f",
+              "selected_osm_way_id": "1188167853",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7096885,
+                "lon": -74.001344
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 2.9948575265609843,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7083455,
+                "lon": -73.999549
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1188140016:0:f",
+              "selected_osm_way_id": "1188140016",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7083455,
+                "lon": -73.999549
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 8.42808690072321,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "standard_2d_nearest_horizontal"
+            }
+          },
+          "distance_m": 266.4100685153336,
+          "generalized_cost": 266.4100685153336,
+          "deck_distance_fraction": 0.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1188167853,
+            496944680,
+            25562074,
+            1080978582,
+            1188140016
+          ],
+          "traversed_segment_classes": [
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 17,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        },
+        "elevation_aware": {
+          "status": "ok",
+          "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": false,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7096885,
+                "lon": -74.001344
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1188167853:0:f",
+              "selected_osm_way_id": "1188167853",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7096885,
+                "lon": -74.001344
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 2.9948575265609843,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7083455,
+                "lon": -73.999549
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1188140016:0:f",
+              "selected_osm_way_id": "1188140016",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7083455,
+                "lon": -73.999549
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 8.42808690072321,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 266.4100685153336,
+          "generalized_cost": 266.4100685153336,
+          "deck_distance_fraction": 0.0,
+          "verified_transfer_count": 0,
+          "verified_connector_ids": [],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1188167853,
+            496944680,
+            25562074,
+            1080978582,
+            1188140016
+          ],
+          "traversed_segment_classes": [
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 17,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": []
+        }
+      },
+      "comparison": {
+        "identical_snaps": true,
+        "same_graph_version": true
+      },
+      "assertions": [
+        {
+          "arm": "elevation_aware",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "ground"
+          ],
+          "actual": [
+            "ground",
+            "ground"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "traversed_segment_classes",
+          "operator": "subset_of",
+          "expected": [
+            "street",
+            "underpass"
+          ],
+          "actual": [
+            "street"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "verified_transfer_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "elevation_aware",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "expected": [
+            180,
+            450
+          ],
+          "actual": 266.4100685153336,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "site": "high-line",
+      "request": {
+        "site": "high-line",
+        "origin": {
+          "lat": 40.7419342,
+          "lon": -74.0079124
+        },
+        "destination": {
+          "lat": 40.7432546,
+          "lon": -74.0070436
+        },
+        "origin_level": "ground",
+        "destination_level": "elevated",
+        "step_free": true,
+        "mode": "elevation_aware",
+        "preference": "auto"
+      },
+      "arms": {
+        "route": {
+          "status": "ok",
+          "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": true,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7419342,
+                "lon": -74.0079124
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "high-line:1054120756:0:f",
+              "selected_osm_way_id": "1054120756",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.7419342,
+                "lon": -74.0079124
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": 2.2378059369291874,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "below_ground",
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.7432546,
+                "lon": -74.0070436
+              },
+              "requested_level": "elevated",
+              "selected_edge_id": "high-line:277885765:0:f",
+              "selected_osm_way_id": "277885765",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7432546,
+                "lon": -74.0070436
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "elevated",
+              "selected_effective_layer": 1,
+              "nearest_ground_m": 6.329157184099341,
+              "nearest_elevated_m": 0.0,
+              "ambiguity_detected": true,
+              "competing_surfaces": [
+                "elevated",
+                "ground"
+              ],
+              "selection_reason": "explicit_elevated_level_hint"
+            }
+          },
+          "distance_m": 198.2172456964732,
+          "generalized_cost": 213.82035910969944,
+          "deck_distance_fraction": 0.9887093487916038,
+          "verified_transfer_count": 1,
+          "verified_connector_ids": [
+            "high-line:elevator:2823300832"
+          ],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1184565792,
+            277885775,
+            277951749,
+            277951750
+          ],
+          "traversed_segment_classes": [
+            "elevated-path",
+            "elevator",
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 17,
+          "snapped_surface_kinds": [
+            "ground",
+            "elevated"
+          ],
+          "origin_vertical_ambiguity": true,
+          "traversed_source_elevator_node_ids": [
+            2823300832
+          ],
+          "covered_passage_class": "elevated-path",
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": [
+            "Mapped lift connectivity does not establish current elevator availability."
+          ]
+        }
+      },
+      "comparison": {},
+      "assertions": [
+        {
+          "arm": "route",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "elevated"
+          ],
+          "actual": [
+            "ground",
+            "elevated"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "traversed_source_elevator_node_ids",
+          "operator": "contains_all",
+          "expected": [
+            2823300832
+          ],
+          "actual": [
+            2823300832
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "traversed_osm_way_ids",
+          "operator": "intersects",
+          "expected": [
+            277885765,
+            277951750
+          ],
+          "actual": [
+            1184565792,
+            277885775,
+            277951749,
+            277951750
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "covered_passage_class",
+          "operator": "equals",
+          "expected": "elevated-path",
+          "actual": "elevated-path",
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "elevator_grade_pct",
+          "operator": "equals",
+          "expected": null,
+          "actual": null,
+          "milestone": "M3",
+          "status": "deferred_future_milestone",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "cue_types",
+          "operator": "contains_all",
+          "expected": [
+            "vertical_entry"
+          ],
+          "actual": null,
+          "milestone": "M4",
+          "status": "deferred_future_milestone",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "vertical_entry_action",
+          "operator": "equals",
+          "expected": "elevator",
+          "actual": null,
+          "milestone": "M4",
+          "status": "deferred_future_milestone",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "site": "brooklyn-bridge",
+      "request": {
+        "site": "brooklyn-bridge",
+        "origin": {
+          "lat": 40.7125241,
+          "lon": -74.0049079
+        },
+        "destination": {
+          "lat": 40.6963927,
+          "lon": -73.9890042
+        },
+        "origin_level": "ground",
+        "destination_level": "ground",
+        "step_free": true,
+        "mode": "elevation_aware",
+        "preference": "auto"
+      },
+      "arms": {
+        "route": {
+          "status": "ok",
+          "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+          "mode": "elevation_aware",
+          "preference": "auto",
+          "step_free": true,
+          "snaps": {
+            "origin": {
+              "input_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1015701475:0:f",
+              "selected_osm_way_id": "1015701475",
+              "edge_fraction": 0.0,
+              "snapped_coord": {
+                "lat": 40.7125241,
+                "lon": -74.0049079
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": null,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            },
+            "destination": {
+              "input_coord": {
+                "lat": 40.6963927,
+                "lon": -73.9890042
+              },
+              "requested_level": "ground",
+              "selected_edge_id": "brooklyn-bridge:1015701523:0:f",
+              "selected_osm_way_id": "1015701523",
+              "edge_fraction": 1.0,
+              "snapped_coord": {
+                "lat": 40.6963927,
+                "lon": -73.9890042
+              },
+              "horizontal_snap_distance_m": 0.0,
+              "selected_surface_kind": "ground",
+              "selected_effective_layer": 0,
+              "nearest_ground_m": 0.0,
+              "nearest_elevated_m": null,
+              "ambiguity_detected": false,
+              "competing_surfaces": [],
+              "selection_reason": "explicit_ground_level_hint"
+            }
+          },
+          "distance_m": 2372.9328216551135,
+          "generalized_cost": 2406.59913197455,
+          "deck_distance_fraction": 0.7481087092946774,
+          "verified_transfer_count": 2,
+          "verified_connector_ids": [
+            "brooklyn-bridge:ramp:439842773",
+            "brooklyn-bridge:ramp:46177118"
+          ],
+          "stair_osm_way_ids": [],
+          "distinct_stair_way_count": 0,
+          "traversed_osm_way_ids": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            808611024,
+            808611028,
+            808611029,
+            46177118,
+            1154283454,
+            607096788
+          ],
+          "traversed_segment_classes": [
+            "bridge",
+            "ramp",
+            "street"
+          ],
+          "illegal_transfer_count": 0,
+          "forbidden_way_ids": [],
+          "unsupported_crossing_transitions": [],
+          "traversal_edge_count": 84,
+          "snapped_surface_kinds": [
+            "ground",
+            "ground"
+          ],
+          "origin_vertical_ambiguity": false,
+          "traversed_source_elevator_node_ids": [],
+          "covered_passage_class": null,
+          "invariants": {
+            "successful_route": true,
+            "graph_identity": true,
+            "ordered_directed_provenance": true,
+            "continuous_geometry": true,
+            "legal_pedestrian_access": true,
+            "no_projected_crossing_transfers": true,
+            "audited_surface_changes": true,
+            "no_forbidden_bridge_ways": true,
+            "step_free_compliance": true,
+            "distance_cost_and_diagnostics_agree": true
+          },
+          "failure_reason": null,
+          "unresolved_notes": [
+            "Ramp effort uses a provisional cost where incline and height are unavailable."
+          ]
+        }
+      },
+      "comparison": {},
+      "assertions": [
+        {
+          "arm": "route",
+          "metric": "snapped_surface_kinds",
+          "operator": "equals",
+          "expected": [
+            "ground",
+            "ground"
+          ],
+          "actual": [
+            "ground",
+            "ground"
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "traversed_osm_way_ids",
+          "operator": "contains_all",
+          "expected": [
+            375157261,
+            607096788,
+            1154283454
+          ],
+          "actual": [
+            1015701500,
+            1015670115,
+            1015670116,
+            32922945,
+            439842773,
+            808611022,
+            808611019,
+            439842790,
+            439842783,
+            375157261,
+            439842780,
+            439842769,
+            808611045,
+            808611044,
+            808611040,
+            808611039,
+            432550260,
+            808611024,
+            808611028,
+            808611029,
+            46177118,
+            1154283454,
+            607096788
+          ],
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "distance_m",
+          "operator": "between_inclusive",
+          "expected": [
+            2100,
+            2700
+          ],
+          "actual": 2372.9328216551135,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        },
+        {
+          "arm": "route",
+          "metric": "distinct_stair_way_count",
+          "operator": "equals",
+          "expected": 0,
+          "actual": 0,
+          "milestone": "M2",
+          "status": "pass",
+          "details": {}
+        }
+      ]
+    }
+  ],
+  "west_28th_street": {
+    "connector_id": "high-line:stairs:277945809",
+    "status": "unresolved",
+    "raw_lower_node": "2823833578",
+    "verified_upper_node": "2823833569",
+    "excluded_centerlines_at_lower_node": [
+      "1523228635",
+      "1549124940"
+    ],
+    "shared_mapped_sidewalk_ways": [],
+    "lower_state_node_ids": [],
+    "s2b_uses_this_connector": false,
+    "s2b_elevated_connectors": [
+      {
+        "connector_id": "high-line:stairs:261569305",
+        "name": "West 18th Street",
+        "evidence_note": "Audited West 18th Street connection. The street crossing and the nearby stair entrance are distinct features."
+      },
+      {
+        "connector_id": "high-line:stairs:469001908",
+        "name": "West 26th Street",
+        "evidence_note": "Audited West 26th Street connection. The December 7 access-chart check reported a temporary reconstruction closure."
+      }
+    ]
+  }
+}
