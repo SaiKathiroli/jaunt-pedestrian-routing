@@ -61,3 +61,55 @@ flowchart TB
 | Natural-language navigation cues | A geometry-only turn omits what to do at a level change. | Announce the action before the decision point, with a recognizable location when available. Examples include “Take the stairs up to the High Line at Gansevoort Street” and “Continue along the Brooklyn Bridge promenade. The path climbs gradually ahead.” |
 
 An audio cue depends on the route selecting the correct walking surface and access link. The route determines where the action occurs, the segment classification determines what action to say, and the elevation profile helps determine direction and whether a grade is worth announcing.
+
+## 2. OpenStreetMap Multi-Level Pedestrian Data Model
+
+### 2.1 Elements and pedestrian connectivity
+
+OpenStreetMap (OSM) stores node positions as latitude and longitude. It represents vertical context through tags on elements and through the connections between them. [OSM Elements](https://wiki.openstreetmap.org/wiki/Elements)
+
+| Element | Structure | Routing use |
+| --- | --- | --- |
+| Node | Identified coordinate with optional tags | A way vertex, a junction shared by ways, or a tagged feature such as an elevator, crossing, or gate. |
+| Way | Ordered sequence of nodes with optional tags | A sidewalk, staircase, bridge segment, or other linear feature. A closed way can also describe an area, such as a pedestrian plaza, when its tags indicate area semantics. Node order defines the forward direction. |
+| Relation | Ordered list of node, way, or relation members with optional roles | Groups features such as a walking route or a multipolygon. A restriction relation can constrain a maneuver. Group membership alone creates no pedestrian junction. |
+
+For two mapped linear ways, a shared node ID is the normal evidence of a junction. Access tags, barriers, directional restrictions, and the semantics of elevators can still constrain traversal there. At a grade-separated crossing without a shared node, keep the ways disconnected even if their lines intersect in plan view. A missing shared node at an apparent same-level junction can also be a mapping gap. A visual crossing alone cannot distinguish those cases. [OSM Node guidance](https://wiki.openstreetmap.org/wiki/Nodes#Usage), [Guidelines for pedestrian navigation](https://wiki.openstreetmap.org/wiki/Guidelines_for_pedestrian_navigation)
+
+```mermaid
+flowchart LR
+    A["Sidewalk A"] --- J(("Shared junction node")) --- B["Sidewalk B"]
+    D["Elevated path"] -.- X["2D crossing with separate node IDs"] -.- S["Street below"]
+    L["Lower landing"] --- E["Elevator transition"] --- U["Upper landing"]
+```
+
+### 2.2 Layer, level, and elevation
+
+| Key | What it records | How to use it |
+| --- | --- | --- |
+| `layer` | Local stacking order where features overlap, commonly expressed with integers from `-5` to `5` | `layer=1` places a feature above a nearby feature on layer `0` at an overlap. A value carries no distance in metres. Preserve the distinction between an explicit value and a missing tag when checking an elevated segment. |
+| `level` | A floor index scoped to a building, station, or similarly mapped structure | By convention, `0` is the ground floor and `-1` is below it. A list such as `level=0;1` can describe floors served by a connector. The floor label a visitor sees may use a different numbering scheme. |
+| `ele` | Elevation in metres above the EGM96 geoid by OSM convention | Confirm the tagged feature and datum before using the value. For ground-standing structures, the OSM guidance calls for the surrounding ground elevation. A structure-level value alone cannot establish the walking-deck profile. |
+
+[OSM layer](https://wiki.openstreetmap.org/wiki/Key:layer), [OSM level](https://wiki.openstreetmap.org/wiki/Key:level), [OSM elevation](https://wiki.openstreetmap.org/wiki/Key:ele)
+
+### 2.3 Structures and vertical connectors
+
+| Tag | Routing interpretation and limits | OSM guidance |
+| --- | --- | --- |
+| `bridge=*` | Indicates the way is carried on a bridge or viaduct. A span may join its approach at a valid shared node even when their tags differ. Check adjoining ways before labeling an untagged continuation as ground. | [Bridge](https://wiki.openstreetmap.org/wiki/Key:bridge) |
+| `tunnel=*`, `covered=*` | A tunnel and a passage through a building describe different kinds of enclosure. `tunnel=building_passage` or `covered=yes` can occur above ground. Classifying an underpass requires evidence about which structure the path passes beneath. | [Tunnel](https://wiki.openstreetmap.org/wiki/Key:tunnel), [Building passage](https://wiki.openstreetmap.org/wiki/Tag:tunnel%3Dbuilding_passage), [Covered](https://wiki.openstreetmap.org/wiki/Key:covered) |
+| `highway=steps` | A stair way connects its mapped landings. `step_count` records count when present. `conveying` can indicate an escalator and constrain travel direction. | [Steps](https://wiki.openstreetmap.org/wiki/Tag:highway%3Dsteps) |
+| `incline=*` | `up`, `down`, signed percentages, and degrees follow the way's node order. `incline=up` describes descent when traversed in reverse. A numerical tag can describe the steepest part of a section, so using it as the average grade can distort a height profile. | [Incline](https://wiki.openstreetmap.org/wiki/Key:incline) |
+| `ramp=*` | On steps, this describes a ramp associated with the staircase. `ramp:bicycle=yes` can indicate a channel for pushing a bike. A separately mapped step-free ramp can be a `highway=footway` with `incline=*`. Identify its function from path and connector context. Grade alone also applies to ordinary sloping sidewalks. | [Ramp](https://wiki.openstreetmap.org/wiki/Key:ramp) |
+| `highway=elevator` | Can be mapped as a node, an area with doors, or an open way for an inclined elevator. For a point elevator, keep distinct landing states when their served levels and connections are supported. Near-zero horizontal distance can still mean a transfer with waiting and travel time. | [Elevator](https://wiki.openstreetmap.org/wiki/Tag:highway%3Delevator) |
+
+### 2.4 Pedestrian access and ambiguity checks
+
+- **Mode access.** Use applicable pedestrian defaults for the way class, with general `access` and more specific `foot` restrictions or permissions. For example, `access=no` with `foot=yes` permits walking, while `foot=no` excludes the way from ordinary pedestrian routes. A bridge label supplies structural context. The roadway, promenade, and cycleway each need their own access check. [Access](https://wiki.openstreetmap.org/wiki/Key:access), [Foot](https://wiki.openstreetmap.org/wiki/Key:foot)
+- **Sidewalk geometry.** A street can carry `sidewalk=both` or other side-specific tags. Sidewalks can also be separate `highway=footway` ways with `footway=sidewalk`, joined by features such as `footway=crossing`. Prefer mapped pedestrian geometry where available and connected. Treat the carriageway tag and separate way as two representations of the same sidewalk when the data supports that match. [Sidewalk](https://wiki.openstreetmap.org/wiki/Key:sidewalk), [Guidelines for pedestrian navigation](https://wiki.openstreetmap.org/wiki/Guidelines_for_pedestrian_navigation)
+- **Level continuity.** Inspect a High Line segment with a missing `layer` or `bridge` tag alongside its connected deck segments. An enclosed passage can carry the same walking surface through a building. A routing transition needs evidence at the connector or approach, even if an attribute changes.
+- **Connector integrity.** Confirm that a stair or ramp has usable links at both ends. A visible gap may be a missing sidewalk junction. When an incline tag is missing or conflicts with the landings, use independently supported direction where available and keep unresolved direction unknown.
+- **Availability and accessibility.** Check mapped `opening_hours`, conditional access, barriers, `wheelchair`, and surface information where present. A connected elevator or walkway can be closed in practice. A ramp tag alone cannot establish step-free access through the whole route. [Opening hours](https://wiki.openstreetmap.org/wiki/Key:opening_hours), [Wheelchair](https://wiki.openstreetmap.org/wiki/Key:wheelchair)
+
+The High Line and Brooklyn Bridge audits should record OSM element IDs, the observed tag values, shared-node evidence at access points, and gaps between the mapped network and published access information.
