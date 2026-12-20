@@ -180,6 +180,52 @@ In the asset, way 375157261 has no controls and one `tier4_unsupported_span` int
 | Way stations | Shared local plane (`app.snapping.spatial_index.project`) | Same plane as edge lengths |
 | Heights | NAVD88 metres in both sources | none. No source in feet is used. A US survey foot source would need `× 1200 / 3937`. |
 
+### 6.5 Runtime elevation engine (M3-T03)
+
+`app/elevation` turns an M2 `RouteResult` into a profile and statistics. It reads the route, the shared graph and the two assets. It never writes to `DirectedEdge.vertical_delta_m` or `grade_pct`. `load_elevation_contexts(graphs, data_dir)` loads the assets once. A missing asset, an invalid asset or one bound to another graph version is ignored for that site, and `elevation_status` drops to `partial` or `unavailable` (Gap G3). [Structural model](../app/elevation/structural_model.py), [Connector model](../app/elevation/connector_model.py), [Profile](../app/elevation/profile.py), [Statistics](../app/elevation/statistics.py)
+
+| Model | Surface | Height rule |
+| --- | --- | --- |
+| `terrain_dtm_v1` (baseline) | Any | Terrain cache, on decks too, so held-geometry comparison exposes the bare-earth error. |
+| `structural_fusion_v1` | Ground (`street`, `underpass`) | Terrain cache. Overhead deck controls are never used. |
+| `structural_fusion_v1` | `elevated-path`, `bridge` | Structural anchors at the edge's way station (§6.2). Outside a control or a bridged gap, the height is null. It never falls back to terrain. |
+| `structural_fusion_v1` | Below ground | Null. Terrain is not the floor of a passage on another level (§4, case 1). |
+| `structural_fusion_v1` | Connector runs | Linear from the entry landing to the exit landing (§4, case 3). |
+
+**Stations.** A way edge `site:way:index:f|r` maps a traversal fraction to a way station with the same segment offsets that built the asset, so a control lands at its own station on any route. Breakpoints come from every control station and interval boundary inside a traversed window. The W19 control is therefore an exact sample at chainage 674.37 m on S1.
+
+**Bridging along the route.** A null deck reading between two known controls of one corridor is bridged linearly by route chainage only when the controls are at most 20 m apart. A covered passage whose interval allows bracketing is the exception, with a limit of 400 m. Covered passages are also bracketed from the asset alone: each bracket is placed by its horizontal distance beyond the passage end, so a route that ends inside a passage (S5) still gets heights. A Tier 4 span, a forbidden passage and a missing-asset reading are never bridged. At a way joint, two deck readings of one corridor that agree within their combined control uncertainty are merged. A larger zero-run jump between non-connector edges is recorded as a discontinuity. It contributes no ascent or descent, and the profile is marked incomplete.
+
+**Connectors.** Consecutive traversed edges with one `connector_id` form one run. That includes the street and landing pieces of a multi-way staircase. Each end takes the reading of the neighbouring non-connector edge on the route. When the route starts or ends on the connector, it uses the landing node's own surface: ground uses terrain, and an elevated landing needs the incident deck controls to agree within 0.5 m. A route that starts or ends partway along a connector has an unknown landing. Unknown landings keep the delta, the grade and every interior height null, and they count in `unknown_vertical_transitions_count`. A point lift emits its exit sample at the same distance as its entry, with a null grade. Reversing a route negates every connector delta and mirrors interior heights.
+
+**Sampling.** Samples sit at edge ends, geometry vertices and structural breakpoints, and are densified to at most **5 m** apart (architecture §3.5). Shared boundaries with equal readings are emitted once. The first and last samples are the snapped endpoints, and chainage is the cumulative `physical_length_m`.
+
+**Statistics.** Grade is `100 × Δz / Δd`, rounded to 0.01. It is null for a zero run or a missing height. Only pairs of known samples add to ascent, descent and `profile_covered_distance_m`. A lift step adds its known delta. Continuous terrain runs use the 0.3 m hysteresis of §4.1, keeping each run's net change. Deck, connector and lift pairs are summed exactly. `total_ascent_m` and `total_descent_m` are null unless every sample, every connector transition and every joint is known. Extrema use known samples only. Warnings are `partial_elevation_profile` for an incomplete profile and, in the fusion model, `unknown_connector_cost` when a connector delta is unknown. `summarize_profile_slice` gives segment and feature values to M3-T04 and M3-T05 from the same rules.
+
+| Check | Fixture and arm | Result |
+| --- | --- | --- |
+| M3-A01 | S1 `elevation_aware` at 674.37 m | **11.309 m**, `structural_anchor` (`hl_w19_lidar_c17`) |
+| M3-A02 | S1 `baseline` at 674.37 m | **1.715 m**, `terrain`. The same position on the fusion arm differs by 9.6 m. |
+| M3-A03 | S3 `baseline` at 971.18 m | **−1.620 m**, `terrain` |
+| M3-A04 | S3 `elevation_aware` at 971.18 m | **null**, `unknown` (Tier 4 interval) |
+| M3-A05 | S5 West 14th lift `2823300832` | Grade **null**. Zero horizontal run, two samples at 2.24 m. |
+
+On the routed fixtures:
+
+- **S2A:** the West 19th stairs climb +8.22 m over 17.95 m, from terrain to the 10.91 m deck control.
+- **S3:** the DUMBO stairs descend −1.56 m from the 22.32 m deck control.
+- **S6:** the Tillary ramp descends −5.43 m over 481 m.
+- **S5:** the West 14th lift's lower approach is a `layer=-1` passage, so its delta stays unknown and the profile is partial.
+- **S2B:** the West 26th stair landing falls in an ambiguous-band interval, so that transition stays unknown.
+- **S4A, S4B and the S2B street arm:** complete terrain profiles.
+- **S1, S2A, S3 and S6:** partial profiles. The gaps are disclosed as unknown intervals with their asset reasons.
+
+Three choices differ from the task brief and follow this repository's contract:
+
+- Sample spacing is 5 m, not 25 m (architecture §3.5).
+- Ground runs use the documented 0.3 m hysteresis.
+- A below-ground landing is null instead of reading terrain.
+
 ## 7. Scaling beyond the prototype
 
 For more corridors, pin DEM tiles for batch ground sampling, acquire only the classified lidar tiles covering elevated paths, and review candidate deck points against geometry and independent controls. Bridge-deck classification can include roadway returns. Overhead obstructions and acquisition age can leave gaps even in a high-resolution dataset. Store reviewed longitudinal controls and uncertainty with the graph for offline routing and display. Validate connector continuity, profile gaps, climb direction and repeated runs before exposing numeric grades or elevation-derived cues. [NOAA classified point cloud](https://www.fisheries.noaa.gov/inport/item/64728), [Routing engine integration contract](research.md#33-integration-architecture-and-adr-01-input)

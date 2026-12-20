@@ -199,14 +199,38 @@ class StructuralAnchorAsset(AssetModel):
         return self
 
 
+def edge_segment_index(edge_id: str) -> tuple[int, str] | None:
+    """(source segment index, direction) of a way edge ID `site:way:index:f|r`, or None for other edges."""
+    stem, _, direction = edge_id.rpartition(":")
+    index = stem.rpartition(":")[2]
+    return (int(index), direction) if direction in {"f", "r"} and index.isdecimal() else None
+
+
+def segment_offsets(graph, way_id: str) -> dict[int, tuple[float, float]]:
+    """{segment index: (station at its OSM start, length)} using the same order as way_pieces."""
+    segments = {}
+    for edge in graph.get_way_edges(way_id):
+        parsed = edge_segment_index(edge.edge_id)
+        if parsed is not None:
+            positions = edge.geometry_lonlat if parsed[1] == "f" else edge.geometry_lonlat[::-1]
+            segments[parsed[0]] = (project(positions[0]), project(positions[-1]))
+    offsets, station = {}, 0.0
+    for index in sorted(segments):
+        length = dist(*segments[index])
+        offsets[index] = (station, length)
+        station += length
+    return offsets
+
+
 def way_pieces(graph, way_id: str) -> tuple[tuple[float, tuple[float, float], tuple[float, float]], ...]:
     """Source segments of one way in OSM node order, with cumulative stations in the shared local plane."""
     segments = {}
     for edge in graph.get_way_edges(way_id):
-        stem, _, direction = edge.edge_id.rpartition(":")
-        index = int(stem.rpartition(":")[2])
-        positions = edge.geometry_lonlat if direction == "f" else edge.geometry_lonlat[::-1]
-        segments[index] = (project(positions[0]), project(positions[-1]))
+        parsed = edge_segment_index(edge.edge_id)
+        if parsed is None:
+            continue
+        positions = edge.geometry_lonlat if parsed[1] == "f" else edge.geometry_lonlat[::-1]
+        segments[parsed[0]] = (project(positions[0]), project(positions[-1]))
     pieces, station = [], 0.0
     for index in sorted(segments):
         start, end = segments[index]
@@ -304,6 +328,11 @@ class StructuralAnchorStore:
     def unsupported_for_way(self, site: SiteId | str, way_id: str) -> tuple[UnsupportedInterval, ...]:
         site = SiteId(site)
         return tuple(i for i in self.asset.unsupported_intervals if i.site == site and i.osm_way_id == way_id)
+
+    def interval_at(self, site: SiteId | str, way_id: str, station: float) -> UnsupportedInterval | None:
+        """The unsupported interval strictly containing a station, if any. Control stations bound intervals."""
+        return next((i for i in self.unsupported_for_way(site, way_id)
+                     if i.from_station_m < station < i.to_station_m), None)
 
     def binding_matches(self, graph) -> bool:
         binding = self.asset.site_bindings.get(graph.metadata.site)
