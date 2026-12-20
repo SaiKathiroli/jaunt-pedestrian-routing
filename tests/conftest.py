@@ -73,3 +73,24 @@ def import_fixture(tmp_path):
         return import_osm_extract("high-line", extract, verify_manifest=False, strict_node_refs=strict_node_refs)
 
     return load
+
+
+@pytest.fixture(scope="session")
+def enriched_arms(router, scenario_cases, graphs, data_dir):
+    """Every fixture arm with its profile, statistics, segments and cues (M3-T04)."""
+    from app.classification import segment_route
+    from app.elevation import build_elevation_profile, compute_statistics, load_elevation_contexts
+    from app.models import RouteRequest
+    from app.navigation.cues import build_cues
+
+    contexts = load_elevation_contexts(graphs, data_dir)
+    arms = {}
+    for case_id, case in scenario_cases.items():
+        routes = ({"route": router.route(case.request)} if isinstance(case.request, RouteRequest)
+                  else dict(router.compare(case.request).routes))
+        for arm, route in routes.items():
+            profile = build_elevation_profile(route, contexts[route.site])
+            statistics = compute_statistics(profile)
+            routed = segment_route(route, graphs[route.site], profile)
+            arms[case_id, arm] = (route, statistics, routed, build_cues(route, graphs[route.site], routed, statistics))
+    return MappingProxyType(arms)
