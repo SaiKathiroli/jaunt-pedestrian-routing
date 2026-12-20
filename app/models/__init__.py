@@ -35,6 +35,8 @@ from app.models.graph import (
 from app.models.osm import DatasetSnapshotMetadata, OSMNode, OSMRelation, OSMRelationMember, OSMWay
 from app.models.routing import (
     CompareRequest,
+    CompareResult,
+    ComparisonDiff,
     CostPolicyConfig,
     RouteRequest,
     RouteResult,
@@ -48,6 +50,8 @@ __all__ = [
     "AssertionOperator",
     "BoundingBox",
     "CompareRequest",
+    "CompareResult",
+    "ComparisonDiff",
     "ComparisonType",
     "ConnectorStatus",
     "ConnectorType",

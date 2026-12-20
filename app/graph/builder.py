@@ -20,7 +20,7 @@ from app.models import (
 )
 from app.snapping.spatial_index import EdgeSpatialIndex, project
 
-BUILDER_RULES_VERSION = "m2-t02-v1"
+BUILDER_RULES_VERSION = "m2-t04-v1"
 
 
 @dataclass(frozen=True, slots=True)

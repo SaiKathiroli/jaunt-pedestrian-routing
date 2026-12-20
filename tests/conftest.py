@@ -5,7 +5,7 @@ import pytest
 
 from app.graph import build_graph_from_dataset, import_osm_extract
 from app.graph.evidence import load_corridor_evidence
-from app.models import SiteId
+from app.models import SiteId, load_scenario_fixtures
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -34,6 +34,19 @@ def graphs(datasets, corridor_evidence):
         site: build_graph_from_dataset(dataset, evidence=corridor_evidence[site])
         for site, dataset in datasets.items()
     })
+
+
+@pytest.fixture(scope="session")
+def scenario_cases(data_dir):
+    bundle = load_scenario_fixtures(data_dir / "scenarios-fixtures.json")
+    return MappingProxyType({case.id: case for case in bundle.scenarios})
+
+
+@pytest.fixture(scope="session")
+def router(graphs):
+    from app.routing import Router
+
+    return Router(graphs)
 
 
 @pytest.fixture

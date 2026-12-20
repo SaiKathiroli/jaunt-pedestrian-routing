@@ -109,6 +109,7 @@ def annotate_walkable_ways(
         return annotations
 
     incident = index_ways_by_node(walkable_ways)
+    candidates = {}
     for identifier, way in walkable_ways.items():
         tags = way.tags
         original = annotations[identifier]
@@ -132,21 +133,30 @@ def annotate_walkable_ways(
             for ids in neighbors for i in ids
         ):
             continue
-        elevated = [{i for i in ids if annotations[i].surface_kind == SurfaceKind.ELEVATED} for ids in neighbors]
         covered = "building_passage" in {tags.get("covered"), tags.get("tunnel")}
-        witnessed_passage = covered and identifier in evidence.deck_way_ids and any(elevated)
-        if not (
-            (all(elevated) and all(ids == witnesses for ids, witnesses in zip(neighbors, elevated)))
-            or witnessed_passage
-        ):
-            continue
-        surfaces = {annotations[i].surface_id for i in set.union(*elevated)}
-        if len(surfaces) != 1:
-            continue
-        annotations[identifier] = WayAnnotation(
-            _elevated_class(site, way, evidence), SurfaceKind.ELEVATED, 1, surfaces.pop(),
-            LayerEvidence(kind="propagated", source_ref=",".join(f"way/{i}" for i in sorted(set.union(*elevated)))),
-        )
+        candidates[identifier] = (neighbors, covered and identifier in evidence.deck_way_ids)
+
+    # An inferred segment can supply evidence at an interior junction of a
+    # previously visited way. Repeat until every supported bracket is resolved.
+    while candidates:
+        promoted = []
+        for identifier, (neighbors, covered) in candidates.items():
+            elevated = [{i for i in ids if annotations[i].surface_kind == SurfaceKind.ELEVATED} for ids in neighbors]
+            if not ((all(elevated) and neighbors == elevated) or (covered and any(elevated))):
+                continue
+            witnesses = set.union(*elevated)
+            surfaces = {annotations[i].surface_id for i in witnesses}
+            if len(surfaces) != 1:
+                continue
+            annotations[identifier] = WayAnnotation(
+                _elevated_class(site, walkable_ways[identifier], evidence), SurfaceKind.ELEVATED, 1, surfaces.pop(),
+                LayerEvidence(kind="propagated", source_ref=",".join(f"way/{i}" for i in sorted(witnesses))),
+            )
+            promoted.append(identifier)
+        if not promoted:
+            break
+        for identifier in promoted:
+            del candidates[identifier]
     return annotations
 
 

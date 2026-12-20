@@ -70,7 +70,7 @@ Return each selected edge ID, position, surface kind, effective layer, horizonta
 
 ### 3.3 Search and cost
 
-Use Dijkstra on nonnegative costs with deterministic outgoing edge order and stable queue tie-breaking. Keep the exact directed edge key for each winning predecessor and use strict improvement when settling zero-cost edges. `standard_2d` minimizes horizontal length on the eligible graph, including physically connected lifts that have zero horizontal length. For `elevation_aware`, cost is `horizontal length × class weight + vertical effort` in equivalent metres. Hard access constraints filter edges before costing.
+Use Dijkstra on nonnegative costs with deterministic outgoing edge order and stable queue tie-breaking. Keep the exact directed edge key for each winning predecessor and use strict improvement when settling zero-cost edges. `standard_2d` minimizes horizontal length on the eligible graph with a 1 m equivalent charge for a lift ride. A point lift still contributes zero physical walking distance. For `elevation_aware`, cost is `horizontal length × class weight + vertical effort` in equivalent metres. Hard access constraints filter edges before costing.
 
 | Class | `auto` weight | `elevated` weight | `street` weight | Additional effort |
 | --- | ---: | ---: | ---: | --- |
@@ -81,7 +81,7 @@ Use Dijkstra on nonnegative costs with deterministic outgoing edge order and sta
 | `ramp` | 1.05 | 1.05 | 1.05 | `3.0 × up_m + 1.0 × down_m` |
 | `elevator` | 0.00 | 0.00 | 0.00 | 45 m equivalent per modeled direct landing-to-landing traversal |
 
-For a supported signed walking-height delta `dz`, `up_m = max(dz, 0)` and `down_m = max(-dz, 0)`. Reverse arcs reverse the sign. Use that penalty only for known connector deltas. For unresolved deltas on legal connectors, use a provisional 12 equivalent metres per unknown stair flight and 4 per unknown ramp run, prorated by horizontal distance over that physical link so subdividing a way does not change its cost. Use an explicit warning when this rule is used. If an unknown zero-length horizontal connector lacks a verified link, leave it unresolved in graph preparation. These coefficients and thresholds are prototype configuration, separate from observed heights and elapsed time. Street and elevated weights are preferences. A short ground trip should usually avoid the cost of climbing onto the deck, and an isolated bridge can remain the only legal crossing.
+For a supported signed walking-height delta `dz`, `up_m = max(dz, 0)` and `down_m = max(-dz, 0)`. Reverse arcs reverse the sign. With no measured delta, M2 uses tagged stair counts with a representative 0.17 m riser for cost and applies a signed OSM percentage incline to estimate uphill effort on ramps. Otherwise, use a provisional 12 equivalent metres per physical stair connector and 4 per ramp, prorated by eligible horizontal length. The prototype coefficients describe routing effort. They do not produce measured heights or elapsed times. Street and elevated weights are preferences. A short ground trip should usually avoid the cost of climbing onto the deck, and an isolated bridge can remain the only legal crossing.
 
 ### 3.4 Assign one elevation-aware segment class
 

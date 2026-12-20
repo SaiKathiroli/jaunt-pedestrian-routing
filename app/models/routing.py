@@ -1,9 +1,11 @@
 """Request contracts and internal traces used by snapping and routing."""
 
+from collections.abc import Mapping
 from math import isclose
+from types import MappingProxyType
 from typing import Annotated, Literal, Self, TypedDict
 
-from pydantic import Field, NonNegativeInt, StrictBool, model_validator
+from pydantic import AfterValidator, Field, NonNegativeInt, PlainSerializer, StrictBool, model_validator
 
 from app.models.common import (
     ComparisonType,
@@ -48,6 +50,7 @@ class CostPolicyConfig(Model):
     ramp_descent_multiplier: Distance = 1.0
     ramp_fallback_transition_cost_m: Distance = 4.0
     elevator_fixed_cost_m: PositiveDistance = 45.0
+    baseline_elevator_cost_m: PositiveDistance = 1.0
     snap_search_radius_m: PositiveDistance = 60.0
     snap_fallback_radius_m: PositiveDistance = 150.0
     snap_ambiguity_radius_m: PositiveDistance = 20.0
@@ -103,6 +106,7 @@ class SnapResult(Model):
     nearest_ground_m: Distance | None = None
     nearest_elevated_m: Distance | None = None
     ambiguity_detected: StrictBool = False
+    competing_surfaces: tuple[SurfaceKind, ...] = ()
     selection_reason: NonEmptyString
     top_candidates: tuple[SnapCandidate, ...] = ()
 
@@ -162,6 +166,10 @@ class TraversalDiagnostics(Model):
     deck_share_ratio: Fraction = 0.0
     illegal_transfer_count: NonNegativeInt = 0
     unresolved_notes: tuple[str, ...] = ()
+    ignored_fields: tuple[str, ...] = ()
+    unsnapped_endpoints: tuple[Literal["origin", "destination"], ...] = ()
+    unsnapped_level_hints: tuple[LevelHint, ...] = ()
+    snap_final_radius_m: Distance | None = None
     failure_reason: NonEmptyString | None = None
 
 
@@ -224,3 +232,56 @@ class RouteResult(Model):
         if all(position == positions[0] for position in positions):
             return {"type": "Point", "coordinates": positions[0]}
         return {"type": "LineString", "coordinates": positions}
+
+
+class ComparisonArmMetadata(Model):
+    mode: RoutingMode
+    preference: RoutePreference | None
+    origin_surface: SurfaceKind | None
+    destination_surface: SurfaceKind | None
+    origin_effective_layer: EffectiveLayer | None
+    destination_effective_layer: EffectiveLayer | None
+    origin_ambiguity: bool
+    destination_ambiguity: bool
+
+
+class ComparisonDiff(Model):
+    """Deltas and unique ways in the first arm relative to the second arm."""
+
+    snaps_identical_origin: bool
+    snaps_identical_destination: bool
+    physical_distance_delta_m: float
+    generalized_cost_delta: float
+    deck_share_delta: float
+    transfer_event_delta: int
+    unique_way_ids_only_in_arm_a: tuple[OsmId, ...]
+    unique_way_ids_only_in_arm_b: tuple[OsmId, ...]
+    metadata_differences: tuple[ComparisonArmMetadata, ComparisonArmMetadata]
+
+
+def comparison_arm_names(kind: ComparisonType) -> tuple[str, str]:
+    if kind == ComparisonType.ELEVATED_VS_STREET:
+        return "elevated", "street"
+    return "baseline", "elevation_aware"
+
+
+class CompareResult(Model):
+    comparison_type: ComparisonType
+    site: SiteId | None = None
+    graph_version: NonEmptyString | None = None
+    routes: Annotated[
+        Mapping[str, RouteResult],
+        AfterValidator(MappingProxyType),
+        PlainSerializer(dict, return_type=dict[str, RouteResult]),
+    ]
+    diff: ComparisonDiff | None = None
+
+    @model_validator(mode="after")
+    def validate_arms(self) -> Self:
+        if set(self.routes) != set(comparison_arm_names(self.comparison_type)):
+            raise ValueError("comparison routes must match the requested arms")
+        if any((route.site, route.graph_version) != (self.site, self.graph_version) for route in self.routes.values()):
+            raise ValueError("comparison arms must use one graph site and version")
+        if (self.diff is not None) != all(route.status == RouteStatus.OK for route in self.routes.values()):
+            raise ValueError("a comparison diff requires two successful routes")
+        return self
