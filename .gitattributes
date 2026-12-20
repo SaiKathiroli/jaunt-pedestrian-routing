@@ -1,0 +1,2 @@
+# Preserve the snapshot bytes covered by data/manifest.json.
+data/*.osm -text
