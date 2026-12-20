@@ -1,0 +1,4862 @@
+{
+  "source": {
+    "file": "data/high-line.osm",
+    "sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd",
+    "osm_base_timestamp": "2026-12-19T21:20:56Z"
+  },
+  "method": {
+    "deck": "Named linear High Line, Spur, Coach Passage, and Moynihan Connector ways. West 14th intermediate stair landing is counted as access.",
+    "overlap": "Local planar projection and pairwise segment intersections. Parallel samples require directions within about 20 degrees and offset at most 65 m.",
+    "access": "Shared-node BFS restricted to reviewed facility ways. A mapped connection describes topology only. Operator closures are recorded separately."
+  },
+  "deck_ways": [
+    {
+      "id": 277885758,
+      "nodes": [
+        2823299583,
+        11002480619,
+        2823299576,
+        2823300821,
+        2823833423
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete:lanes"
+      },
+      "horizontal_length_metres": 47.3
+    },
+    {
+      "id": 277885764,
+      "nodes": [
+        2823299569,
+        2823299571,
+        2823299564
+      ],
+      "tags": {
+        "bicycle": "no",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line"
+      },
+      "horizontal_length_metres": 7.1
+    },
+    {
+      "id": 277885765,
+      "nodes": [
+        2823833443,
+        2823895886,
+        2823895887
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "covered",
+        "covered": "building_passage",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 63.8
+    },
+    {
+      "id": 277885766,
+      "nodes": [
+        4634753632,
+        2845912197
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 8.9
+    },
+    {
+      "id": 277885775,
+      "nodes": [
+        2823300832,
+        2845937087,
+        2823300835,
+        2823300834,
+        2823300833
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 21.0
+    },
+    {
+      "id": 277885776,
+      "nodes": [
+        2823299590,
+        2823300836,
+        371247825
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 5.5
+    },
+    {
+      "id": 277945772,
+      "nodes": [
+        2823833421,
+        2823299575,
+        4634753632
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 43.9
+    },
+    {
+      "id": 277945773,
+      "nodes": [
+        2823833422,
+        2823299578,
+        2823299577,
+        4634753632
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 39.7
+    },
+    {
+      "id": 277945774,
+      "nodes": [
+        2823299582,
+        2823299579,
+        2823300820,
+        2823833422
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 20.3
+    },
+    {
+      "id": 277945775,
+      "nodes": [
+        2823299582,
+        2823300817,
+        2823833421
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 10.2
+    },
+    {
+      "id": 277945776,
+      "nodes": [
+        2823300833,
+        2823299586,
+        2823833425
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "covered": "building_passage",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 37.2
+    },
+    {
+      "id": 277945777,
+      "nodes": [
+        2823299583,
+        2823299581,
+        2823300822,
+        2823833424
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete:lanes"
+      },
+      "horizontal_length_metres": 44.8
+    },
+    {
+      "id": 277945778,
+      "nodes": [
+        9423680756,
+        9423680758,
+        5851983199,
+        9423680759,
+        9423680757,
+        9423680755,
+        9423680754,
+        9423680753,
+        9423680752,
+        9423680751,
+        3091410976
+      ],
+      "tags": {
+        "bicycle": "no",
+        "highway": "footway",
+        "layer": "1",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "asphalt"
+      },
+      "horizontal_length_metres": 37.2
+    },
+    {
+      "id": 277945795,
+      "nodes": [
+        2823833520,
+        2823833529,
+        2823833530,
+        2823833532
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 34.5
+    },
+    {
+      "id": 277945801,
+      "nodes": [
+        2823833541,
+        2823833542,
+        2823833543
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 6.2
+    },
+    {
+      "id": 277945802,
+      "nodes": [
+        2823833551,
+        2823833552
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 8.5
+    },
+    {
+      "id": 277945810,
+      "nodes": [
+        2823833584,
+        2823833580,
+        2823833581
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "paved"
+      },
+      "horizontal_length_metres": 11.8
+    },
+    {
+      "id": 277945817,
+      "nodes": [
+        2823833599,
+        2823833600,
+        2823833604,
+        3563148495
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 16.9
+    },
+    {
+      "id": 277945818,
+      "nodes": [
+        2823833601,
+        2823833602
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 4.8
+    },
+    {
+      "id": 277951748,
+      "nodes": [
+        2823895887,
+        2823833436,
+        2823833435,
+        2823299592,
+        2823299591,
+        2823300836
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 90.8
+    },
+    {
+      "id": 277951749,
+      "nodes": [
+        2823895888,
+        2823833433,
+        2823833432,
+        2823833431,
+        2823833430,
+        2823833429,
+        2823833428,
+        371247825,
+        2823299584,
+        2845937086,
+        2823300833
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 115.5
+    },
+    {
+      "id": 277951750,
+      "nodes": [
+        2823895889,
+        2823833443,
+        2823895888
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "covered",
+        "covered": "building_passage",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 63.8
+    },
+    {
+      "id": 280480585,
+      "nodes": [
+        2823299569,
+        2823299558,
+        2921544667,
+        11842373507,
+        2823299559,
+        2823299560,
+        2823299561,
+        2823299562,
+        5875541578
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 57.9
+    },
+    {
+      "id": 304580881,
+      "nodes": [
+        9441264624,
+        3091412470
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "covered": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "Coach Passage",
+        "railway": "adjacent",
+        "surface": "paving_stones"
+      },
+      "horizontal_length_metres": 67.9
+    },
+    {
+      "id": 304580974,
+      "nodes": [
+        3091412107,
+        3091412470
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "Spur",
+        "railway": "adjacent",
+        "surface": "paving_stones"
+      },
+      "horizontal_length_metres": 28.4
+    },
+    {
+      "id": 309346177,
+      "nodes": [
+        3146796133,
+        2823833548
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "horse": "no",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 13.9
+    },
+    {
+      "id": 309346178,
+      "nodes": [
+        3146796134,
+        3146796135
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "horse": "no",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 7.3
+    },
+    {
+      "id": 309346179,
+      "nodes": [
+        3146796136,
+        3146796137
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "horse": "no",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 2.9
+    },
+    {
+      "id": 309346180,
+      "nodes": [
+        3146796138,
+        3146796139
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "horse": "no",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent"
+      },
+      "horizontal_length_metres": 7.5
+    },
+    {
+      "id": 350563861,
+      "nodes": [
+        10877827867,
+        2823833546,
+        2823833545,
+        2823833544,
+        2823833536,
+        2823833543,
+        2840192834,
+        2840192833,
+        2840192832,
+        2823833535,
+        2823833519,
+        2823833532,
+        2823833523,
+        2823833469,
+        2823833468,
+        2823833467,
+        2823833471,
+        2823833462,
+        2823833461,
+        2823833460,
+        2823833459
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "concrete:plates"
+      },
+      "horizontal_length_metres": 497.8
+    },
+    {
+      "id": 558490192,
+      "nodes": [
+        2823833562,
+        9441264713,
+        2823833561,
+        2823833581,
+        2823833560,
+        2823833564,
+        2823833559,
+        2823833558,
+        2823833565,
+        2823833557,
+        2823833556,
+        2823833555,
+        2823833569,
+        2823833550,
+        10877744467
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 244.2
+    },
+    {
+      "id": 1021481785,
+      "nodes": [
+        11002504781,
+        11002504783,
+        11012943408
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "Moynihan Connector",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 110.5
+    },
+    {
+      "id": 1021760834,
+      "nodes": [
+        593909360,
+        5851983204,
+        9423680761,
+        9423680760,
+        5851983199
+      ],
+      "tags": {
+        "bicycle": "no",
+        "highway": "footway",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "asphalt"
+      },
+      "horizontal_length_metres": 23.8
+    },
+    {
+      "id": 1077054294,
+      "nodes": [
+        2823833425,
+        2823299585,
+        2823300823,
+        2823299583
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 18.8
+    },
+    {
+      "id": 1077054295,
+      "nodes": [
+        2823833424,
+        2823299580,
+        2823299582
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 12.9
+    },
+    {
+      "id": 1077054296,
+      "nodes": [
+        2823833423,
+        2823299582
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "wood"
+      },
+      "horizontal_length_metres": 7.2
+    },
+    {
+      "id": 1077054297,
+      "nodes": [
+        2845912197,
+        2823300805,
+        2823299573,
+        2823299572,
+        2921544680,
+        2823299569
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 57.2
+    },
+    {
+      "id": 1080012421,
+      "nodes": [
+        9659742202,
+        11002504783
+      ],
+      "tags": {
+        "bridge": "yes",
+        "covered": "no",
+        "highway": "footway",
+        "layer": "1",
+        "name": "Moynihan Connector",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 74.0
+    },
+    {
+      "id": 1168715452,
+      "nodes": [
+        3091410976,
+        9423683456,
+        3091410986,
+        9423683455,
+        9423683454,
+        9423683457,
+        3091410981,
+        9423683458,
+        9423683459,
+        9423683460,
+        3091410988,
+        9423683461,
+        9423683462,
+        9423683463,
+        9423683464,
+        3091410978,
+        9423683467,
+        9423683465,
+        9423683468,
+        3091410987,
+        9423683466,
+        9423683469,
+        9423683470,
+        3091410982,
+        3091410984,
+        9423683679,
+        9423683680,
+        9441264672,
+        3091410980,
+        9441264673,
+        9441264674,
+        9441264675,
+        9441264676,
+        9441264677,
+        3091410985,
+        9441264678,
+        9441264681,
+        9441264680,
+        9441264679,
+        3091410979,
+        9441264684,
+        9441264685,
+        9441264686,
+        9441264687,
+        9441264688,
+        3091410977,
+        9441264689,
+        9441264691,
+        9441264690,
+        9441264692,
+        9441264693,
+        9441264694,
+        3091410991,
+        9441264695,
+        9441264696,
+        3091410990,
+        11511434494,
+        11511434495,
+        11511434496,
+        9423683594
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "asphalt"
+      },
+      "horizontal_length_metres": 454.1
+    },
+    {
+      "id": 1169896439,
+      "nodes": [
+        3563148493,
+        3563148495,
+        13744083798,
+        2823833602,
+        3146796134,
+        2823833549,
+        3146796136,
+        3146796138,
+        2823833548,
+        2823833547,
+        10877827867
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 93.9
+    },
+    {
+      "id": 1169896440,
+      "nodes": [
+        10877744467,
+        2823833552,
+        4634276417,
+        2823833599,
+        3563148493
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 72.7
+    },
+    {
+      "id": 1185582162,
+      "nodes": [
+        9441264630,
+        9441264631,
+        9441264632,
+        9441264633,
+        9441264634,
+        5851969009,
+        9441264626,
+        9441264628,
+        9441264629,
+        9441264627,
+        3091412475,
+        9441264624
+      ],
+      "tags": {
+        "alt_name": "The Spur",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "Spur",
+        "railway": "adjacent",
+        "surface": "paving_stones",
+        "website": "https://www.thehighline.org/design/spur/"
+      },
+      "horizontal_length_metres": 58.5
+    },
+    {
+      "id": 1185582164,
+      "nodes": [
+        11012943408,
+        11012943413,
+        11002504779,
+        9441264630
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "Moynihan Connector",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 19.4
+    },
+    {
+      "id": 1234764337,
+      "nodes": [
+        11461297089,
+        11461297090,
+        2823833450
+      ],
+      "tags": {
+        "bridge": "viaduct",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line"
+      },
+      "horizontal_length_metres": 10.1
+    },
+    {
+      "id": 1239166216,
+      "nodes": [
+        9423683594,
+        11511635690,
+        9441264669,
+        9441264699,
+        11511635692,
+        11511635710,
+        9441264700,
+        9441264668,
+        9441264667,
+        11511635711,
+        9441264702,
+        3104245071,
+        9423683640,
+        11511635732
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "paving_stones"
+      },
+      "horizontal_length_metres": 56.7
+    },
+    {
+      "id": 1239166217,
+      "nodes": [
+        9441264666,
+        11511635733
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "incline": "up",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "paving_stones"
+      },
+      "horizontal_length_metres": 15.5
+    },
+    {
+      "id": 1239166218,
+      "nodes": [
+        11511635732,
+        11511635733
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "incline": "up",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "paving_stones"
+      },
+      "horizontal_length_metres": 15.5
+    },
+    {
+      "id": 1239197095,
+      "nodes": [
+        9441264666,
+        11511635791,
+        9441264703,
+        11511635748,
+        11511635785,
+        11511635784,
+        9441264704,
+        9441264665,
+        9441264664,
+        9441264705,
+        9441264706,
+        11511992484,
+        9441264708,
+        9441264707,
+        9441264663,
+        9441264662,
+        9441264709,
+        9441264710,
+        11511992535,
+        11511992534,
+        11511992536,
+        9441264712,
+        9441264711,
+        9441264661,
+        3091412107
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "adjacent",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 119.7
+    },
+    {
+      "id": 1239197097,
+      "nodes": [
+        11511992658,
+        11511992657
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "metal"
+      },
+      "horizontal_length_metres": 6.6
+    },
+    {
+      "id": 1239197098,
+      "nodes": [
+        11511992656,
+        11511992659,
+        11511992658
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 3.1
+    },
+    {
+      "id": 1239197099,
+      "nodes": [
+        11511992657,
+        2823833562
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 16.2
+    },
+    {
+      "id": 1247378841,
+      "nodes": [
+        3091412107,
+        9441264714,
+        9441264715,
+        9423683706,
+        2823833563,
+        11511992656
+      ],
+      "tags": {
+        "abandoned:railway": "rail",
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "railway": "abandoned",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 27.4
+    },
+    {
+      "id": 1275409963,
+      "nodes": [
+        11842373507,
+        11842373508
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 3.1
+    },
+    {
+      "id": 1275409964,
+      "nodes": [
+        11842373508,
+        11842373509,
+        11842373510
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "surface": "concrete"
+      },
+      "horizontal_length_metres": 3.4
+    },
+    {
+      "id": 1501251547,
+      "nodes": [
+        2823833459,
+        2823833458,
+        2823833457,
+        2823833456,
+        2823833481,
+        2823833455,
+        2823833518,
+        2823833454,
+        2823833453,
+        2823833452,
+        2823833451,
+        2823833450,
+        2823833449,
+        2823833496,
+        2823833447,
+        2823833446,
+        2823833464,
+        2823833445,
+        2823833444,
+        2823833437,
+        2823895889
+      ],
+      "tags": {
+        "bicycle": "no",
+        "bridge": "viaduct",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "2",
+        "name": "High Line",
+        "surface": "concrete:plates"
+      },
+      "horizontal_length_metres": 226.7
+    }
+  ],
+  "deck_components": [
+    [
+      277885758,
+      277885764,
+      277885765,
+      277885766,
+      277885775,
+      277885776,
+      277945772,
+      277945773,
+      277945774,
+      277945775,
+      277945776,
+      277945777,
+      277945778,
+      277945795,
+      277945801,
+      277945802,
+      277945810,
+      277945817,
+      277945818,
+      277951748,
+      277951749,
+      277951750,
+      280480585,
+      304580881,
+      304580974,
+      309346177,
+      309346178,
+      309346179,
+      309346180,
+      350563861,
+      558490192,
+      1021481785,
+      1021760834,
+      1077054294,
+      1077054295,
+      1077054296,
+      1077054297,
+      1080012421,
+      1168715452,
+      1169896439,
+      1169896440,
+      1185582162,
+      1185582164,
+      1234764337,
+      1239166216,
+      1239166217,
+      1239166218,
+      1239197095,
+      1239197097,
+      1239197098,
+      1239197099,
+      1247378841,
+      1275409963,
+      1275409964,
+      1501251547
+    ]
+  ],
+  "relations": [],
+  "layers": {
+    "2": 48,
+    "1": 6,
+    "missing": 1
+  },
+  "street_ways": [
+    {
+      "id": 5669643,
+      "tags": {
+        "cycleway:right": "no",
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 20th Street",
+        "name:ru": "Западная 20-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 5670247,
+      "tags": {
+        "alt_name": "West 22 Street",
+        "bicycle": "yes",
+        "cycleway:left": "lane",
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 22nd Street",
+        "name:ru": "Западная 22-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 5670275,
+      "tags": {
+        "bicycle": "no",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 5673605,
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "Washington Street",
+        "name:etymology:wikidata": "Q23",
+        "name:ko": "워싱턴 스트리트",
+        "name:ru": "Вашингтон-стрит",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q4105528",
+        "wikipedia": "en:Washington Street (Manhattan)"
+      }
+    },
+    {
+      "id": 22897720,
+      "tags": {
+        "highway": "secondary",
+        "lane_markings": "no",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 22904055,
+      "tags": {
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 24th Street",
+        "name:ru": "Западная 24-я стрит",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 22909152,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 22914180,
+      "tags": {
+        "alt_name": "West 21 Street",
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 21st Street",
+        "name:ru": "Западная 21-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "toll": "yes"
+      }
+    },
+    {
+      "id": 22914182,
+      "tags": {
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 19th Street",
+        "name:ru": "Западная 19-я стрит",
+        "name_1": "West 19 Street",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "toll": "yes"
+      }
+    },
+    {
+      "id": 22916379,
+      "tags": {
+        "alt_name": "West 27 Street",
+        "highway": "residential",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 27th Street",
+        "name:ru": "Западная 27-я стрит",
+        "oneway": "yes",
+        "parking:both": "lane",
+        "parking:both:orientation": "parallel",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 46226335,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "foot": "no",
+        "hgv": "no",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "concrete",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 46334602,
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 15th Street",
+        "name:ru": "Западная 15-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 46481752,
+      "tags": {
+        "access": "permissive",
+        "bus": "yes",
+        "description": "NYPD closed street and is using for parking",
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "motor_vehicle": "no",
+        "name": "West 33rd Street",
+        "name:ru": "Западная 33-я стрит",
+        "name_1": "West 33 Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 46490537,
+      "tags": {
+        "alt_name": "West 31 Street",
+        "hgv": "local",
+        "highway": "tertiary",
+        "lane_markings": "no",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 31st Street",
+        "name:ru": "Западная 31-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 46490540,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 46610721,
+      "tags": {
+        "highway": "residential",
+        "lane_markings": "no",
+        "maxspeed": "25 mph",
+        "name": "Washington Street",
+        "name:etymology:wikidata": "Q23",
+        "name:ko": "워싱턴 스트리트",
+        "name:ru": "Вашингтон-стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q4105528",
+        "wikipedia": "en:Washington Street (Manhattan)"
+      }
+    },
+    {
+      "id": 116672333,
+      "tags": {
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "West 23rd Street",
+        "name:ru": "Западная 23-я стрит",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q118599",
+        "wikipedia": "en:23rd Street (Manhattan)"
+      }
+    },
+    {
+      "id": 127693200,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 194923794,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:buffer": "no",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 18th Street",
+        "name:ru": "Западная 18-я стрит",
+        "name_1": "West 18 Street",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "toll": "yes"
+      }
+    },
+    {
+      "id": 194923800,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 196117075,
+      "tags": {
+        "cycleway:both": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lane_markings": "no",
+        "maxspeed": "25 mph",
+        "name": "West 14th Street",
+        "name:ru": "Западная 14-я стрит",
+        "name_1": "West 14 Street",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "surface": "sett",
+        "wikidata": "Q191013",
+        "wikipedia": "en:14th Street (Manhattan)"
+      }
+    },
+    {
+      "id": 226041041,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 226041042,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 396444293,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "width": "69.5 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 396444295,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 485556246,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "tunnel": "building_passage",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 485556247,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 496989302,
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:left": "lane",
+        "cycleway:left:buffer": "no",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "Washington Street",
+        "name:etymology:wikidata": "Q23",
+        "name:ko": "워싱턴 스트리트",
+        "name:ru": "Вашингтон-стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q4105528",
+        "wikipedia": "en:Washington Street (Manhattan)"
+      }
+    },
+    {
+      "id": 500182595,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "hgv": "no",
+        "highway": "secondary",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 500182596,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "destination": "9th Avenue;West 30th Street",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "concrete",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 541329572,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 17th Street",
+        "name:ru": "Западная 17-я стрит",
+        "name_1": "West 17 Street",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "surface": "sett"
+      }
+    },
+    {
+      "id": 589494594,
+      "tags": {
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 597821266,
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "track",
+        "cycleway:right:oneway": "yes",
+        "highway": "residential",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 26th Street",
+        "name:ru": "Западная 26-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 708353365,
+      "tags": {
+        "bicycle": "yes",
+        "covered": "yes",
+        "cycleway:right": "lane",
+        "hgv": "local",
+        "highway": "primary",
+        "maxspeed": "25 mph",
+        "name": "West 30th Street",
+        "name:ru": "Западная 30-я стрит",
+        "name_1": "West 30 Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 708353367,
+      "tags": {
+        "bicycle": "yes",
+        "covered": "partial",
+        "cycleway:right": "lane",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "West 30th Street",
+        "name:ru": "Западная 30-я стрит",
+        "name_1": "West 30 Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 711147864,
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "highway": "unclassified",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 29th Street",
+        "name:ru": "Западная 29-я стрит",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 846127259,
+      "tags": {
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 25th Street",
+        "name:ru": "Западная 25-я стрит",
+        "oneway": "yes",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 939613202,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1021481767,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1021481768,
+      "tags": {
+        "covered": "partial",
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1203138885,
+      "tags": {
+        "bicycle": "yes",
+        "covered": "partial",
+        "cycleway:right": "lane",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "West 30th Street",
+        "name:ru": "Западная 30-я стрит",
+        "name_1": "West 30 Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 1238990621,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "foot": "no",
+        "hgv": "no",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 1238990622,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "destination": "9th Avenue;West 30th Street",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 1238990624,
+      "tags": {
+        "alt_name": "Lincoln Tunnel Approach",
+        "bicycle": "no",
+        "destination": "9th Avenue;West 30th Street",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 1518515021,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "turn:lanes": "|||right",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1518515022,
+      "tags": {
+        "covered": "partial",
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "turn:lanes": "|||right",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523228632,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523228633,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "width": "69.6 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523228635,
+      "tags": {
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "West 28th Street",
+        "name:ru": "Западная 28-я стрит",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 1523410347,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "highway": "residential",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "25 mph",
+        "name": "West 16th Street",
+        "name:ru": "Западная 16-я стрит",
+        "name_1": "West 16 Street",
+        "oneway": "yes",
+        "oneway:bicycle": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 1523410348,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523410349,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523963395,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "cycleway:right": "no",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1523963396,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "width": "69.5 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1531298484,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1531298485,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "3",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1534878411,
+      "tags": {
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "6",
+        "maxspeed": "25 mph",
+        "name": "11th Avenue",
+        "name:ru": "11-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130405",
+        "wikipedia": "en:Eleventh Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1536522661,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "highway": "primary",
+        "lanes": "4",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    },
+    {
+      "id": 1558816626,
+      "tags": {
+        "bicycle": "no",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 1558816627,
+      "tags": {
+        "bicycle": "no",
+        "foot": "no",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "name": "Dyer Avenue",
+        "oneway": "yes",
+        "source:name": "https://data.cityofnewyork.us/d/xh5f-79hn?category=dataset&view_name=Street-Centerline",
+        "surface": "asphalt",
+        "wikidata": "Q5318555",
+        "wikipedia": "en:Dyer Avenue"
+      }
+    },
+    {
+      "id": 1593356758,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:oneway": "yes",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "5",
+        "maxspeed": "25 mph",
+        "name": "10th Avenue",
+        "name:ru": "10-я Авеню",
+        "oneway": "yes",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "turn:lanes": "left|left|none|none|none",
+        "width": "69.5 ft",
+        "wikidata": "Q130388",
+        "wikipedia": "en:Tenth Avenue (Manhattan)"
+      }
+    }
+  ],
+  "crossings": [
+    {
+      "street": "West 14th Street",
+      "street_way": 196117075,
+      "deck_way": 277951749,
+      "lat_lon": [
+        40.7419562,
+        -74.0077306
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 15th Street",
+      "street_way": 46334602,
+      "deck_way": 277951749,
+      "lat_lon": [
+        40.7427216,
+        -74.0074349
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 15th Street",
+      "street_way": 46334602,
+      "deck_way": 277951748,
+      "lat_lon": [
+        40.7427461,
+        -74.007494
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 16th Street",
+      "street_way": 1523410347,
+      "deck_way": 1501251547,
+      "lat_lon": [
+        40.7433581,
+        -74.0069716
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 194923800,
+      "deck_way": 1501251547,
+      "lat_lon": [
+        40.7438616,
+        -74.0069551
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 17th Street",
+      "street_way": 541329572,
+      "deck_way": 1501251547,
+      "lat_lon": [
+        40.7441335,
+        -74.0069779
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 18th Street",
+      "street_way": 194923794,
+      "deck_way": 1501251547,
+      "lat_lon": [
+        40.7448409,
+        -74.0068479
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 19th Street",
+      "street_way": 22914182,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7454371,
+        -74.0064434
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 20th Street",
+      "street_way": 5669643,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7460509,
+        -74.0060888
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 21st Street",
+      "street_way": 22914180,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7466402,
+        -74.0056593
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 22nd Street",
+      "street_way": 5670247,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7472613,
+        -74.0051969
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 23rd Street",
+      "street_way": 116672333,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7479184,
+        -74.0046789
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 24th Street",
+      "street_way": 22904055,
+      "deck_way": 350563861,
+      "lat_lon": [
+        40.7485934,
+        -74.0042459
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 25th Street",
+      "street_way": 846127259,
+      "deck_way": 1169896439,
+      "lat_lon": [
+        40.7491921,
+        -74.0037496
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 26th Street",
+      "street_way": 597821266,
+      "deck_way": 277945817,
+      "lat_lon": [
+        40.7498298,
+        -74.0032857
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 26th Street",
+      "street_way": 597821266,
+      "deck_way": 1169896440,
+      "lat_lon": [
+        40.7498559,
+        -74.003348
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 27th Street",
+      "street_way": 22916379,
+      "deck_way": 558490192,
+      "lat_lon": [
+        40.7504644,
+        -74.0029105
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 28th Street",
+      "street_way": 1523228635,
+      "deck_way": 558490192,
+      "lat_lon": [
+        40.7510705,
+        -74.0024651
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 5670275,
+      "deck_way": 1021481785,
+      "lat_lon": [
+        40.7516926,
+        -73.9997626
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 29th Street",
+      "street_way": 711147864,
+      "deck_way": 558490192,
+      "lat_lon": [
+        40.7517101,
+        -74.002013
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 5670275,
+      "deck_way": 1080012421,
+      "lat_lon": [
+        40.7517405,
+        -73.9997685
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1558816627,
+      "deck_way": 1080012421,
+      "lat_lon": [
+        40.7517962,
+        -73.9997284
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 500182595,
+      "deck_way": 1080012421,
+      "lat_lon": [
+        40.7518202,
+        -73.9997112
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 30th Street",
+      "street_way": 1203138885,
+      "deck_way": 1185582164,
+      "lat_lon": [
+        40.7520384,
+        -74.0008945
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1021481768,
+      "deck_way": 1185582162,
+      "lat_lon": [
+        40.7520437,
+        -74.0010025
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 30th Street",
+      "street_way": 708353367,
+      "deck_way": 1185582162,
+      "lat_lon": [
+        40.7521037,
+        -74.0010477
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 31st Street",
+      "street_way": 46490537,
+      "deck_way": 1080012421,
+      "lat_lon": [
+        40.7522234,
+        -73.9994214
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 30th Street",
+      "street_way": 708353365,
+      "deck_way": 1239197097,
+      "lat_lon": [
+        40.7525661,
+        -74.0021472
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "11th Avenue",
+      "street_way": 1534878411,
+      "deck_way": 1239166218,
+      "lat_lon": [
+        40.7534232,
+        -74.0037134
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    },
+    {
+      "street": "West 33rd Street",
+      "street_way": 46481752,
+      "deck_way": 1168715452,
+      "lat_lon": [
+        40.7562181,
+        -74.005081
+      ],
+      "shared_nodes": [],
+      "shared_nodes_at_crossing": [],
+      "status": "GRADE_SEPARATED_DISCONNECTED"
+    }
+  ],
+  "parallel_samples": [
+    {
+      "street": "Dyer Avenue",
+      "street_way": 5670275,
+      "deck_way": 1021481785,
+      "sample_offset_metres": 10.0
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 5670275,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 24.6
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277885758,
+      "sample_offset_metres": 38.3
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277885766,
+      "sample_offset_metres": 16.9
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945772,
+      "sample_offset_metres": 28.2
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945773,
+      "sample_offset_metres": 15.1
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945774,
+      "sample_offset_metres": 23.8
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945775,
+      "sample_offset_metres": 35.6
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945776,
+      "sample_offset_metres": 56.1
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 277945777,
+      "sample_offset_metres": 46.6
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 280480585,
+      "sample_offset_metres": 59.6
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 1077054294,
+      "sample_offset_metres": 57.0
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 1077054295,
+      "sample_offset_metres": 46.4
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 1077054296,
+      "sample_offset_metres": 37.7
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 5673605,
+      "deck_way": 1077054297,
+      "sample_offset_metres": 19.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 277885776,
+      "sample_offset_metres": 41.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 277945776,
+      "sample_offset_metres": 56.0
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 277945777,
+      "sample_offset_metres": 63.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 277951748,
+      "sample_offset_metres": 44.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 277951749,
+      "sample_offset_metres": 45.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22897720,
+      "deck_way": 1077054294,
+      "sample_offset_metres": 60.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22909152,
+      "deck_way": 277885765,
+      "sample_offset_metres": 41.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22909152,
+      "deck_way": 277885776,
+      "sample_offset_metres": 63.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22909152,
+      "deck_way": 277951748,
+      "sample_offset_metres": 20.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22909152,
+      "deck_way": 277951749,
+      "sample_offset_metres": 26.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 22909152,
+      "deck_way": 277951750,
+      "sample_offset_metres": 46.2
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 46226335,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 4.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 46490540,
+      "deck_way": 277945795,
+      "sample_offset_metres": 56.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 46490540,
+      "deck_way": 277945801,
+      "sample_offset_metres": 61.2
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 46490540,
+      "deck_way": 350563861,
+      "sample_offset_metres": 49.8
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277885764,
+      "sample_offset_metres": 14.0
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277885766,
+      "sample_offset_metres": 16.9
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277945772,
+      "sample_offset_metres": 31.2
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277945773,
+      "sample_offset_metres": 20.9
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277945774,
+      "sample_offset_metres": 48.4
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 277945775,
+      "sample_offset_metres": 55.2
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 280480585,
+      "sample_offset_metres": 11.9
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 1077054297,
+      "sample_offset_metres": 15.5
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 46610721,
+      "deck_way": 1275409964,
+      "sample_offset_metres": 27.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 127693200,
+      "deck_way": 350563861,
+      "sample_offset_metres": 46.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 127693200,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 44.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 194923800,
+      "deck_way": 277885765,
+      "sample_offset_metres": 48.2
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 194923800,
+      "deck_way": 277951750,
+      "sample_offset_metres": 28.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 194923800,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 20.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 226041041,
+      "deck_way": 350563861,
+      "sample_offset_metres": 53.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 226041042,
+      "deck_way": 277945795,
+      "sample_offset_metres": 57.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 226041042,
+      "deck_way": 350563861,
+      "sample_offset_metres": 49.9
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444293,
+      "deck_way": 277945817,
+      "sample_offset_metres": 49.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444293,
+      "deck_way": 309346177,
+      "sample_offset_metres": 49.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444293,
+      "deck_way": 350563861,
+      "sample_offset_metres": 60.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444293,
+      "deck_way": 1169896439,
+      "sample_offset_metres": 49.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444293,
+      "deck_way": 1169896440,
+      "sample_offset_metres": 55.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 396444295,
+      "deck_way": 558490192,
+      "sample_offset_metres": 56.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556246,
+      "deck_way": 277885765,
+      "sample_offset_metres": 19.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556246,
+      "deck_way": 277951748,
+      "sample_offset_metres": 51.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556246,
+      "deck_way": 277951749,
+      "sample_offset_metres": 52.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556246,
+      "deck_way": 277951750,
+      "sample_offset_metres": 26.0
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556246,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 44.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556247,
+      "deck_way": 277885765,
+      "sample_offset_metres": 19.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556247,
+      "deck_way": 277951748,
+      "sample_offset_metres": 24.2
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556247,
+      "deck_way": 277951749,
+      "sample_offset_metres": 28.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556247,
+      "deck_way": 277951750,
+      "sample_offset_metres": 26.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 485556247,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 50.3
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 496989302,
+      "deck_way": 277885764,
+      "sample_offset_metres": 50.8
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 496989302,
+      "deck_way": 280480585,
+      "sample_offset_metres": 14.9
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 496989302,
+      "deck_way": 1077054297,
+      "sample_offset_metres": 58.2
+    },
+    {
+      "street": "Washington Street",
+      "street_way": 496989302,
+      "deck_way": 1275409964,
+      "sample_offset_metres": 41.1
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 500182595,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 13.5
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 500182596,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 4.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 589494594,
+      "deck_way": 277885775,
+      "sample_offset_metres": 62.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 589494594,
+      "deck_way": 277885776,
+      "sample_offset_metres": 32.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 589494594,
+      "deck_way": 277951748,
+      "sample_offset_metres": 19.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 589494594,
+      "deck_way": 277951749,
+      "sample_offset_metres": 24.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 939613202,
+      "deck_way": 277945801,
+      "sample_offset_metres": 53.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 939613202,
+      "deck_way": 350563861,
+      "sample_offset_metres": 49.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1021481767,
+      "deck_way": 1185582164,
+      "sample_offset_metres": 20.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1021481768,
+      "deck_way": 1185582164,
+      "sample_offset_metres": 8.3
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1238990621,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 20.1
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1238990622,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 20.4
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1238990624,
+      "deck_way": 1080012421,
+      "sample_offset_metres": 15.0
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1518515021,
+      "deck_way": 1185582164,
+      "sample_offset_metres": 14.2
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1518515022,
+      "deck_way": 1185582164,
+      "sample_offset_metres": 8.5
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523228632,
+      "deck_way": 558490192,
+      "sample_offset_metres": 57.3
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523228632,
+      "deck_way": 1185582164,
+      "sample_offset_metres": 14.6
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523228633,
+      "deck_way": 558490192,
+      "sample_offset_metres": 56.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523228633,
+      "deck_way": 1169896440,
+      "sample_offset_metres": 62.9
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410348,
+      "deck_way": 277885765,
+      "sample_offset_metres": 20.0
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410348,
+      "deck_way": 277951748,
+      "sample_offset_metres": 58.0
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410348,
+      "deck_way": 277951749,
+      "sample_offset_metres": 58.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410348,
+      "deck_way": 277951750,
+      "sample_offset_metres": 25.9
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410348,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 25.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523410349,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 17.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523963395,
+      "deck_way": 277945801,
+      "sample_offset_metres": 56.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523963395,
+      "deck_way": 350563861,
+      "sample_offset_metres": 50.1
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523963396,
+      "deck_way": 309346177,
+      "sample_offset_metres": 53.8
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523963396,
+      "deck_way": 350563861,
+      "sample_offset_metres": 49.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1523963396,
+      "deck_way": 1169896439,
+      "sample_offset_metres": 49.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1531298484,
+      "deck_way": 350563861,
+      "sample_offset_metres": 54.4
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1531298485,
+      "deck_way": 350563861,
+      "sample_offset_metres": 46.7
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1536522661,
+      "deck_way": 1501251547,
+      "sample_offset_metres": 17.6
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1558816626,
+      "deck_way": 1021481785,
+      "sample_offset_metres": 30.0
+    },
+    {
+      "street": "Dyer Avenue",
+      "street_way": 1558816627,
+      "deck_way": 1021481785,
+      "sample_offset_metres": 17.9
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1593356758,
+      "deck_way": 277945817,
+      "sample_offset_metres": 60.2
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1593356758,
+      "deck_way": 558490192,
+      "sample_offset_metres": 57.9
+    },
+    {
+      "street": "10th Avenue",
+      "street_way": 1593356758,
+      "deck_way": 1169896440,
+      "sample_offset_metres": 56.2
+    }
+  ],
+  "access": [
+    {
+      "name": "Gansevoort Street",
+      "kind": "elevator",
+      "status": "mapped_connection",
+      "note": "Elevator footprint with distinct lower and upper interfaces. Treat it as a portal.",
+      "lat_lon": [
+        40.7394188,
+        -74.0083754
+      ],
+      "candidate_way_ids": [
+        888695585,
+        1275409965,
+        1275409962,
+        1275409964
+      ],
+      "street_to_deck_way_ids": [
+        888695585,
+        1275409965,
+        1275409962,
+        1275409964
+      ],
+      "junctions": [
+        {
+          "from_way": 888695585,
+          "node": 11842373512,
+          "to_way": 1275409965
+        },
+        {
+          "from_way": 1275409965,
+          "node": 11842373511,
+          "to_way": 1275409962
+        },
+        {
+          "from_way": 1275409962,
+          "node": 11842373510,
+          "to_way": 1275409964
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [
+        1275409962
+      ],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "Gansevoort Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7394286,
+        -74.0082076
+      ],
+      "candidate_way_ids": [
+        888695585,
+        111772925,
+        277885763,
+        277885762,
+        277885761,
+        277885760,
+        277885759,
+        277885764
+      ],
+      "street_to_deck_way_ids": [
+        888695585,
+        111772925,
+        277885763,
+        277885762,
+        277885761,
+        277885760,
+        277885759,
+        277885764
+      ],
+      "junctions": [
+        {
+          "from_way": 888695585,
+          "node": 8262308738,
+          "to_way": 111772925
+        },
+        {
+          "from_way": 111772925,
+          "node": 1272608956,
+          "to_way": 277885763
+        },
+        {
+          "from_way": 277885763,
+          "node": 2823299568,
+          "to_way": 277885762
+        },
+        {
+          "from_way": 277885762,
+          "node": 2823299567,
+          "to_way": 277885761
+        },
+        {
+          "from_way": 277885761,
+          "node": 2823299566,
+          "to_way": 277885760
+        },
+        {
+          "from_way": 277885760,
+          "node": 2823299565,
+          "to_way": 277885759
+        },
+        {
+          "from_way": 277885759,
+          "node": 2823299564,
+          "to_way": 277885764
+        }
+      ],
+      "stairs": [
+        277885763,
+        277885761,
+        277885759
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 14th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7419052,
+        -74.0076091
+      ],
+      "candidate_way_ids": [
+        196117075,
+        261569316,
+        277885767,
+        277885768,
+        277885769,
+        277885776
+      ],
+      "street_to_deck_way_ids": [
+        196117075,
+        261569316,
+        277885767,
+        277885768,
+        277885769,
+        277885776
+      ],
+      "junctions": [
+        {
+          "from_way": 196117075,
+          "node": 2671667947,
+          "to_way": 261569316
+        },
+        {
+          "from_way": 261569316,
+          "node": 2823299588,
+          "to_way": 277885767
+        },
+        {
+          "from_way": 277885767,
+          "node": 2823299587,
+          "to_way": 277885768
+        },
+        {
+          "from_way": 277885768,
+          "node": 2823299589,
+          "to_way": 277885769
+        },
+        {
+          "from_way": 277885769,
+          "node": 2823299590,
+          "to_way": 277885776
+        }
+      ],
+      "stairs": [
+        277885767,
+        277885769
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 14th Street",
+      "kind": "elevator",
+      "status": "mapped_connection",
+      "note": "Both sides meet the same node. The lower approach has an unusual layer=-1 tag.",
+      "lat_lon": [
+        40.7419164,
+        -74.0079248
+      ],
+      "candidate_way_ids": [
+        1054120756,
+        1184565792,
+        277885775
+      ],
+      "street_to_deck_way_ids": [
+        1054120756,
+        1184565792,
+        277885775
+      ],
+      "junctions": [
+        {
+          "from_way": 1054120756,
+          "node": 11002480618,
+          "to_way": 1184565792
+        },
+        {
+          "from_way": 1184565792,
+          "node": 2823300832,
+          "to_way": 277885775
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": 2823300832,
+      "elevator_node_tags": {
+        "highway": "elevator",
+        "level": "1;3"
+      },
+      "elevator_incident_ways": [
+        277885775,
+        1184565792
+      ],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 16th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "Operator shop notice lists a temporary closure for repairs.",
+      "lat_lon": [
+        40.7433226,
+        -74.0068872
+      ],
+      "candidate_way_ids": [
+        1523410347,
+        350565058,
+        1501251547
+      ],
+      "street_to_deck_way_ids": [
+        1523410347,
+        350565058,
+        1501251547
+      ],
+      "junctions": [
+        {
+          "from_way": 1523410347,
+          "node": 2671667948,
+          "to_way": 350565058
+        },
+        {
+          "from_way": 350565058,
+          "node": 2823833444,
+          "to_way": 1501251547
+        }
+      ],
+      "stairs": [
+        350565058
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 16th Street",
+      "kind": "elevator",
+      "status": "unresolved",
+      "note": "No incident ways in the extract. Operator shop notice lists a temporary closure for repairs.",
+      "lat_lon": [
+        40.7434744,
+        -74.0068419
+      ],
+      "candidate_way_ids": [],
+      "street_to_deck_way_ids": [],
+      "junctions": [],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": 5208498559,
+      "elevator_node_tags": {
+        "access": "yes",
+        "highway": "elevator",
+        "level": "1;3",
+        "wheelchair": "yes"
+      },
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 17th Street vicinity",
+      "kind": "stairs",
+      "status": "review_required",
+      "note": "Mapped staircase near West 17th. The temporary public entrance was reported removed.",
+      "lat_lon": [
+        40.7442323,
+        -74.0070265
+      ],
+      "candidate_way_ids": [
+        1234764334,
+        1234764335,
+        1234764336,
+        1234764338,
+        1234764337
+      ],
+      "street_to_deck_way_ids": [
+        1234764334,
+        1234764335,
+        1234764336,
+        1234764338,
+        1234764337
+      ],
+      "junctions": [
+        {
+          "from_way": 1234764334,
+          "node": 11461297079,
+          "to_way": 1234764335
+        },
+        {
+          "from_way": 1234764335,
+          "node": 11461297080,
+          "to_way": 1234764336
+        },
+        {
+          "from_way": 1234764336,
+          "node": 11461297084,
+          "to_way": 1234764338
+        },
+        {
+          "from_way": 1234764338,
+          "node": 11461297089,
+          "to_way": 1234764337
+        }
+      ],
+      "stairs": [
+        1234764336,
+        1234764338
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 18th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "The street crossing and the nearby stair entrance are distinct features.",
+      "lat_lon": [
+        40.7447926,
+        -74.0067347
+      ],
+      "candidate_way_ids": [
+        194923794,
+        261569305,
+        277945793,
+        277945792,
+        277945789,
+        277945788,
+        277945786,
+        277945785,
+        277945787,
+        1501251547
+      ],
+      "street_to_deck_way_ids": [
+        194923794,
+        261569305,
+        277945793,
+        277945792,
+        277945789,
+        277945788,
+        277945786,
+        277945785,
+        277945787,
+        1501251547
+      ],
+      "junctions": [
+        {
+          "from_way": 194923794,
+          "node": 2671667952,
+          "to_way": 261569305
+        },
+        {
+          "from_way": 261569305,
+          "node": 2671667950,
+          "to_way": 277945793
+        },
+        {
+          "from_way": 277945793,
+          "node": 2823833478,
+          "to_way": 277945792
+        },
+        {
+          "from_way": 277945792,
+          "node": 2823833483,
+          "to_way": 277945789
+        },
+        {
+          "from_way": 277945789,
+          "node": 2823833482,
+          "to_way": 277945788
+        },
+        {
+          "from_way": 277945788,
+          "node": 2823833479,
+          "to_way": 277945786
+        },
+        {
+          "from_way": 277945786,
+          "node": 2823833477,
+          "to_way": 277945785
+        },
+        {
+          "from_way": 277945785,
+          "node": 2823833476,
+          "to_way": 277945787
+        },
+        {
+          "from_way": 277945787,
+          "node": 2823833481,
+          "to_way": 1501251547
+        }
+      ],
+      "stairs": [
+        277945792,
+        277945788,
+        277945785
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 20th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "The December 7 access-chart check reported a temporary reconstruction closure.",
+      "lat_lon": [
+        40.7459887,
+        -74.0059426
+      ],
+      "candidate_way_ids": [
+        5669643,
+        261569307,
+        277945791,
+        277945790,
+        277945784,
+        277945783,
+        277945782,
+        261569309,
+        277945781,
+        350563861
+      ],
+      "street_to_deck_way_ids": [
+        5669643,
+        261569307,
+        277945791,
+        277945790,
+        277945784,
+        277945783,
+        277945782,
+        261569309,
+        277945781,
+        350563861
+      ],
+      "junctions": [
+        {
+          "from_way": 5669643,
+          "node": 2671667955,
+          "to_way": 261569307
+        },
+        {
+          "from_way": 261569307,
+          "node": 2671667953,
+          "to_way": 277945791
+        },
+        {
+          "from_way": 277945791,
+          "node": 2823833489,
+          "to_way": 277945790
+        },
+        {
+          "from_way": 277945790,
+          "node": 2823833475,
+          "to_way": 277945784
+        },
+        {
+          "from_way": 277945784,
+          "node": 2823833474,
+          "to_way": 277945783
+        },
+        {
+          "from_way": 277945783,
+          "node": 2823833473,
+          "to_way": 277945782
+        },
+        {
+          "from_way": 277945782,
+          "node": 2823833470,
+          "to_way": 261569309
+        },
+        {
+          "from_way": 261569309,
+          "node": 2671667954,
+          "to_way": 277945781
+        },
+        {
+          "from_way": 277945781,
+          "node": 2823833471,
+          "to_way": 350563861
+        }
+      ],
+      "stairs": [
+        277945790,
+        277945783,
+        261569309
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 23rd Street",
+      "kind": "elevator",
+      "status": "unresolved",
+      "note": "Official access is documented. The mapped node has no incident ways.",
+      "lat_lon": [
+        40.7478143,
+        -74.0047067
+      ],
+      "candidate_way_ids": [],
+      "street_to_deck_way_ids": [],
+      "junctions": [],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": 5208498560,
+      "elevator_node_tags": {
+        "access": "yes",
+        "highway": "elevator",
+        "level": "1;3",
+        "wheelchair": "yes"
+      },
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 23rd Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7480171,
+        -74.0046596
+      ],
+      "candidate_way_ids": [
+        1111964121,
+        277945798,
+        277945799,
+        277945800,
+        277945801
+      ],
+      "street_to_deck_way_ids": [
+        1111964121,
+        277945798,
+        277945799,
+        277945800,
+        277945801
+      ],
+      "junctions": [
+        {
+          "from_way": 1111964121,
+          "node": 10173035607,
+          "to_way": 277945798
+        },
+        {
+          "from_way": 277945798,
+          "node": 2823833539,
+          "to_way": 277945799
+        },
+        {
+          "from_way": 277945799,
+          "node": 2823833540,
+          "to_way": 277945800
+        },
+        {
+          "from_way": 277945800,
+          "node": 2823833541,
+          "to_way": 277945801
+        }
+      ],
+      "stairs": [
+        277945798,
+        277945800
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 26th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "The December 7 access-chart check reported a temporary reconstruction closure.",
+      "lat_lon": [
+        40.7499382,
+        -74.0034077
+      ],
+      "candidate_way_ids": [
+        888695648,
+        469001908,
+        1169896440
+      ],
+      "street_to_deck_way_ids": [
+        888695648,
+        469001908,
+        1169896440
+      ],
+      "junctions": [
+        {
+          "from_way": 888695648,
+          "node": 4634276418,
+          "to_way": 469001908
+        },
+        {
+          "from_way": 469001908,
+          "node": 4634276417,
+          "to_way": 1169896440
+        }
+      ],
+      "stairs": [
+        469001908
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 28th Street",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7510799,
+        -74.0024878
+      ],
+      "candidate_way_ids": [
+        1549124940,
+        277945809,
+        277945807,
+        277945808,
+        277945806,
+        277945805,
+        277945803,
+        277945804,
+        558490192
+      ],
+      "street_to_deck_way_ids": [
+        1549124940,
+        277945809,
+        277945807,
+        277945808,
+        277945806,
+        277945805,
+        277945803,
+        277945804,
+        558490192
+      ],
+      "junctions": [
+        {
+          "from_way": 1549124940,
+          "node": 2823833578,
+          "to_way": 277945809
+        },
+        {
+          "from_way": 277945809,
+          "node": 2823833577,
+          "to_way": 277945807
+        },
+        {
+          "from_way": 277945807,
+          "node": 2823833576,
+          "to_way": 277945808
+        },
+        {
+          "from_way": 277945808,
+          "node": 2823833575,
+          "to_way": 277945806
+        },
+        {
+          "from_way": 277945806,
+          "node": 2823833574,
+          "to_way": 277945805
+        },
+        {
+          "from_way": 277945805,
+          "node": 2823833573,
+          "to_way": 277945803
+        },
+        {
+          "from_way": 277945803,
+          "node": 2823833566,
+          "to_way": 277945804
+        },
+        {
+          "from_way": 277945804,
+          "node": 2823833569,
+          "to_way": 558490192
+        }
+      ],
+      "stairs": [
+        277945807,
+        277945806,
+        277945803
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street, Spur south-side candidate",
+      "kind": "stairs",
+      "status": "review_required",
+      "note": "Mapped south-side Spur stairs. Confirm the match to the operator's named southeast entrance.",
+      "lat_lon": [
+        40.7519394,
+        -74.0007831
+      ],
+      "candidate_way_ids": [
+        1111993973,
+        1021481780,
+        1021481782,
+        1184564891,
+        1021481781,
+        1184564890,
+        1185582162
+      ],
+      "street_to_deck_way_ids": [
+        1111993973,
+        1021481780,
+        1021481782,
+        1184564891,
+        1021481781,
+        1184564890,
+        1185582162
+      ],
+      "junctions": [
+        {
+          "from_way": 1111993973,
+          "node": 9421123814,
+          "to_way": 1021481780
+        },
+        {
+          "from_way": 1021481780,
+          "node": 9421123815,
+          "to_way": 1021481782
+        },
+        {
+          "from_way": 1021481782,
+          "node": 9421123817,
+          "to_way": 1184564891
+        },
+        {
+          "from_way": 1184564891,
+          "node": 9421123816,
+          "to_way": 1021481781
+        },
+        {
+          "from_way": 1021481781,
+          "node": 11002504778,
+          "to_way": 1184564890
+        },
+        {
+          "from_way": 1184564890,
+          "node": 9441264630,
+          "to_way": 1185582162
+        }
+      ],
+      "stairs": [
+        1021481782,
+        1021481781
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 31st Street and Dyer Avenue",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7521091,
+        -73.998979
+      ],
+      "candidate_way_ids": [
+        1184564592,
+        1184564591,
+        1184564588,
+        1184564589,
+        1184032984,
+        1080012421
+      ],
+      "street_to_deck_way_ids": [
+        1184564592,
+        1184564591,
+        1184564588,
+        1184564589,
+        1184032984,
+        1080012421
+      ],
+      "junctions": [
+        {
+          "from_way": 1184564592,
+          "node": 11002532989,
+          "to_way": 1184564591
+        },
+        {
+          "from_way": 1184564591,
+          "node": 11002532981,
+          "to_way": 1184564588
+        },
+        {
+          "from_way": 1184564588,
+          "node": 11002532984,
+          "to_way": 1184564589
+        },
+        {
+          "from_way": 1184564589,
+          "node": 11002532983,
+          "to_way": 1184032984
+        },
+        {
+          "from_way": 1184032984,
+          "node": 9659742202,
+          "to_way": 1080012421
+        }
+      ],
+      "stairs": [
+        1184564588
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "Manhattan West plaza",
+      "kind": "step_free",
+      "status": "mapped_connection",
+      "note": "Continuous pedestrian approach from the plaza. This is separate from the Dyer Avenue elevator.",
+      "lat_lon": [
+        40.7522578,
+        -73.9973358
+      ],
+      "candidate_way_ids": [
+        1021258258,
+        1184032988,
+        1184032984,
+        1080012421
+      ],
+      "street_to_deck_way_ids": [
+        1021258258,
+        1184032988,
+        1184032984,
+        1080012421
+      ],
+      "junctions": [
+        {
+          "from_way": 1021258258,
+          "node": 10995379687,
+          "to_way": 1184032988
+        },
+        {
+          "from_way": 1184032988,
+          "node": 10995379676,
+          "to_way": 1184032984
+        },
+        {
+          "from_way": 1184032984,
+          "node": 9659742202,
+          "to_way": 1080012421
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 31st Street and Dyer Avenue",
+      "kind": "elevator",
+      "status": "unresolved",
+      "note": "The elevator point touches one approach only. The opposite landing is unresolved.",
+      "lat_lon": [
+        40.7522591,
+        -73.9992711
+      ],
+      "candidate_way_ids": [],
+      "street_to_deck_way_ids": [],
+      "junctions": [],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": 11002532986,
+      "elevator_node_tags": {
+        "highway": "elevator"
+      },
+      "elevator_incident_ways": [
+        1184564590
+      ],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street southwest",
+      "kind": "elevator",
+      "status": "mapped_connection",
+      "note": "Both sides meet the same elevator node. Served levels are absent.",
+      "lat_lon": [
+        40.7523252,
+        -74.0018522
+      ],
+      "candidate_way_ids": [
+        888552488,
+        277945814,
+        277945810
+      ],
+      "street_to_deck_way_ids": [
+        888552488,
+        277945814,
+        277945810
+      ],
+      "junctions": [
+        {
+          "from_way": 888552488,
+          "node": 8261122833,
+          "to_way": 277945814
+        },
+        {
+          "from_way": 277945814,
+          "node": 2823833584,
+          "to_way": 277945810
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": 2823833584,
+      "elevator_node_tags": {
+        "access": "yes",
+        "highway": "elevator",
+        "name": "30th Street Southwest",
+        "wheelchair": "yes"
+      },
+      "elevator_incident_ways": [
+        277945810,
+        277945814
+      ],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street, Spur north-side candidate",
+      "kind": "stairs",
+      "status": "review_required",
+      "note": "Mapped north-side Spur stairs. Confirm the match to the operator's named northwest entrance.",
+      "lat_lon": [
+        40.7523505,
+        -74.0011356
+      ],
+      "candidate_way_ids": [
+        1021481778,
+        1021481779,
+        1021481784,
+        1185582162
+      ],
+      "street_to_deck_way_ids": [
+        1021481778,
+        1021481779,
+        1021481784,
+        1185582162
+      ],
+      "junctions": [
+        {
+          "from_way": 1021481778,
+          "node": 9421123785,
+          "to_way": 1021481779
+        },
+        {
+          "from_way": 1021481779,
+          "node": 9421123787,
+          "to_way": 1021481784
+        },
+        {
+          "from_way": 1021481784,
+          "node": 3091412475,
+          "to_way": 1185582162
+        }
+      ],
+      "stairs": [
+        1021481779
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street southwest",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7523512,
+        -74.0018071
+      ],
+      "candidate_way_ids": [
+        888552488,
+        277945814,
+        1239241133,
+        181375637,
+        277945812,
+        277945811,
+        1023817125,
+        277945810
+      ],
+      "street_to_deck_way_ids": [
+        888552488,
+        277945814,
+        1239241133,
+        181375637,
+        277945812,
+        277945811,
+        1023817125,
+        277945810
+      ],
+      "junctions": [
+        {
+          "from_way": 888552488,
+          "node": 8261122833,
+          "to_way": 277945814
+        },
+        {
+          "from_way": 277945814,
+          "node": 11512398103,
+          "to_way": 1239241133
+        },
+        {
+          "from_way": 1239241133,
+          "node": 1918048635,
+          "to_way": 181375637
+        },
+        {
+          "from_way": 181375637,
+          "node": 371247801,
+          "to_way": 277945812
+        },
+        {
+          "from_way": 277945812,
+          "node": 2823833583,
+          "to_way": 277945811
+        },
+        {
+          "from_way": 277945811,
+          "node": 2823833582,
+          "to_way": 1023817125
+        },
+        {
+          "from_way": 1023817125,
+          "node": 2823833580,
+          "to_way": 277945810
+        }
+      ],
+      "stairs": [
+        181375637,
+        277945811
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street, Hudson Yards",
+      "kind": "step_free",
+      "status": "mapped_connection",
+      "note": "The operator calls this a ramp from the Hudson Yards plaza. The link has no incline value.",
+      "lat_lon": [
+        40.7528912,
+        -74.0022876
+      ],
+      "candidate_way_ids": [
+        888552424,
+        1203138824,
+        1239197095
+      ],
+      "street_to_deck_way_ids": [
+        888552424,
+        1203138824,
+        1239197095
+      ],
+      "junctions": [
+        {
+          "from_way": 888552424,
+          "node": 11153346369,
+          "to_way": 1203138824
+        },
+        {
+          "from_way": 1203138824,
+          "node": 3091412107,
+          "to_way": 1239197095
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 30th Street and 11th Avenue",
+      "kind": "stairs",
+      "status": "mapped_connection",
+      "note": "",
+      "lat_lon": [
+        40.7533708,
+        -74.0039143
+      ],
+      "candidate_way_ids": [
+        575622907,
+        888552359,
+        1021760873,
+        1021760872,
+        1021760871,
+        1021760870,
+        1021760869,
+        305761606,
+        1021760868,
+        1021760874,
+        1239166223,
+        1239197095
+      ],
+      "street_to_deck_way_ids": [
+        575622907,
+        888552359,
+        1021760873,
+        1021760872,
+        1021760871,
+        1021760870,
+        1021760869,
+        305761606,
+        1021760868,
+        1021760874,
+        1239166223,
+        1239197095
+      ],
+      "junctions": [
+        {
+          "from_way": 575622907,
+          "node": 8261122119,
+          "to_way": 888552359
+        },
+        {
+          "from_way": 888552359,
+          "node": 9423683634,
+          "to_way": 1021760873
+        },
+        {
+          "from_way": 1021760873,
+          "node": 9423683633,
+          "to_way": 1021760872
+        },
+        {
+          "from_way": 1021760872,
+          "node": 9423683632,
+          "to_way": 1021760871
+        },
+        {
+          "from_way": 1021760871,
+          "node": 9423683629,
+          "to_way": 1021760870
+        },
+        {
+          "from_way": 1021760870,
+          "node": 9423683628,
+          "to_way": 1021760869
+        },
+        {
+          "from_way": 1021760869,
+          "node": 3104245069,
+          "to_way": 305761606
+        },
+        {
+          "from_way": 305761606,
+          "node": 3104245070,
+          "to_way": 1021760868
+        },
+        {
+          "from_way": 1021760868,
+          "node": 9423683625,
+          "to_way": 1021760874
+        },
+        {
+          "from_way": 1021760874,
+          "node": 9423683635,
+          "to_way": 1239166223
+        },
+        {
+          "from_way": 1239166223,
+          "node": 11511635748,
+          "to_way": 1239197095
+        }
+      ],
+      "stairs": [
+        1021760872,
+        1021760870,
+        305761606,
+        1021760874
+      ],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": []
+    },
+    {
+      "name": "West 34th Street and 12th Avenue",
+      "kind": "step_free",
+      "status": "review_required",
+      "note": "Park-level entry via the CSX gate. The operator documents reopening and an earlier dusk closure.",
+      "lat_lon": [
+        40.756339,
+        -74.0035985
+      ],
+      "candidate_way_ids": [
+        888552503,
+        1239156642,
+        277945778
+      ],
+      "street_to_deck_way_ids": [
+        888552503,
+        1239156642,
+        277945778
+      ],
+      "junctions": [
+        {
+          "from_way": 888552503,
+          "node": 11511554789,
+          "to_way": 1239156642
+        },
+        {
+          "from_way": 1239156642,
+          "node": 9423680756,
+          "to_way": 277945778
+        }
+      ],
+      "stairs": [],
+      "elevator_ways": [],
+      "elevator_node": null,
+      "elevator_node_tags": {},
+      "elevator_incident_ways": [],
+      "restricted_ways": [],
+      "gate_nodes": [
+        9423680756
+      ]
+    }
+  ],
+  "moynihan_connector": {
+    "way_ids": [
+      1021481785,
+      1080012421,
+      1185582164
+    ],
+    "from_high_line_to_manhattan_west": [
+      {
+        "from_way": 1239197095,
+        "node": 3091412107,
+        "to_way": 304580974
+      },
+      {
+        "from_way": 304580974,
+        "node": 3091412470,
+        "to_way": 304580881
+      },
+      {
+        "from_way": 304580881,
+        "node": 9441264624,
+        "to_way": 1185582162
+      },
+      {
+        "from_way": 1185582162,
+        "node": 9441264630,
+        "to_way": 1185582164
+      },
+      {
+        "from_way": 1185582164,
+        "node": 11012943408,
+        "to_way": 1021481785
+      },
+      {
+        "from_way": 1021481785,
+        "node": 11002504783,
+        "to_way": 1080012421
+      },
+      {
+        "from_way": 1080012421,
+        "node": 9659742202,
+        "to_way": 1184032984
+      }
+    ]
+  },
+  "opening_hours_records": [],
+  "data_gaps": {
+    "missing_layer": [
+      1021760834
+    ],
+    "missing_ele": [
+      277885758,
+      277885764,
+      277885765,
+      277885766,
+      277885775,
+      277885776,
+      277945772,
+      277945773,
+      277945774,
+      277945775,
+      277945776,
+      277945777,
+      277945778,
+      277945795,
+      277945801,
+      277945802,
+      277945810,
+      277945817,
+      277945818,
+      277951748,
+      277951749,
+      277951750,
+      280480585,
+      304580881,
+      304580974,
+      309346177,
+      309346178,
+      309346179,
+      309346180,
+      350563861,
+      558490192,
+      1021481785,
+      1021760834,
+      1077054294,
+      1077054295,
+      1077054296,
+      1077054297,
+      1080012421,
+      1168715452,
+      1169896439,
+      1169896440,
+      1185582162,
+      1185582164,
+      1234764337,
+      1239166216,
+      1239166217,
+      1239166218,
+      1239197095,
+      1239197097,
+      1239197098,
+      1239197099,
+      1247378841,
+      1275409963,
+      1275409964,
+      1501251547
+    ],
+    "deck_nodes_with_ele": [],
+    "building_passages": [
+      {
+        "way": 277885765,
+        "tags": {
+          "bicycle": "no",
+          "bridge": "covered",
+          "covered": "building_passage",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "High Line",
+          "railway": "adjacent",
+          "surface": "concrete"
+        }
+      },
+      {
+        "way": 277945776,
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "covered": "building_passage",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "2",
+          "name": "High Line",
+          "railway": "adjacent",
+          "surface": "concrete"
+        }
+      },
+      {
+        "way": 277951750,
+        "tags": {
+          "bicycle": "no",
+          "bridge": "covered",
+          "covered": "building_passage",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "High Line",
+          "railway": "adjacent",
+          "surface": "concrete"
+        }
+      }
+    ],
+    "stair_flights_missing_incline": [
+      277945785,
+      277945803,
+      277945806,
+      277945807,
+      350565058,
+      1021481779,
+      1021481781,
+      1021481782,
+      1234764336,
+      1234764338
+    ],
+    "stair_flights_missing_step_count": [
+      181375637,
+      261569309,
+      277885759,
+      277885761,
+      277885763,
+      277885767,
+      277945783,
+      277945785,
+      277945788,
+      277945790,
+      277945792,
+      277945798,
+      277945800,
+      277945803,
+      277945806,
+      277945807,
+      277945811,
+      305761606,
+      350565058,
+      469001908,
+      1021481779,
+      1021481781,
+      1021481782,
+      1021760870,
+      1021760872,
+      1021760874,
+      1184564588,
+      1234764336,
+      1234764338
+    ],
+    "rail_yard_access_conflict": {
+      "way": 1239145223,
+      "tags": {
+        "access": "no",
+        "area": "yes",
+        "bridge": "viaduct",
+        "check_date": "2024-01-12",
+        "highway": "pedestrian",
+        "layer": "3",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "gate_nodes": [
+        9423683594
+      ]
+    }
+  }
+}
