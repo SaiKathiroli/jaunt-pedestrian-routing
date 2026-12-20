@@ -1,0 +1,402 @@
+{
+  "service": "https://epqs.nationalmap.gov/v1/json",
+  "product": "USGS 3DEP dynamic elevation service, best available DEM at each point",
+  "request_horizontal_crs": "EPSG:4326",
+  "elevation_units": "metres",
+  "vertical_reference": "NAVD88 expected for these USGS NYC samples, not returned by EPQS",
+  "retrieval_started_at_utc": "2026-12-20T16:17:33+00:00",
+  "osm_extracts": {
+    "high-line": {
+      "file": "data/high-line.osm",
+      "sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd",
+      "osm_base_timestamp": "2026-12-19T21:20:56Z"
+    },
+    "brooklyn-bridge": {
+      "file": "data/brooklyn-bridge.osm",
+      "sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015",
+      "osm_base_timestamp": "2026-12-20T13:47:58Z"
+    }
+  },
+  "samples": [
+    {
+      "id": "hl_gansevoort_street",
+      "site": "high-line",
+      "label": "Gansevoort Street stair approach",
+      "surface_at_route": "ground",
+      "lat": 40.7394286,
+      "lon": -74.0082076,
+      "osm_refs": [
+        "node/8262308738",
+        "way/888695585"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0082076&y=40.7394286&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 3.107013226,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0082076,
+          "y": 40.7394286,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "3.107013226",
+        "rasterId": 99924,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "8/4/2025"
+        }
+      }
+    },
+    {
+      "id": "hl_w19_crossing",
+      "site": "high-line",
+      "label": "West 19th Street under the viaduct",
+      "surface_at_route": "elevated-path",
+      "lat": 40.7454371,
+      "lon": -74.0064434,
+      "osm_refs": [
+        "way/350563861",
+        "way/22914182"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0064434&y=40.7454371&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 2.184096336,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0064434,
+          "y": 40.7454371,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "2.184096336",
+        "rasterId": 99924,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "8/4/2025"
+        }
+      }
+    },
+    {
+      "id": "hl_w23_crossing",
+      "site": "high-line",
+      "label": "West 23rd Street under the viaduct",
+      "surface_at_route": "elevated-path",
+      "lat": 40.7479184,
+      "lon": -74.0046789,
+      "osm_refs": [
+        "way/350563861",
+        "way/116672333"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0046789&y=40.7479184&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 3.02001214,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0046789,
+          "y": 40.7479184,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "3.020012140",
+        "rasterId": 90289,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "hl_w30_crossing",
+      "site": "high-line",
+      "label": "West 30th Street under the park",
+      "surface_at_route": "elevated-path",
+      "lat": 40.7525661,
+      "lon": -74.0021472,
+      "osm_refs": [
+        "way/1239197097",
+        "way/708353365"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0021472&y=40.7525661&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 4.260003567,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0021472,
+          "y": 40.7525661,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "4.260003567",
+        "rasterId": 90289,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "hl_w34_street",
+      "site": "high-line",
+      "label": "West 34th Street outside the northern gate",
+      "surface_at_route": "ground",
+      "lat": 40.756339,
+      "lon": -74.0035985,
+      "osm_refs": [
+        "node/11511554789",
+        "way/1239156642"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0035985&y=40.756339&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 5.174028873,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0035985,
+          "y": 40.756339,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "5.174028873",
+        "rasterId": 99924,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "8/4/2025"
+        }
+      }
+    },
+    {
+      "id": "bb_centre_street",
+      "site": "brooklyn-bridge",
+      "label": "Centre Street sidewalk anchor",
+      "surface_at_route": "ground",
+      "lat": 40.7125241,
+      "lon": -74.0049079,
+      "osm_refs": [
+        "node/9368823898",
+        "way/779745482"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.0049079&y=40.7125241&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 11.950000763,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.0049079,
+          "y": 40.7125241,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "11.950000763",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_pearl_crossing",
+      "site": "brooklyn-bridge",
+      "label": "Pearl Street under the Manhattan approach",
+      "surface_at_route": "elevated-path",
+      "lat": 40.7097331,
+      "lon": -74.001449,
+      "osm_refs": [
+        "way/808611022",
+        "way/414744944"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-74.001449&y=40.7097331&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 7.210002422,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -74.001449,
+          "y": 40.7097331,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "7.210002422",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_midspan",
+      "site": "brooklyn-bridge",
+      "label": "Wooden promenade near midspan over the East River",
+      "surface_at_route": "bridge",
+      "lat": 40.7062046,
+      "lon": -73.997003,
+      "osm_refs": [
+        "node/1390643953",
+        "way/375157261"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-73.997003&y=40.7062046&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": -1.620000005,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -73.997003,
+          "y": 40.7062046,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "-1.620000005",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_dumbo_street",
+      "site": "brooklyn-bridge",
+      "label": "DUMBO stairway at Washington and Prospect streets",
+      "surface_at_route": "ground",
+      "lat": 40.7006828,
+      "lon": -73.9898262,
+      "osm_refs": [
+        "node/9368823924"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-73.9898262&y=40.7006828&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 16.450016022,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -73.9898262,
+          "y": 40.7006828,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "16.450016022",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_dumbo_deck",
+      "site": "brooklyn-bridge",
+      "label": "Promenade at the upper DUMBO stair connection",
+      "surface_at_route": "elevated-path",
+      "lat": 40.7006675,
+      "lon": -73.9899916,
+      "osm_refs": [
+        "node/11678027432"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-73.9899916&y=40.7006675&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 20.740076065,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -73.9899916,
+          "y": 40.7006675,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "20.740076065",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_tillary_street",
+      "site": "brooklyn-bridge",
+      "label": "Tillary and Adams street-side kerb",
+      "surface_at_route": "ground",
+      "lat": 40.6963927,
+      "lon": -73.9890042,
+      "osm_refs": [
+        "node/9368823921"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-73.9890042&y=40.6963927&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 18.910041809,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -73.9890042,
+          "y": 40.6963927,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "18.910041809",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    },
+    {
+      "id": "bb_tillary_landing",
+      "site": "brooklyn-bridge",
+      "label": "Tillary and Adams at the foot of the ramp",
+      "surface_at_route": "ground",
+      "lat": 40.696386,
+      "lon": -73.9887324,
+      "osm_refs": [
+        "node/4019305747"
+      ],
+      "request_url": "https://epqs.nationalmap.gov/v1/json?x=-73.9887324&y=40.696386&wkid=4326&units=Meters&includeDate=true",
+      "terrain_elevation_m": 18.68003273,
+      "source_resolution_m": 1.0,
+      "epqs_response": {
+        "location": {
+          "x": -73.9887324,
+          "y": 40.696386,
+          "spatialReference": {
+            "wkid": 4326,
+            "latestWkid": 4326
+          }
+        },
+        "locationId": 0,
+        "value": "18.680032730",
+        "rasterId": 31197,
+        "resolution": 1,
+        "attributes": {
+          "AcquisitionDate": "3/1/2014"
+        }
+      }
+    }
+  ]
+}
