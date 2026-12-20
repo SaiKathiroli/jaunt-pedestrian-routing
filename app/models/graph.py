@@ -3,9 +3,10 @@
 import json
 from collections.abc import Mapping
 from hashlib import sha256
+from types import MappingProxyType
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, NonNegativeInt, StrictBool, model_validator
+from pydantic import AfterValidator, Field, NonNegativeInt, PlainSerializer, StrictBool, model_validator
 
 from app.models.common import (
     BoundingBox,
@@ -161,7 +162,11 @@ class GraphMetadata(Model):
     directed_edge_count: NonNegativeInt
     resolved_connector_count: NonNegativeInt = 0
     unresolved_connector_count: NonNegativeInt = 0
-    excluded_way_counts: dict[NonEmptyString, NonNegativeInt] = Field(default_factory=dict)
+    excluded_way_counts: Annotated[
+        Mapping[NonEmptyString, NonNegativeInt],
+        AfterValidator(MappingProxyType),
+        PlainSerializer(dict, return_type=dict[str, int]),
+    ] = Field(default_factory=dict)
     limitations: tuple[str, ...] = ()
 
     @staticmethod

@@ -42,7 +42,7 @@ class DatasetSnapshotMetadata(Model):
     site: SiteId
     file_path: NonEmptyString
     sha256: Sha256
-    osm_base_timestamp: AwareDatetime
+    osm_base_timestamp: AwareDatetime | None
     bounds: BoundingBox
     node_count: NonNegativeInt
     way_count: NonNegativeInt
