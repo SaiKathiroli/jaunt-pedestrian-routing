@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-20T13:46:39+00:00",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "landmark_radius_metres": 150,
+  "datasets": {
+    "high-line": {
+      "file": "data/high-line.osm",
+      "target_bbox_swne": [
+        40.7365,
+        -74.012,
+        40.7585,
+        -73.9935
+      ],
+      "landmark_coordinates_lat_lon": {
+        "gansevoort_south": [
+          40.7395,
+          -74.0082
+        ],
+        "west_19th_street_corridor": [
+          40.7452,
+          -74.0066
+        ],
+        "west_34th_street": [
+          40.7556,
+          -74.0023
+        ],
+        "moynihan_connector_east": [
+          40.7518,
+          -73.997
+        ]
+      },
+      "source_method": "overpass",
+      "source_endpoint": "https://ovp.dresel.systems/api-na/interpreter",
+      "osm_base_timestamp": "2026-12-19T21:20:56Z",
+      "overpass_query": "[out:xml][timeout:50];\n(\n  way[\"highway\"](40.7365,-74.0120,40.7585,-73.9935);\n  way[\"bridge\"](40.7365,-74.0120,40.7585,-73.9935);\n  way[\"tunnel\"](40.7365,-74.0120,40.7585,-73.9935);\n  way[\"man_made\"=\"bridge\"](40.7365,-74.0120,40.7585,-73.9935);\n)->.ways;\n(\n  .ways;\n  node(w.ways);\n  node[\"highway\"=\"elevator\"](40.7365,-74.0120,40.7585,-73.9935);\n  node[\"entrance\"](40.7365,-74.0120,40.7585,-73.9935);\n  rel(bw.ways)[\"type\"~\"^(bridge|site|multipolygon|restriction)$\"];\n  rel(bw.ways)[\"name\"~\"High Line|Brooklyn Bridge\",i];\n);\nout body;\n",
+      "file_size_bytes": 2686397,
+      "sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd",
+      "counts": {
+        "nodes": 12071,
+        "ways": 3791,
+        "relations": 82
+      },
+      "actual_bounds_swne": [
+        40.7178746,
+        -74.0419015,
+        40.7714552,
+        -73.9872076
+      ],
+      "integrity": {
+        "status": "PASS",
+        "parseable": true,
+        "dangling_node_refs_count": 0,
+        "short_ways_count": 0,
+        "relation_members_outside_extract": 8,
+        "landmarks_covered": {
+          "gansevoort_south": true,
+          "west_19th_street_corridor": true,
+          "west_34th_street": true,
+          "moynihan_connector_east": true
+        },
+        "nearest_pedestrian_vertex_metres": {
+          "gansevoort_south": 1.1,
+          "west_19th_street_corridor": 3.3,
+          "west_34th_street": 15.5,
+          "moynihan_connector_east": 29.9
+        }
+      },
+      "vertical_tag_snapshot": {
+        "ways_with_highway": 3474,
+        "ways_steps": 125,
+        "ways_bridge": 152,
+        "ways_tunnel": 364,
+        "ways_layer": 626,
+        "ways_level": 289,
+        "ways_incline": 124,
+        "ways_ramp": 35,
+        "ways_ele": 0,
+        "nodes_elevator": 15,
+        "ways_elevator": 2,
+        "nodes_ele": 0
+      }
+    },
+    "brooklyn-bridge": {
+      "file": "data/brooklyn-bridge.osm",
+      "target_bbox_swne": [
+        40.693,
+        -74.01,
+        40.716,
+        -73.983
+      ],
+      "landmark_coordinates_lat_lon": {
+        "city_hall_manhattan": [
+          40.7128,
+          -74.006
+        ],
+        "bridge_midspan": [
+          40.7061,
+          -73.9969
+        ],
+        "washington_street_stairs": [
+          40.7005,
+          -73.9895
+        ],
+        "tillary_adams_approach": [
+          40.696,
+          -73.989
+        ]
+      },
+      "source_method": "overpass",
+      "source_endpoint": "https://overpass-api.de/api/interpreter",
+      "osm_base_timestamp": "2026-12-20T13:47:58Z",
+      "overpass_query": "[out:xml][timeout:50];\n(\n  way[\"highway\"](40.6930,-74.0100,40.7160,-73.9830);\n  way[\"bridge\"](40.6930,-74.0100,40.7160,-73.9830);\n  way[\"tunnel\"](40.6930,-74.0100,40.7160,-73.9830);\n  way[\"man_made\"=\"bridge\"](40.6930,-74.0100,40.7160,-73.9830);\n)->.ways;\n(\n  .ways;\n  node(w.ways);\n  node[\"highway\"=\"elevator\"](40.6930,-74.0100,40.7160,-73.9830);\n  node[\"entrance\"](40.6930,-74.0100,40.7160,-73.9830);\n  rel(bw.ways)[\"type\"~\"^(bridge|site|multipolygon|restriction)$\"];\n  rel(bw.ways)[\"name\"~\"High Line|Brooklyn Bridge\",i];\n);\nout body;\n",
+      "file_size_bytes": 5825378,
+      "sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015",
+      "counts": {
+        "nodes": 27022,
+        "ways": 8016,
+        "relations": 143
+      },
+      "actual_bounds_swne": [
+        40.6884201,
+        -74.0144906,
+        40.7230148,
+        -73.9781354
+      ],
+      "integrity": {
+        "status": "PASS",
+        "parseable": true,
+        "dangling_node_refs_count": 0,
+        "short_ways_count": 0,
+        "relation_members_outside_extract": 653,
+        "landmarks_covered": {
+          "city_hall_manhattan": true,
+          "bridge_midspan": true,
+          "washington_street_stairs": true,
+          "tillary_adams_approach": true
+        },
+        "nearest_pedestrian_vertex_metres": {
+          "city_hall_manhattan": 32.2,
+          "bridge_midspan": 14.5,
+          "washington_street_stairs": 14.6,
+          "tillary_adams_approach": 1.7
+        }
+      },
+      "vertical_tag_snapshot": {
+        "ways_with_highway": 7791,
+        "ways_steps": 417,
+        "ways_bridge": 185,
+        "ways_tunnel": 305,
+        "ways_layer": 568,
+        "ways_level": 267,
+        "ways_incline": 397,
+        "ways_ramp": 107,
+        "ways_ele": 4,
+        "nodes_elevator": 8,
+        "ways_elevator": 9,
+        "nodes_ele": 44
+      }
+    }
+  }
+}
