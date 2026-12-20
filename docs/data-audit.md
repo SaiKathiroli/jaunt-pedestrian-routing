@@ -60,3 +60,56 @@ The inspected park and access elements contain **zero `opening_hours` records**.
 - **Rail-yard access conflict.** The snapshot retains `access=no` and `check_date=2024-01-12` on [pedestrian area 1239145223](https://www.openstreetmap.org/way/1239145223), while the reopening was reported on November 13, 2026. A neighboring named linear way traverses the corridor and the entry has gates. Preserve this disagreement as audited evidence and distinguish area metadata, path topology, and operating status. [Reopening coverage](https://www.6sqft.com/rail-yard-preserve-reopens-bringing-back-the-high-lines-wild-beauty/)
 
 Data © OpenStreetMap contributors, licensed under ODbL 1.0. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+## Part B · Brooklyn Bridge, New York City
+
+The audit uses the pinned `data/brooklyn-bridge.osm` snapshot with OSM base `2026-12-20T13:47:58Z`. Run `python scripts/inspect_data.py --site brooklyn-bridge` to reproduce the node-level evidence, tables and map. [Machine-readable audit](../data/audit-brooklyn-bridge.json), [OSM evidence tables](data-audit-brooklyn-bridge-evidence.md)
+
+### B.1 · Pedestrian, bicycle and vehicle corridors
+
+| Corridor | Pinned OSM evidence |
+| --- | --- |
+| Pedestrian promenade | The 26 named footways form one connected component with 2,580.9 m of total mapped link length. Seven wooden bridge-span ways have `layer=4`. [Central wooden span 375157261](https://www.openstreetmap.org/way/375157261) |
+| Protected two-way bicycle lane | The audit inventories 17 dedicated cycleways and approach links, all with `foot=no`. Since September 2021 the protected lane has occupied a former vehicle lane on the Manhattan-bound roadway deck. The central bike segment has `layer=3`. [Bike span 931223087](https://www.openstreetmap.org/way/931223087), [NYC DOT bridge overview](https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml) |
+| Vehicle carriageways and ramps | The audit inventories 46 motor ways, including seven directly connected ramps. Both central carriageways have `layer=3`. [Carriageway 432550255](https://www.openstreetmap.org/way/432550255), [carriageway 46177152](https://www.openstreetmap.org/way/46177152) |
+
+The promenade shares zero nodes with the protected bike lane and zero with the inventoried carriageways and ramps. Three explicitly shared-use links at Tillary share one promenade node at the foot of the ramp. At Centre Street, a separate signalized pedestrian crosswalk meets the at-grade bike approach. Route membership identifies a corridor without creating a transfer edge. [Bridge relation 14075750](https://www.openstreetmap.org/relation/14075750), [bicycle route relation 3007378](https://www.openstreetmap.org/relation/3007378), [Tillary node 4019305747](https://www.openstreetmap.org/node/4019305747), [Centre Street bike crossing 8866504932](https://www.openstreetmap.org/node/8866504932)
+
+### B.2 · Public portals and crossing feasibility
+
+The four portal traces follow consecutive shared OSM node IDs from a street-side anchor to the promenade. They cover the principal Centre Street entrance, the separate Park Row stair access, the Washington and Prospect streets staircase and the ramp at Tillary and Adams streets. [Brooklyn Bridge Park directions](https://brooklynbridgepark.org/places-to-see/brooklyn-bridge/), [Manhattan Community Board 1 Park Row resolution](https://www.nyc.gov/assets/manhattancb1/downloads/pdf/resolutions/24-12-19.pdf#page=36), [NYC DOT Tillary wayfinding plan](https://www.nyc.gov/html/dot/downloads/pdf/brooklyn-bridge-promenade-sign-proposal-cb2-jan2021.pdf#page=2)
+
+| Portal | Street anchor → promenade anchor | Connector evidence |
+| --- | --- | --- |
+| Manhattan · Centre Street | [9368823898](https://www.openstreetmap.org/node/9368823898) → [9368522410](https://www.openstreetmap.org/node/9368522410) | Paved sidewalk anchor with a continuous step-free approach. [Sidewalk 779745482](https://www.openstreetmap.org/way/779745482) |
+| Manhattan · Park Row | [11349528537](https://www.openstreetmap.org/node/11349528537) → [5119807678](https://www.openstreetmap.org/node/5119807678) | Two stair flights. [808611266](https://www.openstreetmap.org/way/808611266), [1228693965](https://www.openstreetmap.org/way/1228693965) |
+| Brooklyn · Washington and Prospect streets | [9368823924](https://www.openstreetmap.org/node/9368823924) → [11678027432](https://www.openstreetmap.org/node/11678027432) | Three flights with `incline=up` in OSM way order. [39513382](https://www.openstreetmap.org/way/39513382), [1256165018](https://www.openstreetmap.org/way/1256165018), [1256165016](https://www.openstreetmap.org/way/1256165016) |
+| Brooklyn · Tillary and Adams streets | [9368823921](https://www.openstreetmap.org/node/9368823921) → [4019305747](https://www.openstreetmap.org/node/4019305747) | Flush kerb, marked crosswalk and step-free landing. [Crosswalk 607096788](https://www.openstreetmap.org/way/607096788), [landing 1154283454](https://www.openstreetmap.org/way/1154283454) |
+
+| Centre Street to | Reachable on the pedestrian graph | Uses main wooden span | Horizontal path length | Stair flights on path |
+| --- | --- | --- | ---: | ---: |
+| DUMBO via Washington and Prospect streets | Yes | Yes | 1,858.0 m | 3 |
+| Tillary and Adams streets | Yes, with the step-free profile | Yes | 2,373.0 m | 0 |
+
+Breadth-first search minimizes the number of node-to-node segments within the reviewed promenade and portal network. Both routes use the central wooden span. The independently filtered step-free graph excludes stair ways, ways and nodes tagged `wheelchair=no`, and nodes with raised or rolled kerbs. It cannot reach the DUMBO stair anchor over this corridor. These checks establish mapped continuity and leave measured gradient and accessibility compliance open. [Portal traces and feasibility evidence](data-audit-brooklyn-bridge-evidence.md#access-traces)
+
+### B.3 · Grade-separated intersections under the approaches
+
+Twelve projected intersections have structural tags consistent with the promenade passing above another corridor and zero shared node IDs between the paired ways. The full table retains each carriageway pairing, coordinates and exact OSM IDs. [All projected crossing records](data-audit-brooklyn-bridge-evidence.md#projected-crossings)
+
+| Shore | Projected crossing evidence |
+| --- | --- |
+| Manhattan | Pearl Street [414744944](https://www.openstreetmap.org/way/414744944), Park Row [420888150](https://www.openstreetmap.org/way/420888150) and [526503345](https://www.openstreetmap.org/way/526503345), South Street [1329363281](https://www.openstreetmap.org/way/1329363281), and FDR Drive [32935108](https://www.openstreetmap.org/way/32935108) and [1329580351](https://www.openstreetmap.org/way/1329580351). |
+| Brooklyn | Water Street [1256165052](https://www.openstreetmap.org/way/1256165052), Prospect Street [957048347](https://www.openstreetmap.org/way/957048347), Cadman Plaza East [1256175364](https://www.openstreetmap.org/way/1256175364), and the Brooklyn–Queens Expressway [1255695324](https://www.openstreetmap.org/way/1255695324) and [1256342939](https://www.openstreetmap.org/way/1256342939). |
+
+The tested centrelines yielded no projected intersection at Manhattan’s Centre, Frankfort or Water streets or Brooklyn’s Furman, Sands or York streets. The paired geometries prove no direct connection at the mapped Pearl Street underpass. For an endpoint on the local street network between Pearl and Water, snapping must preserve the ground-side network and allow ascent through a mapped portal. [Pearl Street approach 808611022](https://www.openstreetmap.org/way/808611022), [crossing evidence and unconfirmed candidates](data-audit-brooklyn-bridge-evidence.md#projected-crossings)
+
+### B.4 · Access tags and elevation gaps
+
+- Twenty-five promenade footways carry `bicycle=no`. One concrete approach footway has no `bicycle` tag. The three shared-use Tillary links carry `foot=designated` and `bicycle=designated`. [Approach 1228693967](https://www.openstreetmap.org/way/1228693967), [shared-use tag evidence](data-audit-brooklyn-bridge-evidence.md#access-and-structural-tags)
+- Of 46 roadway ways, 37 carry `foot=no`, five carry `foot=use_sidepath`, and four have no `foot` tag. Two of the latter are primary-road links with `sidewalk:left=separate`. The audit excludes the vehicle carriageways by highway class and traces permitted pedestrian connectors separately. [Primary road 421754059](https://www.openstreetmap.org/way/421754059), [primary road 495315405](https://www.openstreetmap.org/way/495315405), [all four ways with no foot tag](data-audit-brooklyn-bridge-evidence.md#access-and-structural-tags)
+- Twelve promenade ways omit `layer` and twelve omit `bridge`. The remaining layer values are `1`, `3` and `4`. All 26 promenade ways lack `incline` and `ele`, and their nodes carry no `ele`. Relative stack tags support crossing checks. The walking surface’s height and grade need separate structural evidence. [Structural tag counts](data-audit-brooklyn-bridge-evidence.md#access-and-structural-tags)
+
+### B.5 · Annotated visual evidence
+
+The offline map shows the three bridge corridors, shared-use links, four access portals and every verified underpass. Its layers can be toggled and each feature links to its OSM evidence. [Interactive Brooklyn Bridge audit map](maps/brooklyn-bridge-audit.html)

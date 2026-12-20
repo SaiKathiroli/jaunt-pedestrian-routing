@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit High Line geometry and shared-node access in the pinned NYC OSM extract."""
+"""Audit corridor geometry and shared-node pedestrian access in pinned NYC OSM extracts."""
 
 from __future__ import annotations
 
@@ -11,11 +11,14 @@ import json
 import math
 from pathlib import Path
 import re
-import xml.etree.ElementTree as ET
+
+from inspect_brooklyn_bridge import audit_brooklyn_bridge, render_brooklyn_evidence, render_brooklyn_map
+from osm_audit import (
+    components, distance_to_segment, intersection, latlon, osm_link, read_osm,
+    render_map_document, segments, subtract, tagged_above, xy,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
-LAT_ORIGIN, LON_ORIGIN = 40.748, -74.004
-LON_SCALE = 111_195 * math.cos(math.radians(LAT_ORIGIN))
 DECK_NAMES = {"High Line", "Moynihan Connector", "Spur", "Coach Passage"}
 # The named West 14th Street landing sits between two stair flights.
 DECK_EXCEPTIONS = {277885768}
@@ -34,12 +37,6 @@ PALETTE = {
     "step_free": ("Mapped park-level approach", "#087b9a"),
     "review": ("Restricted or unresolved access", "#9b3a18"),
 }
-
-
-@dataclass(frozen=True)
-class Way:
-    nodes: tuple[int, ...]
-    tags: dict[str, str]
 
 
 @dataclass(frozen=True)
@@ -117,85 +114,6 @@ ACCESSES = (
     Access("West 34th Street and 12th Avenue", "step_free", (888552503, 1239156642, 277945778),
            note="Park-level entry via the CSX gate. The operator documents reopening and an earlier dusk closure."),
 )
-
-
-def osm_tags(element: ET.Element) -> dict:
-    return {tag.attrib["k"]: tag.attrib["v"] for tag in element.findall("tag")}
-
-
-def read_osm(path: Path):
-    root = ET.parse(path).getroot()
-    nodes = {int(e.attrib["id"]): (float(e.attrib["lat"]), float(e.attrib["lon"])) for e in root.findall("node")}
-    node_tags = {int(e.attrib["id"]): osm_tags(e) for e in root.findall("node") if e.find("tag") is not None}
-    ways = {
-        int(e.attrib["id"]): Way(tuple(int(nd.attrib["ref"]) for nd in e.findall("nd")), osm_tags(e))
-        for e in root.findall("way")
-    }
-    relations = [
-        {"id": int(e.attrib["id"]), "tags": osm_tags(e), "members": [
-            {"type": m.attrib["type"], "ref": int(m.attrib["ref"]), "role": m.get("role", "")}
-            for m in e.findall("member")
-        ]}
-        for e in root.findall("relation")
-    ]
-    for way in ways.values():
-        if len(way.nodes) < 2 or any(n not in nodes for n in way.nodes):
-            raise ValueError("The OSM extract contains an incomplete way")
-    return nodes, node_tags, ways, relations
-
-
-def xy(point):
-    lat, lon = point
-    return (lon - LON_ORIGIN) * LON_SCALE, (lat - LAT_ORIGIN) * 111_195
-
-
-def latlon(point):
-    x, y = point
-    return round(LAT_ORIGIN + y / 111_195, 7), round(LON_ORIGIN + x / LON_SCALE, 7)
-
-
-def subtract(a, b):
-    return a[0] - b[0], a[1] - b[1]
-
-
-def cross(a, b):
-    return a[0] * b[1] - a[1] * b[0]
-
-
-def intersection(a, b, c, d):
-    """Find a single projected intersection. Collinear segments have no unique crossing."""
-    if any(max(a[i], b[i]) < min(c[i], d[i]) or max(c[i], d[i]) < min(a[i], b[i]) for i in (0, 1)):
-        return None
-    v, w = subtract(b, a), subtract(d, c)
-    determinant = cross(v, w)
-    if abs(determinant) < 1e-9:
-        return None
-    offset = subtract(c, a)
-    t, u = cross(offset, w) / determinant, cross(offset, v) / determinant
-    if 0 <= t <= 1 and 0 <= u <= 1:
-        return a[0] + t * v[0], a[1] + t * v[1]
-    return None
-
-
-def distance_to_segment(point, a, b):
-    v, w = subtract(b, a), subtract(point, a)
-    length_squared = v[0] ** 2 + v[1] ** 2
-    if not length_squared:
-        return math.dist(point, a)
-    t = max(0, min(1, (v[0] * w[0] + v[1] * w[1]) / length_squared))
-    return math.dist(point, (a[0] + t * v[0], a[1] + t * v[1]))
-
-
-def segments(way, points):
-    return [(points[a], points[b]) for a, b in zip(way.nodes, way.nodes[1:]) if points[a] != points[b]]
-
-
-def tagged_above(tags):
-    try:
-        positive_layer = float(tags.get("layer", "0")) > 0
-    except ValueError:
-        positive_layer = False
-    return positive_layer or tags.get("bridge", "no") not in {"", "no"}
 
 
 def local_street(tag):
@@ -322,23 +240,6 @@ def audit_access(access, ways, nodes, node_tags, incident, deck):
     }
 
 
-def components(way_ids, ways, incident):
-    remaining = set(way_ids)
-    groups = []
-    while remaining:
-        start = min(remaining)
-        remaining.remove(start)
-        pending = [start]
-        group = [start]
-        while pending:
-            joined = remaining.intersection(j for n in ways[pending.pop()].nodes for j in incident[n])
-            remaining.difference_update(joined)
-            group.extend(joined)
-            pending.extend(joined)
-        groups.append(sorted(group))
-    return sorted(groups, key=lambda group: (-len(group), group[0]))
-
-
 def build_report(path, manifest):
     checksum = sha256(path.read_bytes()).hexdigest()
     if checksum != manifest["sha256"]:
@@ -429,11 +330,6 @@ def build_report(path, manifest):
     return report, nodes, ways, projected
 
 
-def osm_link(kind, ident):
-    short = "w" if kind == "way" else "n"
-    return f"[{short}{ident}](https://www.openstreetmap.org/{kind}/{ident})"
-
-
 def render_evidence(report):
     lines = [
         "# High Line audit evidence", "",
@@ -519,29 +415,39 @@ def render_map(report, nodes, ways, projected):
         add(category, crossing["street"], [crossing["lat_lon"]],
             f"Deck way {crossing['deck_way']} and street way {crossing['street_way']}. "
             f"Shared nodes at the crossing {crossing['shared_nodes_at_crossing']}.", f"way/{crossing['street_way']}")
-    packed = json.dumps({"palette": PALETTE, "features": features}, ensure_ascii=False, separators=(",", ":"))
-    template = Path(__file__).with_name("high_line_audit_map.html").read_text(encoding="utf-8")
-    return template.replace("__AUDIT_DATA__", packed.replace("<", "\\u003c"))
+    return render_map_document("High Line network audit", "high-line", PALETTE, features)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--site", choices=("high-line",), required=True)
+    parser.add_argument("--site", choices=("high-line", "brooklyn-bridge"), required=True)
     args = parser.parse_args()
     manifest = json.loads((ROOT / "data/manifest.json").read_text(encoding="utf-8"))["datasets"][args.site]
-    report, nodes, ways, projected = build_report(ROOT / manifest["file"], manifest)
+    if args.site == "high-line":
+        report, nodes, ways, projected = build_report(ROOT / manifest["file"], manifest)
+        evidence = render_evidence(report)
+        audit_map = render_map(report, nodes, ways, projected)
+        summary = (f"High Line: {len(report['deck_ways'])} deck and park links, "
+                   f"{len(report['crossings'])} street crossings and {len(report['access'])} access records.")
+    else:
+        report, nodes, ways = audit_brooklyn_bridge(ROOT / manifest["file"], manifest)
+        evidence = render_brooklyn_evidence(report)
+        audit_map = render_brooklyn_map(report, nodes, ways)
+        summary = (f"Brooklyn Bridge: {len(report['corridors']['promenade'])} promenade ways, "
+                   f"{len(report['crossings'])} projected street crossings and "
+                   f"{len(report['end_to_end_feasibility_tests'])} reachable pedestrian routes.")
     outputs = {
-        "data/audit-high-line.json": json.dumps(report, indent=2, ensure_ascii=False) + "\n",
-        "docs/data-audit-high-line-evidence.md": render_evidence(report),
-        "docs/maps/high-line-audit.html": render_map(report, nodes, ways, projected),
+        f"data/audit-{args.site}.json": json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        f"docs/data-audit-{args.site}-evidence.md": evidence,
+        f"docs/maps/{args.site}-audit.html": audit_map,
     }
     for filename, text in outputs.items():
         path = ROOT / filename
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
-    print(f"High Line: {len(report['deck_ways'])} deck and park links, "
-          f"{len(report['crossings'])} street crossings and {len(report['access'])} access records.")
-    print("Access:", dict(Counter(item["status"] for item in report["access"])))
+    print(summary)
+    if args.site == "high-line":
+        print("Access:", dict(Counter(item["status"] for item in report["access"])))
     print("Crossings:", dict(Counter(item["status"] for item in report["crossings"])))
 
 

@@ -1,0 +1,4633 @@
+{
+  "site": "brooklyn-bridge",
+  "input_file": "data/brooklyn-bridge.osm",
+  "input_sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015",
+  "osm_base_utc": "2026-12-20T13:47:58Z",
+  "method": {
+    "routing": "BFS by shared OSM node ID and fewest segments within the reviewed promenade and portal ways",
+    "distance": "Sum of projected segment lengths in metres along the returned path, without elevation",
+    "step_free": "Excludes steps and ways or nodes tagged wheelchair=no, raised kerbs, and rolled kerbs",
+    "crossings": "2D intersections of selected named road centrelines and promenade segments"
+  },
+  "corridors": {
+    "promenade": [
+      {
+        "id": 32922945,
+        "nodes": [
+          2350521216,
+          9364519689,
+          9368823901,
+          9368522410,
+          9364519690,
+          1272562888,
+          4143885428,
+          1272562819,
+          1272562922
+        ],
+        "tags": {
+          "bicycle": "no",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "paving_stones"
+        }
+      },
+      {
+        "id": 40534362,
+        "nodes": [
+          1272540997,
+          11678027429,
+          1272540992,
+          1272541016
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 46177118,
+        "nodes": [
+          7561173759,
+          410339469,
+          410339470,
+          11678137835,
+          410339472,
+          11707454367,
+          7161632397,
+          7161632396,
+          410339473,
+          410339474,
+          7161632398,
+          410339475,
+          7161632399,
+          451032632,
+          7161632400,
+          451032638,
+          7161632401,
+          451032645,
+          11707454368,
+          451032651,
+          11707461469,
+          410339476,
+          11707461526,
+          11707461525,
+          11707461616,
+          11707461542,
+          4019305747
+        ],
+        "tags": {
+          "bicycle": "no",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 111768307,
+        "nodes": [
+          1272562922,
+          1272562831,
+          1272562838,
+          1272562821,
+          1272562795,
+          1272562686,
+          1272562707,
+          1272562770,
+          1272562835
+        ],
+        "tags": {
+          "bicycle": "no",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "paving_stones"
+        }
+      },
+      {
+        "id": 111768308,
+        "nodes": [
+          1272562686,
+          1272562698,
+          1272562695,
+          1272562899,
+          1272562784,
+          1272562745,
+          2350521216
+        ],
+        "tags": {
+          "bicycle": "no",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "paving_stones"
+        }
+      },
+      {
+        "id": 375157261,
+        "nodes": [
+          4375208199,
+          9368823910,
+          1390643953,
+          4375208197,
+          4375208196,
+          4375208195,
+          4375208194,
+          1390643947,
+          5956060042,
+          1390643946
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:be": "Бруклінскі мост",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 432550260,
+        "nodes": [
+          7561173765,
+          1272540997,
+          11678027430,
+          7161632394,
+          7561173752
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 439842769,
+        "nodes": [
+          4375208189,
+          1754510914
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 439842773,
+        "nodes": [
+          1272562922,
+          3785499881
+        ],
+        "tags": {
+          "bicycle": "no",
+          "highway": "footway",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 439842776,
+        "nodes": [
+          4375208203,
+          11669949068,
+          4375208201,
+          4375208198,
+          11669949066,
+          4375208199
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 439842780,
+        "nodes": [
+          4375208189,
+          11669949035,
+          4375208191,
+          4375208193,
+          11669949037,
+          1390643946
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 439842783,
+        "nodes": [
+          4375208199,
+          11669949067,
+          4375208200,
+          4375208202,
+          11669956469,
+          4375208203
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 439842787,
+        "nodes": [
+          1390643946,
+          11669949036,
+          4375208192,
+          4375208190,
+          11669949034,
+          4375208189
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 439842790,
+        "nodes": [
+          5282235164,
+          1390643951,
+          7161632392,
+          7161632393,
+          4375208203
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "foot": "yes",
+          "highway": "footway",
+          "layer": "4",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "wood",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611019,
+        "nodes": [
+          7561173747,
+          5282235164
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611022,
+        "nodes": [
+          3785499881,
+          6793645459,
+          11394594253,
+          5119807678,
+          11394594252,
+          6793645470,
+          370762777,
+          7561173747
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "3",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611023,
+        "nodes": [
+          1272541016,
+          11678027432
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611024,
+        "nodes": [
+          7561173752,
+          1754510915,
+          7561173755
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611028,
+        "nodes": [
+          7561173755,
+          7161632395
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611029,
+        "nodes": [
+          7161632395,
+          7561173759
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611039,
+        "nodes": [
+          7561173768,
+          7561173765
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611040,
+        "nodes": [
+          7561173772,
+          7561173768
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611044,
+        "nodes": [
+          7561173771,
+          7561173772
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "3",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 808611045,
+        "nodes": [
+          1754510914,
+          7561173771
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 1228693967,
+        "nodes": [
+          11394594252,
+          11394594254,
+          11394594255,
+          11394594253
+        ],
+        "tags": {
+          "bridge": "yes",
+          "highway": "footway",
+          "layer": "1",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 1256165015,
+        "nodes": [
+          11678027432,
+          473364897
+        ],
+        "tags": {
+          "bicycle": "no",
+          "embankment": "yes",
+          "highway": "footway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "surface": "concrete"
+        }
+      }
+    ],
+    "bike_only": [
+      {
+        "id": 931223087,
+        "nodes": [
+          8866504917,
+          8866504918,
+          8866504919,
+          8866504920
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 958254533,
+        "nodes": [
+          5180983999,
+          11707461524,
+          11707461523,
+          11707461521,
+          11707461522,
+          8866501397,
+          11707461494,
+          8866501401,
+          10001058431,
+          10001058432,
+          8866501402,
+          10001058433,
+          8866501403,
+          10001058434,
+          8866501404,
+          10001058435,
+          8866501405,
+          10001058436,
+          8866501406,
+          8866501407,
+          10001058437,
+          8866501408,
+          8866501409,
+          10001058438,
+          8866501410,
+          10001058439,
+          8866501411,
+          8866501412,
+          8866501413
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "oneway": "no",
+          "smoothness": "excellent",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "width": "8'0\""
+        }
+      },
+      {
+        "id": 983374934,
+        "nodes": [
+          5180983999,
+          11897593171,
+          11897593172,
+          11707461617,
+          10001058430,
+          10001058429
+        ],
+        "tags": {
+          "bicycle": "designated",
+          "foot": "no",
+          "highway": "cycleway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "oneway": "no",
+          "smoothness": "excellent",
+          "surface": "asphalt"
+        }
+      },
+      {
+        "id": 983374935,
+        "nodes": [
+          8866504924,
+          9364519675,
+          8866504925,
+          8866504926,
+          9377509600,
+          8866504927,
+          9377509599,
+          8866504928,
+          9364519695,
+          8866504929,
+          9364519694,
+          9377509598,
+          8866504930,
+          9377509597,
+          8866504931,
+          13861014713,
+          8866504932
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "width": "8'0\""
+        }
+      },
+      {
+        "id": 1054775899,
+        "nodes": [
+          11543856240,
+          8866504921,
+          8866504922,
+          8866504923,
+          8866504924
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1054775900,
+        "nodes": [
+          8866501413,
+          8866504936
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1242297501,
+        "nodes": [
+          8866504920,
+          11543856240
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "embankment": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1255692943,
+        "nodes": [
+          8866501416,
+          8866504917
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "embankment": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1255692944,
+        "nodes": [
+          8866501415,
+          11673037043
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "embankment": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1255692945,
+        "nodes": [
+          11673037044,
+          8866501415
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1255692946,
+        "nodes": [
+          8866501414,
+          11673037044
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "embankment": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1256165013,
+        "nodes": [
+          11678027431,
+          8866501414
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1256165014,
+        "nodes": [
+          8866504936,
+          11678027431
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "embankment": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1256343853,
+        "nodes": [
+          11673037043,
+          8866501416
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "bridge": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "layer": "3",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "name:etymology:wikidata": "Q18419",
+          "official_name": "Brooklyn Bridge Protected Bike Lane",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "website": "https://www1.nyc.gov/office-of-the-mayor/news/615-21/de-blasio-administration-opens-brooklyn-bridge-protected-bike-lane-permanently-transforming-iconic#/0",
+          "width": "8'0\"",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1518758011,
+        "nodes": [
+          8866504932,
+          10277173503,
+          13861014714,
+          8866504933,
+          9364519692,
+          9364519693,
+          9121386352
+        ],
+        "tags": {
+          "bicycle": "yes",
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "motor_vehicle": "no",
+          "name": "Brooklyn Bridge Bicycle Path",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "width": "8'0\""
+        }
+      },
+      {
+        "id": 1518758013,
+        "nodes": [
+          9121386352,
+          9377509602,
+          11380040069,
+          8866504934
+        ],
+        "tags": {
+          "foot": "no",
+          "highway": "cycleway",
+          "horse": "no",
+          "lanes": "2",
+          "motor_vehicle": "no",
+          "name": "Centre Street",
+          "name:ru": "Сентр-стрит",
+          "oneway": "no",
+          "start_date": "2021-09-14",
+          "surface": "asphalt",
+          "width": "8'0\""
+        }
+      },
+      {
+        "id": 1518758014,
+        "nodes": [
+          12166479796,
+          13861014715,
+          9121386352
+        ],
+        "tags": {
+          "check_date": "2026-05-22",
+          "foot": "no",
+          "highway": "cycleway",
+          "oneway": "no",
+          "surface": "asphalt"
+        }
+      }
+    ],
+    "shared_use": [
+      {
+        "id": 766814967,
+        "nodes": [
+          10001058429,
+          11707461541,
+          4019305747
+        ],
+        "tags": {
+          "bicycle": "designated",
+          "foot": "designated",
+          "highway": "cycleway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "oneway": "no",
+          "segregated": "no",
+          "smoothness": "excellent",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 1563268585,
+        "nodes": [
+          4726782723,
+          7161632405
+        ],
+        "tags": {
+          "bicycle": "designated",
+          "foot": "designated",
+          "highway": "cycleway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "oneway": "no",
+          "segregated": "no",
+          "smoothness": "excellent",
+          "surface": "concrete"
+        }
+      },
+      {
+        "id": 1578259750,
+        "nodes": [
+          4019305747,
+          4726782723
+        ],
+        "tags": {
+          "bicycle": "designated",
+          "foot": "designated",
+          "highway": "cycleway",
+          "name": "Brooklyn Bridge Promenade",
+          "name:etymology:wikidata": "Q18419",
+          "oneway": "no",
+          "segregated": "no",
+          "smoothness": "excellent",
+          "surface": "concrete"
+        }
+      }
+    ],
+    "roadway": [
+      {
+        "id": 25562077,
+        "nodes": [
+          4158753824,
+          13039986820,
+          1272562853,
+          1272562742,
+          278638232
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "destination:lanes": "FDR Drive South;Pearl Street|FDR Drive North",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "lanes": "2",
+          "layer": "3",
+          "lit": "yes",
+          "maxspeed": "25 mph",
+          "maxspeed:advisory": "15 mph",
+          "oneway": "yes",
+          "parking:both": "no",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 40336235,
+        "nodes": [
+          9680322049,
+          7561173758
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 46116280,
+        "nodes": [
+          7561173754,
+          10001058408,
+          10001058407,
+          588717513
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "destination": "Adams Street / Brooklyn Bridge Boulevard",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 46116316,
+        "nodes": [
+          4158753824,
+          14376463331,
+          12304459478
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "destination": "Park Row South;Chambers Street;Centre Street",
+          "foot": "use_sidepath",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "lanes": "1",
+          "layer": "3",
+          "lit": "yes",
+          "maxspeed": "30 mph",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "yes"
+        }
+      },
+      {
+        "id": 46121879,
+        "nodes": [
+          370870738,
+          13067984353,
+          11707467850,
+          11707467849,
+          370870745,
+          278633694,
+          10001058376,
+          451033362,
+          278630283
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bus": "no",
+          "destination": "Brooklyn Bridge",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "lanes": "1",
+          "maxheight": "11'0\"",
+          "maxspeed:advisory": "20 mph",
+          "maxweight": "2.7",
+          "oneway": "yes",
+          "sidewalk": "no",
+          "surface": "asphalt",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 46177116,
+        "nodes": [
+          588717513,
+          7561173760
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "layer": "1",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 46177152,
+        "nodes": [
+          4158752889,
+          4158751333
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "layer": "3",
+          "lit": "yes",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:both": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 46177164,
+        "nodes": [
+          278642480,
+          1701871915,
+          1701871914,
+          1701871960,
+          1701871963,
+          1701871916,
+          1701871943,
+          1701871938,
+          1701871944,
+          1272562709,
+          1272562714,
+          278642481,
+          1272562718,
+          1272562750,
+          1272562761,
+          1272562891,
+          1272562687,
+          1272562701,
+          1272562721,
+          1272562722,
+          278642294,
+          1272562730,
+          1272562731,
+          42423610,
+          1272562751,
+          1272562743,
+          1272562734,
+          1272562756,
+          278642253,
+          14376463336,
+          14376463335,
+          14376463334,
+          486819531
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "destination": "Brooklyn;Brooklyn Bridge",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "junction:ref": "2",
+          "lanes": "2",
+          "layer": "3",
+          "maxspeed": "25 mph",
+          "maxspeed:advisory": "10 mph",
+          "official_name": "Ari Halberstam Memorial Ramp",
+          "oneway": "yes",
+          "parking:both": "no",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 122660450,
+        "nodes": [
+          486819533,
+          1258875449,
+          7561173767
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 298734351,
+        "nodes": [
+          7561173769,
+          7561173766
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "layer": "1",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "through|right|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 298734352,
+        "nodes": [
+          3026465866,
+          7561173773
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "3",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 379498038,
+        "nodes": [
+          7561173761,
+          10001058387,
+          10001058386,
+          10001058385,
+          10001058384,
+          10001058383,
+          10001058382,
+          12017409713,
+          486819533
+        ],
+        "tags": {
+          "bridge": "yes",
+          "bus": "no",
+          "destination": "Brooklyn Bridge",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "motorway_link",
+          "junction:ref": "28B",
+          "lanes": "1",
+          "layer": "1",
+          "maxheight": "11'0\"",
+          "maxspeed:advisory": "40",
+          "maxweight": "2.7",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 421754059,
+        "nodes": [
+          278632503,
+          598043793
+        ],
+        "tags": {
+          "destination": "Brooklyn Bridge",
+          "hgv": "no",
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "25 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:reviewed": "no",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201"
+        }
+      },
+      {
+        "id": 432550255,
+        "nodes": [
+          4158751332,
+          8866501400,
+          4158752891
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:both": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 432550256,
+        "nodes": [
+          4158751333,
+          7561173774
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "maxspeed": "25 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 432550257,
+        "nodes": [
+          486819531,
+          14376463332,
+          7561173749
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "layer": "3",
+          "lit": "yes",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 432550259,
+        "nodes": [
+          7561173748,
+          588719108
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 495315405,
+        "nodes": [
+          11381945329,
+          11381945331,
+          8821571566,
+          4019305710,
+          278632503
+        ],
+        "tags": {
+          "hgv": "no",
+          "highway": "primary",
+          "lanes": "2",
+          "maxspeed": "25 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "turn:lanes": "through|through"
+        }
+      },
+      {
+        "id": 688192464,
+        "nodes": [
+          10001058357,
+          9647729838
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "use_sidepath",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:reviewed": "no",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no",
+          "turn:lanes": "merge_to_right|"
+        }
+      },
+      {
+        "id": 808611020,
+        "nodes": [
+          7561173749,
+          4158752889
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611021,
+        "nodes": [
+          4158752891,
+          7561173748
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611026,
+        "nodes": [
+          42461379,
+          11678027434,
+          7561173762
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "destination": "Brooklyn Queens Expressway;Cadman Plaza West",
+          "destination:ref": "I 278",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "lanes": "2",
+          "layer": "1",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "right|right"
+        }
+      },
+      {
+        "id": 808611027,
+        "nodes": [
+          42461379,
+          12030168880,
+          7561173754
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "destination": "Adams Street",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "layer": "1",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no",
+          "turn:lanes": "through"
+        }
+      },
+      {
+        "id": 808611034,
+        "nodes": [
+          7561173758,
+          10001058381,
+          10001058379,
+          10001058380,
+          10001058378,
+          12017409712,
+          486819533
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "layer": "1",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 808611036,
+        "nodes": [
+          7561173760,
+          10001058406,
+          248607214,
+          451030964,
+          10001058405,
+          451030970,
+          10001058404,
+          451030974,
+          10001058403,
+          451030980,
+          451030985,
+          10001058402,
+          10001058401,
+          451031000,
+          10001058400,
+          451031004,
+          10001058399,
+          42470330
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 808611037,
+        "nodes": [
+          7561173766,
+          42461379
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "through|right|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611038,
+        "nodes": [
+          3026465865,
+          7561173769
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "through|right|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611041,
+        "nodes": [
+          7561173770,
+          3026465866
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611042,
+        "nodes": [
+          7561173767,
+          7561173770
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "1",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611043,
+        "nodes": [
+          7561173774,
+          3026465865
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "layer": "3",
+          "maxspeed": "25 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "through|right|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 808611046,
+        "nodes": [
+          7561173773,
+          4158751332
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bridge": "yes",
+          "bus": "no",
+          "embankment": "yes",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 852143563,
+        "nodes": [
+          42470330,
+          13588716465
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no",
+          "turn:lanes": "left|through"
+        }
+      },
+      {
+        "id": 931223088,
+        "nodes": [
+          486819744,
+          10001058364,
+          486819745,
+          10001058365,
+          10001058366,
+          486819746,
+          10001058367,
+          10001058368,
+          486819747,
+          10001058369,
+          486819748,
+          10001058370,
+          10001058371
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "tiger:reviewed": "no",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 958254532,
+        "nodes": [
+          9647729838,
+          5695688000,
+          10001058358,
+          10001058359,
+          1369956648,
+          8633730323
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "use_sidepath",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:reviewed": "no",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 976357921,
+        "nodes": [
+          1369956650,
+          588036479
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "use_sidepath",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Adams",
+          "tiger:name_type": "St",
+          "tiger:reviewed": "aerial",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no",
+          "turn:lanes": "left|left|through"
+        }
+      },
+      {
+        "id": 1053361185,
+        "nodes": [
+          278630283,
+          9680322049
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no",
+          "turn:lanes": "none|merge_to_left"
+        }
+      },
+      {
+        "id": 1091997729,
+        "nodes": [
+          2350521000,
+          4019305765
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:both": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no",
+          "turn:lanes": "through|through"
+        }
+      },
+      {
+        "id": 1091997730,
+        "nodes": [
+          10001058371,
+          486819749,
+          10001058374,
+          486819750,
+          10001058373,
+          10001058372,
+          278630283
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "concrete",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "tiger:reviewed": "no",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 1227396679,
+        "nodes": [
+          598043793,
+          2350521000
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:both": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no",
+          "turn:lanes": "through|through"
+        }
+      },
+      {
+        "id": 1396464327,
+        "nodes": [
+          12924890406,
+          12924890408
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1396464328,
+        "nodes": [
+          12924890408,
+          4158753824
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "destination:lanes": "Park Row South;Chambers Street;Centre Street|Pearl Street;FDR Drive|FDR Drive North",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "3",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "placement": "right_of:1",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "turn:lanes": "|right|right",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1481645401,
+        "nodes": [
+          13588716465,
+          1369956650
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "use_sidepath",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxspeed": "30 mph",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41:A49:A63",
+          "tiger:county": "Kings, NY;New York, NY",
+          "tiger:name_base": "Brooklyn",
+          "tiger:name_type": "Brg",
+          "toll": "no",
+          "turn:lanes": "left|through"
+        }
+      },
+      {
+        "id": 1481645402,
+        "nodes": [
+          8633730323,
+          10001058360,
+          10001058361,
+          451030487,
+          10001058362,
+          10001058363,
+          486819744
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "1",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:reviewed": "no",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no"
+        }
+      },
+      {
+        "id": 1497424184,
+        "nodes": [
+          588719108,
+          12924890406
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "name": "Brooklyn Bridge",
+          "name:etymology:wikidata": "Q18419",
+          "name:ko": "브루클린 브리지",
+          "noref": "yes",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "sidewalk:left": "separate",
+          "sidewalk:right": "no",
+          "surface": "asphalt",
+          "toll": "no",
+          "wikidata": "Q125006",
+          "wikipedia": "en:Brooklyn Bridge"
+        }
+      },
+      {
+        "id": 1498288215,
+        "nodes": [
+          4019305765,
+          10001058357
+        ],
+        "tags": {
+          "bicycle": "use_sidepath",
+          "bus": "no",
+          "expressway": "yes",
+          "foot": "no",
+          "goods": "no",
+          "hgv": "no",
+          "highway": "trunk",
+          "lanes": "2",
+          "maxheight": "11'0\"",
+          "maxspeed": "25 mph",
+          "maxweight": "2.7",
+          "name": "Brooklyn Bridge Boulevard",
+          "name:etymology:wikidata": "Q125006",
+          "name:etymology:wikipedia": "en:Brooklyn Bridge",
+          "noref": "yes",
+          "oneway": "yes",
+          "sidewalk:both": "no",
+          "surface": "asphalt",
+          "tiger:cfcc": "A41",
+          "tiger:county": "Kings, NY",
+          "tiger:name_base": "Brooklyn;Adams",
+          "tiger:name_type": "Brg;St",
+          "tiger:zip_left": "11201",
+          "tiger:zip_right": "11201",
+          "toll": "no",
+          "turn:lanes": "through|through"
+        }
+      },
+      {
+        "id": 1539100762,
+        "nodes": [
+          4158740807,
+          486819531
+        ],
+        "tags": {
+          "bicycle": "no",
+          "bridge": "yes",
+          "bus": "no",
+          "foot": "no",
+          "hgv": "no",
+          "highway": "trunk_link",
+          "lanes": "1",
+          "layer": "3",
+          "lit": "yes",
+          "maxheight": "11'0\"",
+          "maxspeed": "30 mph",
+          "maxweight": "3 st",
+          "oneway": "yes",
+          "parking:both:restriction": "no_stopping",
+          "surface": "asphalt",
+          "toll": "no"
+        }
+      }
+    ]
+  },
+  "promenade_length_metres_2d": 2580.9,
+  "promenade_components": [
+    [
+      32922945,
+      40534362,
+      46177118,
+      111768307,
+      111768308,
+      375157261,
+      432550260,
+      439842769,
+      439842773,
+      439842776,
+      439842780,
+      439842783,
+      439842787,
+      439842790,
+      808611019,
+      808611022,
+      808611023,
+      808611024,
+      808611028,
+      808611029,
+      808611039,
+      808611040,
+      808611044,
+      808611045,
+      1228693967,
+      1256165015
+    ]
+  ],
+  "span_witness": {
+    "promenade_way": 375157261,
+    "road_ways": [
+      46177152,
+      432550255
+    ],
+    "bike_way": 931223087
+  },
+  "relations": [
+    {
+      "id": 14075750,
+      "tags": {
+        "name": "Brooklyn Bridge",
+        "type": "bridge",
+        "wikidata": "Q125006",
+        "wikipedia": "en:Brooklyn Bridge"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 432550255,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 931223087,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842790,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 46177152,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842783,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842776,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 375157261,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842769,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842787,
+          "role": "across"
+        },
+        {
+          "type": "way",
+          "ref": 439842780,
+          "role": "across"
+        }
+      ]
+    },
+    {
+      "id": 3007378,
+      "tags": {
+        "cycle_network": "US:NY",
+        "name": "Brooklyn Bridge",
+        "network": "rcn",
+        "route": "bicycle",
+        "type": "route"
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 1578259750,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 766814967,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 983374934,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 958254533,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1054775900,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1256165014,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1256165013,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1255692946,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1255692945,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1255692944,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1256343853,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1255692943,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 931223087,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1242297501,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1054775899,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 983374935,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1518758011,
+          "role": ""
+        },
+        {
+          "type": "way",
+          "ref": 1518758014,
+          "role": "backward"
+        },
+        {
+          "type": "way",
+          "ref": 1518758013,
+          "role": "backward"
+        }
+      ]
+    }
+  ],
+  "promenade_roadway_shared_nodes": [],
+  "promenade_bike_lane_shared_nodes": [],
+  "promenade_shared_use_nodes": [
+    4019305747
+  ],
+  "manhattan_bike_crossing": {
+    "node": 8866504932,
+    "tags": {
+      "crossing": "traffic_signals",
+      "crossing:island": "no",
+      "crossing:markings": "zebra",
+      "highway": "crossing",
+      "tactile_paving": "no"
+    },
+    "pedestrian_way": 983374933,
+    "bike_only_ways": [
+      983374935,
+      1518758011
+    ]
+  },
+  "portals": [
+    {
+      "key": "centre_street",
+      "name": "Centre Street, Manhattan",
+      "kind": "step_free",
+      "street_lat_lon": [
+        40.7125241,
+        -74.0049079
+      ],
+      "street_node_tags": {},
+      "trace": {
+        "reachable": true,
+        "start_node": 9368823898,
+        "end_node": 9368522410,
+        "path_nodes": [
+          9368823898,
+          8262309267,
+          9368522408,
+          9368522407,
+          9368522410
+        ],
+        "segments": [
+          {
+            "from_node": 9368823898,
+            "to_node": 8262309267,
+            "way_id": 1015701500
+          },
+          {
+            "from_node": 8262309267,
+            "to_node": 9368522408,
+            "way_id": 1015670115
+          },
+          {
+            "from_node": 9368522408,
+            "to_node": 9368522407,
+            "way_id": 1015670115
+          },
+          {
+            "from_node": 9368522407,
+            "to_node": 9368522410,
+            "way_id": 1015670116
+          }
+        ],
+        "way_ids": [
+          1015701500,
+          1015670115,
+          1015670116
+        ],
+        "distance_metres_2d": 14.9,
+        "steps_way_ids": [],
+        "uses_promenade": false,
+        "uses_main_span": false
+      }
+    },
+    {
+      "key": "park_row",
+      "name": "Park Row, Manhattan",
+      "kind": "stairs",
+      "street_lat_lon": [
+        40.7116313,
+        -74.0041931
+      ],
+      "street_node_tags": {},
+      "trace": {
+        "reachable": true,
+        "start_node": 11349528537,
+        "end_node": 5119807678,
+        "path_nodes": [
+          11349528537,
+          11394592661,
+          11394592658,
+          11394592662,
+          9369042075,
+          9369042076,
+          11394594248,
+          5119807679,
+          11394594249,
+          11394594250,
+          5119807678
+        ],
+        "segments": [
+          {
+            "from_node": 11349528537,
+            "to_node": 11394592661,
+            "way_id": 1228927335
+          },
+          {
+            "from_node": 11394592661,
+            "to_node": 11394592658,
+            "way_id": 1228927336
+          },
+          {
+            "from_node": 11394592658,
+            "to_node": 11394592662,
+            "way_id": 1228927336
+          },
+          {
+            "from_node": 11394592662,
+            "to_node": 9369042075,
+            "way_id": 1015725200
+          },
+          {
+            "from_node": 9369042075,
+            "to_node": 9369042076,
+            "way_id": 1015725207
+          },
+          {
+            "from_node": 9369042076,
+            "to_node": 11394594248,
+            "way_id": 808611266
+          },
+          {
+            "from_node": 11394594248,
+            "to_node": 5119807679,
+            "way_id": 1228693965
+          },
+          {
+            "from_node": 5119807679,
+            "to_node": 11394594249,
+            "way_id": 526503348
+          },
+          {
+            "from_node": 11394594249,
+            "to_node": 11394594250,
+            "way_id": 526503348
+          },
+          {
+            "from_node": 11394594250,
+            "to_node": 5119807678,
+            "way_id": 526503348
+          }
+        ],
+        "way_ids": [
+          1228927335,
+          1228927336,
+          1015725200,
+          1015725207,
+          808611266,
+          1228693965,
+          526503348
+        ],
+        "distance_metres_2d": 43.7,
+        "steps_way_ids": [
+          808611266,
+          1228693965
+        ],
+        "uses_promenade": false,
+        "uses_main_span": false
+      }
+    },
+    {
+      "key": "dumbo",
+      "name": "Washington and Prospect streets, Brooklyn (DUMBO)",
+      "kind": "stairs",
+      "street_lat_lon": [
+        40.7006828,
+        -73.9898262
+      ],
+      "street_node_tags": {
+        "barrier": "kerb",
+        "kerb": "lowered",
+        "tactile_paving": "yes",
+        "wheelchair": "yes"
+      },
+      "trace": {
+        "reachable": true,
+        "start_node": 9368823924,
+        "end_node": 11678027432,
+        "path_nodes": [
+          9368823924,
+          10726079516,
+          9368823923,
+          11678136118,
+          11678027439,
+          2350521004,
+          11678027438,
+          11678027437,
+          11678027436,
+          11678027435,
+          473364897,
+          11678027432
+        ],
+        "segments": [
+          {
+            "from_node": 9368823924,
+            "to_node": 10726079516,
+            "way_id": 1153282558
+          },
+          {
+            "from_node": 10726079516,
+            "to_node": 9368823923,
+            "way_id": 1256175368
+          },
+          {
+            "from_node": 9368823923,
+            "to_node": 11678136118,
+            "way_id": 1256165022
+          },
+          {
+            "from_node": 11678136118,
+            "to_node": 11678027439,
+            "way_id": 1256165022
+          },
+          {
+            "from_node": 11678027439,
+            "to_node": 2350521004,
+            "way_id": 1256165020
+          },
+          {
+            "from_node": 2350521004,
+            "to_node": 11678027438,
+            "way_id": 39513382
+          },
+          {
+            "from_node": 11678027438,
+            "to_node": 11678027437,
+            "way_id": 1256165019
+          },
+          {
+            "from_node": 11678027437,
+            "to_node": 11678027436,
+            "way_id": 1256165018
+          },
+          {
+            "from_node": 11678027436,
+            "to_node": 11678027435,
+            "way_id": 1256165017
+          },
+          {
+            "from_node": 11678027435,
+            "to_node": 473364897,
+            "way_id": 1256165016
+          },
+          {
+            "from_node": 473364897,
+            "to_node": 11678027432,
+            "way_id": 1256165015
+          }
+        ],
+        "way_ids": [
+          1153282558,
+          1256175368,
+          1256165022,
+          1256165020,
+          39513382,
+          1256165019,
+          1256165018,
+          1256165017,
+          1256165016,
+          1256165015
+        ],
+        "distance_metres_2d": 31.3,
+        "steps_way_ids": [
+          39513382,
+          1256165018,
+          1256165016
+        ],
+        "uses_promenade": true,
+        "uses_main_span": false
+      }
+    },
+    {
+      "key": "tillary",
+      "name": "Tillary and Adams streets, Brooklyn",
+      "kind": "step_free",
+      "street_lat_lon": [
+        40.6963927,
+        -73.9890042
+      ],
+      "street_node_tags": {
+        "barrier": "kerb",
+        "kerb": "flush",
+        "tactile_paving": "yes",
+        "wheelchair": "yes"
+      },
+      "trace": {
+        "reachable": true,
+        "start_node": 9368823921,
+        "end_node": 4019305747,
+        "path_nodes": [
+          9368823921,
+          4019305715,
+          4019305940,
+          6119988222,
+          4019305747
+        ],
+        "segments": [
+          {
+            "from_node": 9368823921,
+            "to_node": 4019305715,
+            "way_id": 607096788
+          },
+          {
+            "from_node": 4019305715,
+            "to_node": 4019305940,
+            "way_id": 607096788
+          },
+          {
+            "from_node": 4019305940,
+            "to_node": 6119988222,
+            "way_id": 607096788
+          },
+          {
+            "from_node": 6119988222,
+            "to_node": 4019305747,
+            "way_id": 1154283454
+          }
+        ],
+        "way_ids": [
+          607096788,
+          1154283454
+        ],
+        "distance_metres_2d": 22.9,
+        "steps_way_ids": [],
+        "uses_promenade": false,
+        "uses_main_span": false
+      }
+    }
+  ],
+  "end_to_end_feasibility_tests": [
+    {
+      "from": "centre_street",
+      "to": "dumbo",
+      "profile": "stairs",
+      "reachable": true,
+      "start_node": 9368823898,
+      "end_node": 9368823924,
+      "path_nodes": [
+        9368823898,
+        8262309267,
+        9368522408,
+        9368522407,
+        9368522410,
+        9364519690,
+        1272562888,
+        4143885428,
+        1272562819,
+        1272562922,
+        3785499881,
+        6793645459,
+        11394594253,
+        5119807678,
+        11394594252,
+        6793645470,
+        370762777,
+        7561173747,
+        5282235164,
+        1390643951,
+        7161632392,
+        7161632393,
+        4375208203,
+        11669949068,
+        4375208201,
+        4375208198,
+        11669949066,
+        4375208199,
+        9368823910,
+        1390643953,
+        4375208197,
+        4375208196,
+        4375208195,
+        4375208194,
+        1390643947,
+        5956060042,
+        1390643946,
+        11669949037,
+        4375208193,
+        4375208191,
+        11669949035,
+        4375208189,
+        1754510914,
+        7561173771,
+        7561173772,
+        7561173768,
+        7561173765,
+        1272540997,
+        11678027429,
+        1272540992,
+        1272541016,
+        11678027432,
+        473364897,
+        11678027435,
+        11678027436,
+        11678027437,
+        11678027438,
+        2350521004,
+        11678027439,
+        11678136118,
+        9368823923,
+        10726079516,
+        9368823924
+      ],
+      "segments": [
+        {
+          "from_node": 9368823898,
+          "to_node": 8262309267,
+          "way_id": 1015701500
+        },
+        {
+          "from_node": 8262309267,
+          "to_node": 9368522408,
+          "way_id": 1015670115
+        },
+        {
+          "from_node": 9368522408,
+          "to_node": 9368522407,
+          "way_id": 1015670115
+        },
+        {
+          "from_node": 9368522407,
+          "to_node": 9368522410,
+          "way_id": 1015670116
+        },
+        {
+          "from_node": 9368522410,
+          "to_node": 9364519690,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 9364519690,
+          "to_node": 1272562888,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562888,
+          "to_node": 4143885428,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 4143885428,
+          "to_node": 1272562819,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562819,
+          "to_node": 1272562922,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562922,
+          "to_node": 3785499881,
+          "way_id": 439842773
+        },
+        {
+          "from_node": 3785499881,
+          "to_node": 6793645459,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 6793645459,
+          "to_node": 11394594253,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 11394594253,
+          "to_node": 5119807678,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 5119807678,
+          "to_node": 11394594252,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 11394594252,
+          "to_node": 6793645470,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 6793645470,
+          "to_node": 370762777,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 370762777,
+          "to_node": 7561173747,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 7561173747,
+          "to_node": 5282235164,
+          "way_id": 808611019
+        },
+        {
+          "from_node": 5282235164,
+          "to_node": 1390643951,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 1390643951,
+          "to_node": 7161632392,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 7161632392,
+          "to_node": 7161632393,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 7161632393,
+          "to_node": 4375208203,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 4375208203,
+          "to_node": 11669949068,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 11669949068,
+          "to_node": 4375208201,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208201,
+          "to_node": 4375208198,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208198,
+          "to_node": 11669949066,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 11669949066,
+          "to_node": 4375208199,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208199,
+          "to_node": 9368823910,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 9368823910,
+          "to_node": 1390643953,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643953,
+          "to_node": 4375208197,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208197,
+          "to_node": 4375208196,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208196,
+          "to_node": 4375208195,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208195,
+          "to_node": 4375208194,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208194,
+          "to_node": 1390643947,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643947,
+          "to_node": 5956060042,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 5956060042,
+          "to_node": 1390643946,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643946,
+          "to_node": 11669949037,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 11669949037,
+          "to_node": 4375208193,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208193,
+          "to_node": 4375208191,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208191,
+          "to_node": 11669949035,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 11669949035,
+          "to_node": 4375208189,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208189,
+          "to_node": 1754510914,
+          "way_id": 439842769
+        },
+        {
+          "from_node": 1754510914,
+          "to_node": 7561173771,
+          "way_id": 808611045
+        },
+        {
+          "from_node": 7561173771,
+          "to_node": 7561173772,
+          "way_id": 808611044
+        },
+        {
+          "from_node": 7561173772,
+          "to_node": 7561173768,
+          "way_id": 808611040
+        },
+        {
+          "from_node": 7561173768,
+          "to_node": 7561173765,
+          "way_id": 808611039
+        },
+        {
+          "from_node": 7561173765,
+          "to_node": 1272540997,
+          "way_id": 432550260
+        },
+        {
+          "from_node": 1272540997,
+          "to_node": 11678027429,
+          "way_id": 40534362
+        },
+        {
+          "from_node": 11678027429,
+          "to_node": 1272540992,
+          "way_id": 40534362
+        },
+        {
+          "from_node": 1272540992,
+          "to_node": 1272541016,
+          "way_id": 40534362
+        },
+        {
+          "from_node": 1272541016,
+          "to_node": 11678027432,
+          "way_id": 808611023
+        },
+        {
+          "from_node": 11678027432,
+          "to_node": 473364897,
+          "way_id": 1256165015
+        },
+        {
+          "from_node": 473364897,
+          "to_node": 11678027435,
+          "way_id": 1256165016
+        },
+        {
+          "from_node": 11678027435,
+          "to_node": 11678027436,
+          "way_id": 1256165017
+        },
+        {
+          "from_node": 11678027436,
+          "to_node": 11678027437,
+          "way_id": 1256165018
+        },
+        {
+          "from_node": 11678027437,
+          "to_node": 11678027438,
+          "way_id": 1256165019
+        },
+        {
+          "from_node": 11678027438,
+          "to_node": 2350521004,
+          "way_id": 39513382
+        },
+        {
+          "from_node": 2350521004,
+          "to_node": 11678027439,
+          "way_id": 1256165020
+        },
+        {
+          "from_node": 11678027439,
+          "to_node": 11678136118,
+          "way_id": 1256165022
+        },
+        {
+          "from_node": 11678136118,
+          "to_node": 9368823923,
+          "way_id": 1256165022
+        },
+        {
+          "from_node": 9368823923,
+          "to_node": 10726079516,
+          "way_id": 1256175368
+        },
+        {
+          "from_node": 10726079516,
+          "to_node": 9368823924,
+          "way_id": 1153282558
+        }
+      ],
+      "way_ids": [
+        1015701500,
+        1015670115,
+        1015670116,
+        32922945,
+        439842773,
+        808611022,
+        808611019,
+        439842790,
+        439842776,
+        375157261,
+        439842780,
+        439842769,
+        808611045,
+        808611044,
+        808611040,
+        808611039,
+        432550260,
+        40534362,
+        808611023,
+        1256165015,
+        1256165016,
+        1256165017,
+        1256165018,
+        1256165019,
+        39513382,
+        1256165020,
+        1256165022,
+        1256175368,
+        1153282558
+      ],
+      "distance_metres_2d": 1858.0,
+      "steps_way_ids": [
+        1256165016,
+        1256165018,
+        39513382
+      ],
+      "uses_promenade": true,
+      "uses_main_span": true
+    },
+    {
+      "from": "centre_street",
+      "to": "tillary",
+      "profile": "step_free",
+      "reachable": true,
+      "start_node": 9368823898,
+      "end_node": 9368823921,
+      "path_nodes": [
+        9368823898,
+        8262309267,
+        9368522408,
+        9368522407,
+        9368522410,
+        9364519690,
+        1272562888,
+        4143885428,
+        1272562819,
+        1272562922,
+        3785499881,
+        6793645459,
+        11394594253,
+        5119807678,
+        11394594252,
+        6793645470,
+        370762777,
+        7561173747,
+        5282235164,
+        1390643951,
+        7161632392,
+        7161632393,
+        4375208203,
+        11669949068,
+        4375208201,
+        4375208198,
+        11669949066,
+        4375208199,
+        9368823910,
+        1390643953,
+        4375208197,
+        4375208196,
+        4375208195,
+        4375208194,
+        1390643947,
+        5956060042,
+        1390643946,
+        11669949037,
+        4375208193,
+        4375208191,
+        11669949035,
+        4375208189,
+        1754510914,
+        7561173771,
+        7561173772,
+        7561173768,
+        7561173765,
+        1272540997,
+        11678027430,
+        7161632394,
+        7561173752,
+        1754510915,
+        7561173755,
+        7161632395,
+        7561173759,
+        410339469,
+        410339470,
+        11678137835,
+        410339472,
+        11707454367,
+        7161632397,
+        7161632396,
+        410339473,
+        410339474,
+        7161632398,
+        410339475,
+        7161632399,
+        451032632,
+        7161632400,
+        451032638,
+        7161632401,
+        451032645,
+        11707454368,
+        451032651,
+        11707461469,
+        410339476,
+        11707461526,
+        11707461525,
+        11707461616,
+        11707461542,
+        4019305747,
+        6119988222,
+        4019305940,
+        4019305715,
+        9368823921
+      ],
+      "segments": [
+        {
+          "from_node": 9368823898,
+          "to_node": 8262309267,
+          "way_id": 1015701500
+        },
+        {
+          "from_node": 8262309267,
+          "to_node": 9368522408,
+          "way_id": 1015670115
+        },
+        {
+          "from_node": 9368522408,
+          "to_node": 9368522407,
+          "way_id": 1015670115
+        },
+        {
+          "from_node": 9368522407,
+          "to_node": 9368522410,
+          "way_id": 1015670116
+        },
+        {
+          "from_node": 9368522410,
+          "to_node": 9364519690,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 9364519690,
+          "to_node": 1272562888,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562888,
+          "to_node": 4143885428,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 4143885428,
+          "to_node": 1272562819,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562819,
+          "to_node": 1272562922,
+          "way_id": 32922945
+        },
+        {
+          "from_node": 1272562922,
+          "to_node": 3785499881,
+          "way_id": 439842773
+        },
+        {
+          "from_node": 3785499881,
+          "to_node": 6793645459,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 6793645459,
+          "to_node": 11394594253,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 11394594253,
+          "to_node": 5119807678,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 5119807678,
+          "to_node": 11394594252,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 11394594252,
+          "to_node": 6793645470,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 6793645470,
+          "to_node": 370762777,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 370762777,
+          "to_node": 7561173747,
+          "way_id": 808611022
+        },
+        {
+          "from_node": 7561173747,
+          "to_node": 5282235164,
+          "way_id": 808611019
+        },
+        {
+          "from_node": 5282235164,
+          "to_node": 1390643951,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 1390643951,
+          "to_node": 7161632392,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 7161632392,
+          "to_node": 7161632393,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 7161632393,
+          "to_node": 4375208203,
+          "way_id": 439842790
+        },
+        {
+          "from_node": 4375208203,
+          "to_node": 11669949068,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 11669949068,
+          "to_node": 4375208201,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208201,
+          "to_node": 4375208198,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208198,
+          "to_node": 11669949066,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 11669949066,
+          "to_node": 4375208199,
+          "way_id": 439842776
+        },
+        {
+          "from_node": 4375208199,
+          "to_node": 9368823910,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 9368823910,
+          "to_node": 1390643953,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643953,
+          "to_node": 4375208197,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208197,
+          "to_node": 4375208196,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208196,
+          "to_node": 4375208195,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208195,
+          "to_node": 4375208194,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 4375208194,
+          "to_node": 1390643947,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643947,
+          "to_node": 5956060042,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 5956060042,
+          "to_node": 1390643946,
+          "way_id": 375157261
+        },
+        {
+          "from_node": 1390643946,
+          "to_node": 11669949037,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 11669949037,
+          "to_node": 4375208193,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208193,
+          "to_node": 4375208191,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208191,
+          "to_node": 11669949035,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 11669949035,
+          "to_node": 4375208189,
+          "way_id": 439842780
+        },
+        {
+          "from_node": 4375208189,
+          "to_node": 1754510914,
+          "way_id": 439842769
+        },
+        {
+          "from_node": 1754510914,
+          "to_node": 7561173771,
+          "way_id": 808611045
+        },
+        {
+          "from_node": 7561173771,
+          "to_node": 7561173772,
+          "way_id": 808611044
+        },
+        {
+          "from_node": 7561173772,
+          "to_node": 7561173768,
+          "way_id": 808611040
+        },
+        {
+          "from_node": 7561173768,
+          "to_node": 7561173765,
+          "way_id": 808611039
+        },
+        {
+          "from_node": 7561173765,
+          "to_node": 1272540997,
+          "way_id": 432550260
+        },
+        {
+          "from_node": 1272540997,
+          "to_node": 11678027430,
+          "way_id": 432550260
+        },
+        {
+          "from_node": 11678027430,
+          "to_node": 7161632394,
+          "way_id": 432550260
+        },
+        {
+          "from_node": 7161632394,
+          "to_node": 7561173752,
+          "way_id": 432550260
+        },
+        {
+          "from_node": 7561173752,
+          "to_node": 1754510915,
+          "way_id": 808611024
+        },
+        {
+          "from_node": 1754510915,
+          "to_node": 7561173755,
+          "way_id": 808611024
+        },
+        {
+          "from_node": 7561173755,
+          "to_node": 7161632395,
+          "way_id": 808611028
+        },
+        {
+          "from_node": 7161632395,
+          "to_node": 7561173759,
+          "way_id": 808611029
+        },
+        {
+          "from_node": 7561173759,
+          "to_node": 410339469,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339469,
+          "to_node": 410339470,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339470,
+          "to_node": 11678137835,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11678137835,
+          "to_node": 410339472,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339472,
+          "to_node": 11707454367,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707454367,
+          "to_node": 7161632397,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632397,
+          "to_node": 7161632396,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632396,
+          "to_node": 410339473,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339473,
+          "to_node": 410339474,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339474,
+          "to_node": 7161632398,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632398,
+          "to_node": 410339475,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339475,
+          "to_node": 7161632399,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632399,
+          "to_node": 451032632,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 451032632,
+          "to_node": 7161632400,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632400,
+          "to_node": 451032638,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 451032638,
+          "to_node": 7161632401,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 7161632401,
+          "to_node": 451032645,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 451032645,
+          "to_node": 11707454368,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707454368,
+          "to_node": 451032651,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 451032651,
+          "to_node": 11707461469,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707461469,
+          "to_node": 410339476,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 410339476,
+          "to_node": 11707461526,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707461526,
+          "to_node": 11707461525,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707461525,
+          "to_node": 11707461616,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707461616,
+          "to_node": 11707461542,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 11707461542,
+          "to_node": 4019305747,
+          "way_id": 46177118
+        },
+        {
+          "from_node": 4019305747,
+          "to_node": 6119988222,
+          "way_id": 1154283454
+        },
+        {
+          "from_node": 6119988222,
+          "to_node": 4019305940,
+          "way_id": 607096788
+        },
+        {
+          "from_node": 4019305940,
+          "to_node": 4019305715,
+          "way_id": 607096788
+        },
+        {
+          "from_node": 4019305715,
+          "to_node": 9368823921,
+          "way_id": 607096788
+        }
+      ],
+      "way_ids": [
+        1015701500,
+        1015670115,
+        1015670116,
+        32922945,
+        439842773,
+        808611022,
+        808611019,
+        439842790,
+        439842776,
+        375157261,
+        439842780,
+        439842769,
+        808611045,
+        808611044,
+        808611040,
+        808611039,
+        432550260,
+        808611024,
+        808611028,
+        808611029,
+        46177118,
+        1154283454,
+        607096788
+      ],
+      "distance_metres_2d": 2373.0,
+      "steps_way_ids": [],
+      "uses_promenade": true,
+      "uses_main_span": true
+    }
+  ],
+  "dumbo_stair_portal_reachable_without_steps": false,
+  "crossings": [
+    {
+      "shore": "Brooklyn",
+      "street": "Brooklyn–Queens Expressway",
+      "lat_lon": [
+        40.7016687,
+        -73.991295
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611044,
+      "street_way": 1255695324,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "3",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "covered": "yes",
+        "destination:lanes": "none|none|Brooklyn Bridge",
+        "embankment": "yes",
+        "hgv": "designated",
+        "highway": "motorway",
+        "lanes": "3",
+        "layer": "2",
+        "lit": "yes",
+        "maxheight": "12'9\"",
+        "maxspeed": "45 mph",
+        "name": "Brooklyn–Queens Expressway",
+        "oneway": "yes",
+        "ref": "I 278",
+        "surface": "asphalt",
+        "turn:lanes": "none|none|slight_right"
+      }
+    },
+    {
+      "shore": "Brooklyn",
+      "street": "Brooklyn–Queens Expressway",
+      "lat_lon": [
+        40.7017038,
+        -73.9913376
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611044,
+      "street_way": 1256342939,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "3",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "covered": "yes",
+        "destination": "Verrazano Narrows Bridge",
+        "destination:ref": "I 278 West",
+        "hgv": "designated",
+        "highway": "motorway",
+        "lanes": "2",
+        "layer": "1",
+        "lit": "yes",
+        "maxheight": "12'4\"",
+        "maxspeed": "45 mph",
+        "name": "Brooklyn–Queens Expressway",
+        "oneway": "yes",
+        "ref": "I 278",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "shore": "Brooklyn",
+      "street": "Cadman Plaza East",
+      "lat_lon": [
+        40.7004698,
+        -73.9897482
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611029,
+      "street_way": 1256175364,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "bicycle": "yes",
+        "covered": "yes",
+        "cycleway:right": "shared_lane",
+        "highway": "unclassified",
+        "lanes": "2",
+        "maxspeed": "25 mph",
+        "name": "Cadman Plaza East",
+        "name:etymology:wikidata": "Q5600833",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Kings, NY",
+        "tiger:name_direction_suffix": "E",
+        "tiger:name_type": "St;Plz;St",
+        "tiger:zip_left": "11201",
+        "tiger:zip_right": "11201"
+      }
+    },
+    {
+      "shore": "Brooklyn",
+      "street": "Prospect Street",
+      "lat_lon": [
+        40.7007529,
+        -73.9901052
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611023,
+      "street_way": 957048347,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "covered": "yes",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "3",
+        "maxspeed": "20 mph",
+        "name": "Prospect Street",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Kings, NY",
+        "tiger:name_base": "Prospect",
+        "tiger:name_type": "St",
+        "tiger:zip_left": "11201",
+        "tiger:zip_right": "11201"
+      }
+    },
+    {
+      "shore": "Brooklyn",
+      "street": "Prospect Street",
+      "lat_lon": [
+        40.7007547,
+        -73.9901612
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611024,
+      "street_way": 957048347,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "covered": "yes",
+        "hgv": "local",
+        "highway": "secondary",
+        "lanes": "3",
+        "maxspeed": "20 mph",
+        "name": "Prospect Street",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Kings, NY",
+        "tiger:name_base": "Prospect",
+        "tiger:name_type": "St",
+        "tiger:zip_left": "11201",
+        "tiger:zip_right": "11201"
+      }
+    },
+    {
+      "shore": "Brooklyn",
+      "street": "Water Street",
+      "lat_lon": [
+        40.7033455,
+        -73.9934035
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 439842769,
+      "street_way": 1256165052,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "4",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "wood",
+        "wikidata": "Q125006",
+        "wikipedia": "en:Brooklyn Bridge"
+      },
+      "street_tags": {
+        "bicycle": "yes",
+        "covered": "yes",
+        "cycleway:right": "lane",
+        "cycleway:right:surface": "paving_stones",
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Water Street",
+        "oneway": "yes",
+        "sidewalk:both": "separate",
+        "surface": "sett",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Kings, NY",
+        "tiger:name_base": "Water",
+        "tiger:name_type": "St",
+        "tiger:reviewed": "aerial",
+        "tiger:zip_left": "11201",
+        "tiger:zip_right": "11201"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "FDR Drive",
+      "lat_lon": [
+        40.708089,
+        -73.9993707
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 439842790,
+      "street_way": 32935108,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "4",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "wood",
+        "wikidata": "Q125006",
+        "wikipedia": "en:Brooklyn Bridge"
+      },
+      "street_tags": {
+        "bridge": "yes",
+        "bridge:name": "South Street Viaduct",
+        "hgv": "no",
+        "highway": "motorway",
+        "lanes": "1",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "motorcar": "designated",
+        "name": "FDR Drive",
+        "name:etymology:wikidata": "Q8007",
+        "name:ru": "Магистраль ФДР",
+        "official_name": "Franklin D. Roosevelt East River Drive",
+        "old_name": "East River Drive",
+        "oneway": "yes",
+        "parking:both": "no",
+        "parking:both:restriction": "no_stopping",
+        "ref": "FDR",
+        "surface": "concrete",
+        "toll": "no",
+        "unsigned_ref": "NY 907L"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "FDR Drive",
+      "lat_lon": [
+        40.708153,
+        -73.9994499
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 439842790,
+      "street_way": 1329580351,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "4",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "wood",
+        "wikidata": "Q125006",
+        "wikipedia": "en:Brooklyn Bridge"
+      },
+      "street_tags": {
+        "bridge": "yes",
+        "bridge:name": "South Street Viaduct",
+        "hgv": "no",
+        "highway": "motorway",
+        "lanes": "1",
+        "layer": "1",
+        "maxspeed": "40 mph",
+        "motorcar": "designated",
+        "name": "FDR Drive",
+        "name:etymology:wikidata": "Q8007",
+        "name:ru": "Магистраль ФДР",
+        "official_name": "Franklin D. Roosevelt East River Drive",
+        "old_name": "East River Drive",
+        "oneway": "yes",
+        "parking:both": "no",
+        "parking:both:restriction": "no_stopping",
+        "ref": "FDR",
+        "surface": "concrete",
+        "toll": "no",
+        "unsigned_ref": "NY 907L"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "Park Row",
+      "lat_lon": [
+        40.711851,
+        -74.0040996
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611022,
+      "street_way": 420888150,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "3",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "bicycle": "no",
+        "foot": "no",
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Park Row",
+        "name:etymology:wikidata": "Q34817857",
+        "name:ko": "파크 로우",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "Park Row",
+      "lat_lon": [
+        40.7117637,
+        -74.0039896
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611022,
+      "street_way": 526503345,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "3",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "access": "no",
+        "bicycle": "no",
+        "bus": "no",
+        "bus:conditional": "yes @ (operator=Metropolitan Transportation Authority)",
+        "cycleway": "no",
+        "cycleway:right:oneway": "no",
+        "emergency": "designated",
+        "foot": "no",
+        "highway": "residential",
+        "lanes": "1",
+        "maxspeed": "25 mph",
+        "motor_vehicle": "private",
+        "name": "Park Row",
+        "name:etymology:wikidata": "Q34817857",
+        "name:ko": "파크 로우",
+        "name:ru": "Парк-Роу",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q1386890",
+        "wikipedia": "en:Park Row (Manhattan)"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "Pearl Street",
+      "lat_lon": [
+        40.7097331,
+        -74.001449
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 808611022,
+      "street_way": 414744944,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "3",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "concrete"
+      },
+      "street_tags": {
+        "cycleway:both": "shared_lane",
+        "cycleway:both:lane": "pictogram",
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "4",
+        "maxheight": "12'7\"",
+        "maxspeed": "20 mph",
+        "name": "Pearl Street",
+        "name:etymology:wikidata": "Q43436",
+        "name:ko": "펄 스트리트",
+        "name:ru": "Перл-стрит",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q2356321",
+        "wikipedia": "en:Pearl Street (Manhattan)"
+      }
+    },
+    {
+      "shore": "Manhattan",
+      "street": "South Street",
+      "lat_lon": [
+        40.708231,
+        -73.9995454
+      ],
+      "status": "GRADE_SEPARATED_DISCONNECTED",
+      "promenade_way": 439842790,
+      "street_way": 1329363281,
+      "shared_way_nodes": [],
+      "promenade_tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "4",
+        "name": "Brooklyn Bridge Promenade",
+        "name:etymology:wikidata": "Q18419",
+        "surface": "wood",
+        "wikidata": "Q125006",
+        "wikipedia": "en:Brooklyn Bridge"
+      },
+      "street_tags": {
+        "hgv": "local",
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "2",
+        "lanes:forward": "1",
+        "maxspeed": "20 mph",
+        "name": "South Street",
+        "name:ko": "사우스 스트리트",
+        "name:ru": "Саут-стрит",
+        "oneway": "no",
+        "surface": "asphalt",
+        "wikidata": "Q1106669",
+        "wikipedia": "en:South Street (Manhattan)"
+      }
+    }
+  ],
+  "streets_without_projected_intersection": {
+    "Manhattan": [
+      "Centre Street",
+      "Frankfort Street",
+      "Water Street"
+    ],
+    "Brooklyn": [
+      "Furman Street",
+      "Sands Street",
+      "York Street"
+    ]
+  },
+  "tags": {
+    "promenade": {
+      "foot": {
+        "(missing)": 19,
+        "yes": 7
+      },
+      "bicycle": {
+        "(missing)": 1,
+        "no": 25
+      },
+      "layer": {
+        "(missing)": 12,
+        "1": 5,
+        "3": 2,
+        "4": 7
+      },
+      "bridge": {
+        "(missing)": 12,
+        "yes": 14
+      },
+      "incline": {
+        "(missing)": 26
+      },
+      "ele": {
+        "(missing)": 26
+      }
+    },
+    "bike_only": {
+      "foot": {
+        "no": 17
+      },
+      "bicycle": {
+        "(missing)": 2,
+        "designated": 1,
+        "yes": 14
+      }
+    },
+    "shared_use": {
+      "foot": {
+        "designated": 3
+      },
+      "bicycle": {
+        "designated": 3
+      }
+    },
+    "roadway": {
+      "foot": {
+        "(missing)": 4,
+        "no": 37,
+        "use_sidepath": 5
+      }
+    },
+    "promenade_missing_bicycle": [
+      1228693967
+    ],
+    "promenade_explicit_bicycle_access": [],
+    "roadways_missing_foot": [
+      25562077,
+      379498038,
+      421754059,
+      495315405
+    ],
+    "promenade_nodes_with_ele": []
+  }
+}
