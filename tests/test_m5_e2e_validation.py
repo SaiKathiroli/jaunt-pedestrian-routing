@@ -329,8 +329,8 @@ def test_audit_record_keeps_human_sign_off_separate():
     assert len(rows) >= 5
     for row in rows:
         cells = [c.strip() for c in row.strip("|").split("|")]
-        assert cells[-1] in {"**PENDING HUMAN CHECK**", "**PARTIAL: HUMAN-OBSERVED, REST PENDING**"}, row
-    for marker in ("D1", "D2", "H1", "H2", "H3", "M5-V11", "CONDITIONAL", "368", "0 skipped"):
+        assert re.fullmatch(r"\*\*PASS\*\* \(SaiKathiroli, \d{4}-\d{2}-\d{2}\)", cells[-1]), row
+    for marker in ("D1", "D2", "H1", "H2", "H3", "M5-V11", "368", "0 skipped"):
         assert marker in text, marker
     tests = {n.name for n in ast.parse(Path(__file__).read_text(encoding="utf-8")).body if isinstance(n, ast.FunctionDef)}
     for name in re.findall(r"`(test_[a-z0-9_]+)`", text):

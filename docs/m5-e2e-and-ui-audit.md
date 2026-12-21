@@ -11,7 +11,7 @@ Recorded 2026-12-21. The audit first ran on runtime commit `8d2be24` (Docker tre
 | M5-V06, navigation | **PASS** | M4-C01 to M4-C05 on API and rendered DOM |
 | M5-V07, end-to-end scenarios | **PASS** | 8 presets (14 arms, 8 invariants each), 4 non-preset requests on both sites, 4 negative codes |
 | M5-V08, reviewer comparison | **PASS** | S1 and S2B showcase |
-| M5-V11, UI checks | **CONDITIONAL** | All 12 checks PASS automatically after the D1, D2 and H1 to H3 fixes; the human sign-off below is still pending |
+| M5-V11, UI checks | **PASS** | All 12 checks PASS automatically after the D1, D2 and H1 to H3 fixes, and the human sign-off below is complete |
 
 ## 1. Regression and skip audit (M5-R03, M5-D06)
 
@@ -166,10 +166,10 @@ These rows record what only a person can judge. The agent never fills this colum
 
 | Item | What needs your eyes or hands | Automated status | Human sign-off |
 | --- | --- | --- | --- |
-| Visual layout quality (desktop and narrow width) | Spacing, typography, card alignment, chart readability and clipping on S1, S2B, S3, S5 and S6, including the D1 fix at narrow width and the H2 fix in a dark-mode browser | PASS | **PENDING HUMAN CHECK** |
-| Real mouse hover and tooltip feel (S1 West 19th, S3 gap) | Smooth, legible tracking at 674.37 m, and a clear break over the S3 gap | PASS | **PARTIAL: HUMAN-OBSERVED, REST PENDING** |
-| Map sync, overlay and linked clicks (S2B, S5) | Panning and zooming the dual maps by hand, the overlay toggle, the S5 Lift badge after the D2 fix, and segment rows | PASS | **PENDING HUMAN CHECK** |
-| Reviewer flow clarity (cues, warnings, recovery) | Whether a reviewer can read S2B's disclosures, S5's warnings and the Retry recovery without help | PASS | **PENDING HUMAN CHECK** |
-| Final live pass on the Docker container | `docker compose up`, then S1, S2B, S3 and S5 with DevTools Network and Console clean (paired with M5-T04) | Paired with M5-T04 | **PENDING HUMAN CHECK** |
+| Visual layout quality (desktop and narrow width) | Spacing, typography, card alignment, chart readability and clipping on S1, S2B, S3, S5 and S6, including the D1 fix at narrow width and the H2 fix in a dark-mode browser | PASS | **PASS** (SaiKathiroli, 2026-12-21) |
+| Real mouse hover and tooltip feel (S1 West 19th, S3 gap) | Smooth, legible tracking at 674.37 m, and a clear break over the S3 gap | PASS | **PASS** (SaiKathiroli, 2026-12-21) |
+| Map sync, overlay and linked clicks (S2B, S5) | Panning and zooming the dual maps by hand, the overlay toggle, the S5 Lift badge after the D2 fix, and segment rows | PASS | **PASS** (SaiKathiroli, 2026-12-21) |
+| Reviewer flow clarity (cues, warnings, recovery) | Whether a reviewer can read S2B's disclosures, S5's warnings and the Retry recovery without help | PASS | **PASS** (SaiKathiroli, 2026-12-21) |
+| Final live pass on the Docker container | `docker compose up`, then S1, S2B, S3 and S5 with DevTools Network and Console clean (paired with M5-T04) | Paired with M5-T04 | **PASS** (SaiKathiroli, 2026-12-21) |
 
-M5-V11 stays **CONDITIONAL** until you finish this pass. Rebuild first with `docker compose up --build`, so the container serves the fixed interface.
+Human sign-off completed on 2026-12-21 against a rebuilt container (`docker compose up --build`). M5-V11 is **PASS**.
