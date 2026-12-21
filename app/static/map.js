@@ -143,8 +143,10 @@
   }
 
   function liftIcon() {
+    // Anchored below-left of the badge: the badge sits up and to the right of the lift point, clear of a start or end
+    // marker snapped beside the lift (S5's origin is 2.24 m away). A small dot marks the exact point.
     return L.divIcon({ className: "lift-marker", html: "<span aria-hidden=\"true\">⇅</span><span class=\"lift-text\">Lift</span>",
-      iconSize: [46, 24], iconAnchor: [23, 12] });
+      iconSize: [46, 24], iconAnchor: [-8, 32] });
   }
 
   function endpointIcon(letter, label) {
@@ -159,7 +161,11 @@
     var layer = L.geoJSON(route.geometry, {
       style: function (feature) { return styleFor(feature.properties, model, variant); },
       pointToLayer: function (feature, latlng) {
-        return L.marker(latlng, { icon: liftIcon(), zIndexOffset: 1000, title: "Point lift, segment " + feature.properties.segment_index,
+        if (variant !== "casing") {
+          L.marker(latlng, { icon: L.divIcon({ className: "lift-dot", iconSize: [10, 10], iconAnchor: [5, 5] }), interactive: false,
+            keyboard: false, zIndexOffset: 2500 }).addTo(pane.extras);
+        }
+        return L.marker(latlng, { icon: liftIcon(), zIndexOffset: 3000, title: "Point lift, segment " + feature.properties.segment_index,
           alt: "Point lift" });
       },
       onEachFeature: function (feature, featureLayer) {

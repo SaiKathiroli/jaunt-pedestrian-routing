@@ -296,6 +296,8 @@
       if (!route) { return; }
       var model = route.summary.classification_model;
       models[model] = true;
+      var breakdown = (route.summary && route.summary.segment_class_breakdown_m) || {};
+      var seen = {};
       route.segments.forEach(function (segment) {
         var key = model + ":" + segment.segment_class;
         if (!entries[key]) {
@@ -303,7 +305,12 @@
           entries[key] = { model: model, segment_class: segment.segment_class, label: style.label, color: style.color,
             dash: style.dash, symbol: style.symbol, distance_m: 0, count: 0 };
         }
-        entries[key].distance_m += segment.distance_m;
+        // The class total comes from the API breakdown (rounded once), not from summing rounded segment lengths.
+        if (!seen[key]) {
+          seen[key] = true;
+          entries[key].distance_m += isNum(breakdown[segment.segment_class]) ? breakdown[segment.segment_class] : 0;
+        }
+        if (!isNum(breakdown[segment.segment_class])) { entries[key].distance_m += segment.distance_m; }
         entries[key].count += 1;
       });
     });

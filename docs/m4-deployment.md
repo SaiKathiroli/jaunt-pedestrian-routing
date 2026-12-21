@@ -82,6 +82,24 @@ M4-T06 changed one file that goes into the image: `app/static/styles.css` gained
 
 These checks bind to Docker tree digest `0312e3d7444148303df49cb6b46b21d171b9221a0a9b5283d885666cbf51b624`. That is the SHA-256 of the git blob ids of every file under `app/`, `data/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `constraints.txt` and `pyproject.toml`. The milestone validation reports under `data/` are left out: the app never reads them, and the M4 writer rewrites its own on every run. `tests/test_m4_integration.py` recomputes it, and fails if any of those files changes without a new live Docker run recorded here.
 
+## Re-verification after the M5 UI fixes (2026-12-21)
+
+M5 fixed five interface findings (D1, D2 and H1 to H3, see [the M5 audit](m5-e2e-and-ui-audit.md)). They changed five files under `app/static/`: `styles.css`, `index.html`, `map.js`, `elevation.js` and `jaunt-core.js`.
+
+The live checks were repeated on a clean export of `HEAD` with those files applied. The container ran on host port 8766, so port 8000 stayed free.
+
+| Check | Observed |
+| --- | --- |
+| DEP-01 | Config valid. Build 11 s (cached dependency layer), 48.72 MB context, 433 MB image. |
+| DEP-06 | 503 at 3 s, 200 at 8 s, Docker `healthy` at 12 s. The served stylesheet carries `color-scheme: only light`. |
+| DEP-03, DEP-04 | Same pinned graph versions and counts, both sites `available`. |
+| DEP-02, DEP-05 | All 8 presets and both error cases JSON-identical to in-process responses. Headless Chrome: 144 requests, all to the container, all 200. No console problems and no hidden element rendered on any preset. All four README `curl` lines returned 200. |
+| DEP-07 | `--network none`, read-only: interfaces `['lo']`, DNS fails, ready in 7 s, 8 of 8 presets and `GET /` 200. |
+| DEP-08 | `docker stop` refuses connections; `docker start` is back to 200 and `healthy` in 12 s. |
+| Least privilege | `uid=10001(jaunt)`; writes to `/app/data` fail with "Read-only file system". |
+
+These checks bind to Docker tree digest `3c9608bb3bdf875ef01cb9115069fbbd1368a645e96960547bde2e2f53c3a734`. The M5 final clean-checkout run (M5-T04) still repeats the full deployment check.
+
 ## Automated guards
 
 `tests/test_m4_docker.py` checks the packaging files without running Docker:

@@ -140,8 +140,10 @@ if (PHASE === "main") {
   // 5. S3 profile gap.
   step = "5-gap";
   out.c5 = { loaded: await load("S3") };
-  out.c5.chart = await ev(`(() => { const chart = Chart.getChart(document.querySelector("#profile-charts canvas"));
-    return { beginAtZero: chart.options.scales.y.beginAtZero, yMin: chart.scales.y.min,
+  out.c5.chart = await ev(`(() => { const canvas = document.querySelector("#profile-charts canvas"); const chart = Chart.getChart(canvas);
+    const corner = Array.from(canvas.getContext("2d").getImageData(2, 2, 1, 1).data);
+    return { beginAtZero: chart.options.scales.y.beginAtZero, yMin: chart.scales.y.min, corner,
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
       intervals: (chart.options.plugins.jauntOverlay.intervals || []).map((i) => ({ start: i.start, end: i.end })),
       datasets: chart.data.datasets.map((d) => ({ label: d.label, spanGaps: d.spanGaps, nulls: d.data.filter((p) => p.y === null).length,
         min: Math.min(...d.data.filter((p) => p.y !== null).map((p) => p.y)) })) }; })()`);
@@ -156,7 +158,9 @@ if (PHASE === "main") {
     await click(lift.x, lift.y); await sleep(500);
   }
   out.c6.centrePopup = await ev(`(document.querySelector(".leaflet-popup-content") || {}).innerText || null`);
-  // The visible "Lift" text at the badge's right edge, outside the 13 px radius of the start marker.
+  // The visible "Lift" text at the badge's right edge, after closing the popup the first click opened.
+  await ev(`document.querySelector(".leaflet-popup-close-button") && document.querySelector(".leaflet-popup-close-button").click()`);
+  await sleep(300);
   const edge = await centre(".lift-marker");
   const ex = edge.x + edge.w / 2 - 4;
   out.c6.edgeHit = await ev(`(() => { const n = document.elementFromPoint(${ex}, ${edge.y}); return n && n.closest(".lift-marker") ? "lift-marker" : (n ? (n.closest(".endpoint-marker") ? "endpoint-marker" : n.tagName) : null); })()`);

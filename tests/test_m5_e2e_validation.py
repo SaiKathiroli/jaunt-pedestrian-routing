@@ -208,6 +208,9 @@ def test_ui_1_s1_hover_at_the_west_19th_witness(audit):
     assert "Walking surface: 11.309 m" in lines and "Bare-earth terrain: 1.715 m" in lines
     assert "Surface minus terrain: +9.594 m" in lines and "Source: hl_w19_lidar_c17" in lines
     assert t["footer"] == ["Other arm at 674.37 m: 1.715 m (difference +9.594 m)"]
+    # H1 fixed: the terrain-model arm is labelled as terrain, never as a walking surface.
+    baseline = t["body"][1]
+    assert "Route elevation (terrain model): 1.715 m" in baseline and not any(l.startswith("Walking surface") for l in baseline)
 
 
 def test_ui_2_s2b_maps_stay_in_sync(audit):
@@ -244,6 +247,8 @@ def test_ui_5_s3_profile_gap(audit):
     walking, terrain = chart["datasets"]
     assert chart["beginAtZero"] is False and not walking["spanGaps"] and walking["nulls"] > 0
     assert terrain["min"] == -1.62 and chart["yMin"] < 0
+    # H2 fixed: the page opts out of forced dark themes and the chart paints an opaque white background.
+    assert chart["colorScheme"] in {"only light", "light only"} and chart["corner"] == [255, 255, 255, 255]
     assert any(i["start"] < 971.18 < i["end"] for i in chart["intervals"])
 
 
@@ -252,8 +257,8 @@ def test_ui_6_s5_lift_details(audit):
     assert c6["marker"] and c6["action"] == "elevator" and "Height change: Unknown" in c6["liftCue"]
     for popup in (c6["popup"], c6["cuePopup"]):
         assert "elevator" in popup and "0 m" in popup and "N/A" in popup
-    # Known defect D2: the start marker covers the centre of the Lift badge at the default zoom.
-    assert c6["centrePopup"].startswith("Origin") and c6["edgeHit"] == "lift-marker"
+    # D2 fixed: the badge sits beside the lift point, so its centre is no longer covered by the start marker.
+    assert c6["hit"] == "lift-marker" and "elevator" in c6["centrePopup"] and c6["edgeHit"] == "lift-marker"
 
 
 def test_ui_7_s5_linked_views(audit):
@@ -288,10 +293,9 @@ def test_ui_10_narrow_viewport(audit):
         for control in ("select", "run", "card", "chart", "cue"):
             assert c[control]["w"] > 0 and c[control]["h"] > 0, (case_id, control)
         assert c["select"]["right"] <= c["innerWidth"] and c["chart"]["right"] <= c["innerWidth"]
-        # Known defect D1: the cue grid's 360 px minimum column overflows a 390 px viewport by 7 px.
-        assert c["scrollWidth"] == c["innerWidth"] + 7, case_id
-        assert {n.split(".")[0] for n in c["overflowing"]} <= {"div", "h3", "p", "ol", "li"}
-        assert "div.cue-column" in c["overflowing"]
+        # D1 fixed: nothing overflows a 390 px viewport.
+        assert c["scrollWidth"] <= c["innerWidth"] + 2 and c["overflowing"] == [], case_id
+        assert c["cue"]["right"] <= c["innerWidth"]
 
 
 def test_ui_11_keyboard_only(audit):
@@ -331,3 +335,31 @@ def test_audit_record_keeps_human_sign_off_separate():
     tests = {n.name for n in ast.parse(Path(__file__).read_text(encoding="utf-8")).body if isinstance(n, ast.FunctionDef)}
     for name in re.findall(r"`(test_[a-z0-9_]+)`", text):
         assert name in tests or any(name in p.read_text(encoding="utf-8") for p in (ROOT / "tests").glob("test_*.py")), name
+
+
+def test_legend_totals_match_the_api_class_breakdown(audit, tmp_path):
+    """H3 fixed: legend class totals equal the summary breakdown (S1 reads 1,021.66 m, not 1,021.65 m)."""
+    import subprocess
+
+    tasks, expected = [], {}
+    for case_id, call in audit["api"]["presets"].items():
+        arms = [r for r in _arms(call["body"]).values()]
+        tasks.append({"id": case_id, "fn": "legendEntries", "args": [arms]})
+        totals = {}
+        for r in arms:
+            for cls, metres in r["summary"]["segment_class_breakdown_m"].items():
+                key = (r["summary"]["classification_model"], cls)
+                totals[key] = totals.get(key, 0) + metres
+        expected[case_id] = totals
+    path = tmp_path / "tasks.json"
+    path.write_text(json.dumps({"tasks": tasks}), encoding="utf-8")
+    result = subprocess.run(["node", str(ROOT / "tests" / "js" / "core_harness.js"), str(path)], capture_output=True,
+                            text=True, encoding="utf-8", timeout=120)
+    assert result.returncode == 0, result.stderr
+    for case_id, legend in json.loads(result.stdout).items():
+        got = {(e["model"], e["segment_class"]): e["distance_m"] for e in legend["entries"]}
+        assert got.keys() == expected[case_id].keys(), case_id
+        for key, metres in expected[case_id].items():
+            assert abs(got[key] - metres) < 1e-9, (case_id, key, got[key], metres)
+    s1 = json.loads(result.stdout)["S1"]["entries"]
+    assert {round(e["distance_m"], 2) for e in s1} == {1021.66}

@@ -2,6 +2,7 @@
 [hidden] { display: none !important; }
 
 :root {
+  color-scheme: only light;
   --ink: #1f2933;
   --muted: #52606d;
   --line: #cbd2d9;
@@ -149,6 +150,7 @@ a { color: var(--accent); }
   border: 2px solid var(--bad); border-radius: 6px; background: var(--bad-wash); color: var(--bad); text-align: center;
 }
 .context-label { font-size: 11px; color: #52606d; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; }
+.lift-dot { background: #15803d; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #14532d; }
 .lift-marker {
   display: flex; align-items: center; gap: 2px; justify-content: center;
   background: #fff; border: 2px solid #15803d; border-radius: 12px; color: #166534; font-weight: 700; font-size: 12px;
@@ -218,7 +220,7 @@ a { color: var(--accent); }
 .segment-table tr[tabindex] { cursor: pointer; }
 .segment-table tr.selected td { background: #dbeafe; }
 
-.cue-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+.cue-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 1rem; }
 .cue-column h3 { margin: 0 0 0.2rem; font-size: 0.95rem; }
 .cue-list { margin: 0; padding: 0; list-style: none; }
 .cue { border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.5rem; cursor: pointer; }

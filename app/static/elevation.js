@@ -17,6 +17,14 @@
 
   var overlayPlugin = {
     id: "jauntOverlay",
+    // An opaque background keeps the chart legible even when a browser or extension darkens the page.
+    beforeDraw: function (chart) {
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, chart.width, chart.height);
+      ctx.restore();
+    },
     beforeDatasetsDraw: function (chart, args, options) {
       var ctx = chart.ctx, area = chart.chartArea, x = chart.scales.x, y = chart.scales.y;
       ctx.save();
@@ -27,9 +35,13 @@
         ctx.fillStyle = "rgba(223, 154, 61, 0.14)";
         ctx.fillRect(left, area.top, right - left, area.bottom - area.top);
         if (right - left > 120) {
-          ctx.fillStyle = "#92400e";
-          ctx.font = "12px system-ui, sans-serif";
-          ctx.fillText("Unknown interval (not interpolated)", left + 6, area.top + 14);
+          var label = "Unknown interval (not interpolated)";
+          ctx.font = "600 12px system-ui, sans-serif";
+          var width = ctx.measureText(label).width;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+          ctx.fillRect(left + 3, area.top + 2, Math.min(width + 8, right - left - 6), 17);
+          ctx.fillStyle = "#7c2d12";
+          ctx.fillText(label, left + 7, area.top + 15, right - left - 14);
         }
       });
       var band = options.band;
@@ -108,14 +120,20 @@
 
   function tooltipLines(sample, route) {
     var segment = route && route.segments[sample.segment_index];
-    var lines = [
+    var terrainModel = route && route.summary && route.summary.elevation_model === "terrain_dtm_v1";
+    var height = Core.isNum(sample.elevation_m) ? fmt(sample.elevation_m) : "Unknown (gap)";
+    // A terrain-model arm has no walking-surface model: its route elevation is the bare-earth terrain.
+    var lines = terrainModel ? [
       "Distance: " + Core.meters(sample.distance_m, 2),
-      "Walking surface: " + (Core.isNum(sample.elevation_m) ? fmt(sample.elevation_m) : "Unknown (gap)"),
+      "Route elevation (terrain model): " + height
+    ] : [
+      "Distance: " + Core.meters(sample.distance_m, 2),
+      "Walking surface: " + height,
       "Bare-earth terrain: " + fmt(sample.ground_dtm_m),
       "Grade: " + (Core.isNum(sample.grade_pct) ? Core.signed(sample.grade_pct, 2) + "%" : "N/A"),
       "Confidence: " + sample.confidence
     ];
-    if (Core.isNum(sample.elevation_m) && Core.isNum(sample.ground_dtm_m) && sample.elevation_m !== sample.ground_dtm_m) {
+    if (!terrainModel && Core.isNum(sample.elevation_m) && Core.isNum(sample.ground_dtm_m) && sample.elevation_m !== sample.ground_dtm_m) {
       lines.splice(3, 0, "Surface minus terrain: " + Core.signed(sample.elevation_m - sample.ground_dtm_m, 3) + " m");
     }
     if (sample.source_ref) { lines.push("Source: " + sample.source_ref); }
@@ -145,7 +163,7 @@
                title: { display: true, text: spec.datum ? "Elevation (m, " + spec.datum + ")" : "Elevation (m)" } }
         },
         plugins: {
-          legend: { display: true, labels: { usePointStyle: false } },
+          legend: { display: true, labels: { usePointStyle: false, color: "#1f2933" } },
           jauntOverlay: { intervals: spec.intervals, zeroRuns: spec.zeroRuns, crossesZero: spec.range && spec.range.crossesZero,
                           band: null },
           tooltip: {
