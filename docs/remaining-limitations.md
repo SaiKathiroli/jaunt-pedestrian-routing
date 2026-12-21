@@ -74,3 +74,31 @@ These P2 items were reviewed and left unchanged:
 | West 16th Street stairs and lift | The operator chart marks them "Temporarily closed for reconstruction". The pinned audit already carries the operator's repair-closure notice for both. No preset uses them. |
 | Step-free results | Static mapped connectivity, never live elevator or wheelchair status. |
 | West 19th Street terrain witness | 0.0145 m above its 1.7 m floor. Monitored. |
+
+## Consolidated register at the M5 exit (M5-T05)
+
+These limitations hold for release candidate `6dd9144` (Docker tree digest `7c1d6a9a…`).
+
+| Limitation | Impact | Status |
+| --- | --- | --- |
+| Brooklyn Bridge main span, way `375157261` | About 455 m of null walking height. S3 coverage 72.8% and S6 78.7%, with *Incomplete* totals. The NYC DOT 2016 study was rejected (relative heights only). | M3-V03 and M5-V02 **CONDITIONAL** |
+| West 26th Street stairs (S2B exit) | The pinned snapshot carries the dated December 7 closure note. The operator chart uploaded 2026-12-18 lists the stairs without a closure. Rewording the note would change graph `88b520b2…`, and without West 26th the elevated arm falls back to the 738.57 m street route. | Dated snapshot; recheck before the demo |
+| West 14th Street lift `2823300832` | A valid `Point` connector. Its lower landing is `layer=-1`, so `elevation_change_m` and `grade_pct` stay null; the step-free caveats stay. | Disclosed |
+| Other partial profiles | S2B's elevated arm is 85.6% covered and S5 93.8%. | Disclosed |
+| Unresolved connectors | West 20th Street, the West 23rd Street lift, the West 28th Street sidewalk join and the West 34th Street spur stay blocked rather than guessed. | By design |
+| NOAA bench mark BBBR 2 | −0.26 m on the linear Tillary ramp interval. A read-only P2 observation, not an anchor defect. BBBR 1 agrees to −0.03 m. | Recorded |
+| Measured timings | 29 s cold build, `healthy` at 12 s, 433 MB image: measured on one Windows 11 machine with Docker Desktop. | Not a guarantee elsewhere |
+
+## Open manual follow-ups for M6
+
+These were **not** checked. They stay **NOT VERIFIED**, and none blocks the write-up:
+
+1. **LOC HAER NY-18:** open the record in a browser and look for stationed promenade elevations with a stated datum.
+2. **NYS lidar directory:** open `gisdata.ny.gov/elevation/LIDAR/` in a browser and look for a New York City collection newer than 2017.
+3. **Operator chart:** recheck `thehighline.org/visit/` right before recording the demo.
+
+If item 1 or 2 yields promenade controls convertible to NAVD88, that is a separate **Branch A** change-control task after M5:
+1. a new versioned anchor asset bound to graph `4628016f…`;
+2. S3 and S6 expectations re-pinned against the 45-assertion baseline;
+3. the full suite;
+4. a fresh live Docker run.

@@ -259,11 +259,12 @@ def bench_mark_cross_check(body):
     return rows
 
 
-def test_noaa_bench_marks_cross_check_the_brooklyn_approach(graphs, data_dir):
+def test_noaa_bench_marks_cross_check_the_brooklyn_approach(graphs, data_dir, m5_evidence):
     with TestClient(create_app(data_dir, loader=lambda d: assemble_state(d, dict(graphs)))) as client:
         preset = next(p for p in client.get("/api/scenarios").json()["scenarios"] if p["id"] == "S6")
         body = client.post(preset["endpoint"], json=preset["request"]).json()
     rows = bench_mark_cross_check(body)
+    m5_evidence["bench_marks"] = rows
     one, two = rows["BBBR 1"], rows["BBBR 2"]
     assert one["stair_top_offset_m"] < 5 and (one["noaa_navd88_m"], two["noaa_navd88_m"]) == (23.437, 23.886)
     # BBBR 1 sits on structural-anchor controls: agreement within the control uncertainty plus the along-track band.

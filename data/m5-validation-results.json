@@ -1,0 +1,836 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_timestamp_utc": "2026-12-21T11:07:27+00:00",
+    "command": "python -m pytest -q --write-m5-validation",
+    "head_commit": "0352abca584b163dfa11455a22d807fad433d42b",
+    "uncommitted_paths": [
+      "docs/m5-handoff.md",
+      "docs/remaining-limitations.md",
+      "docs/requirements-traceability.md",
+      "tests/conftest.py",
+      "tests/m5_reporting.py",
+      "tests/test_m5_e2e_validation.py",
+      "tests/test_m5_failure_analysis.py",
+      "tests/test_m5_reporting.py"
+    ],
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytest": "8.3.4",
+    "fastapi": "0.115.6",
+    "uvicorn": "0.32.1"
+  },
+  "release_candidate": {
+    "runtime_commit": "6dd9144fc0805ceb5ed93cee9942918570778709",
+    "runtime_commit_in_repository": true,
+    "evidence_commit": "0352abc",
+    "docker_tree_digest_recorded": "7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c",
+    "docker_tree_digest_now": "7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c",
+    "digest_matches": true
+  },
+  "commit_trail": [
+    {
+      "commit": "f893b8a",
+      "content": "M4 exit, M5 starting baseline"
+    },
+    {
+      "commit": "f2c5531",
+      "content": "M5-T01 baseline and risk investigation"
+    },
+    {
+      "commit": "8d2be24",
+      "content": "M5-T02 failure analysis and data quality"
+    },
+    {
+      "commit": "5eaebca",
+      "content": "M5-T03 end-to-end and UI audit"
+    },
+    {
+      "commit": "ae866ee",
+      "content": "M5-T03 five interface fixes"
+    },
+    {
+      "commit": "ad347ef",
+      "content": "M5-T03 human sign-off"
+    },
+    {
+      "commit": "6dd9144",
+      "content": "M5-T04 release candidate"
+    },
+    {
+      "commit": "0352abc",
+      "content": "M5-T04 clean-checkout evidence"
+    }
+  ],
+  "verdict": "CONDITIONAL PASS",
+  "conditional_gates": [
+    "M5-V02"
+  ],
+  "failed_gates": [],
+  "project_carry_forward": {
+    "M3-V03": "CONDITIONAL",
+    "M5-V02": "CONDITIONAL"
+  },
+  "pytest_outcomes": {
+    "passed": 401,
+    "skipped": 1
+  },
+  "regression": {
+    "m2_assertions": 35,
+    "m2_failed": 0,
+    "arms": 14,
+    "invariants_passed": 140,
+    "invariants_failed": 0,
+    "m3_assertions": 5,
+    "m4_cue_closures": 5,
+    "staged_total": 45,
+    "protected_reports_untouched": {
+      "data/m2-validation-results.json": true,
+      "docs/m2-validation-results.md": true,
+      "data/m3-validation-results.json": true,
+      "docs/m3-validation-results.md": true,
+      "data/m4-validation-results.json": true,
+      "docs/m4-validation-results.md": true
+    }
+  },
+  "scenario_arms": [
+    {
+      "id": "S1",
+      "arm": "baseline",
+      "distance_m": 1021.66,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "terrain_dtm_v1",
+      "graph_version": "88b520b2",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S1",
+      "arm": "elevation_aware",
+      "distance_m": 1021.66,
+      "coverage_pct": 91.2,
+      "transfers": 0,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [
+        "partial_elevation_profile"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S2A",
+      "arm": "baseline",
+      "distance_m": 784.19,
+      "coverage_pct": 100.0,
+      "transfers": 1,
+      "elevation_model": "terrain_dtm_v1",
+      "graph_version": "88b520b2",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S2A",
+      "arm": "elevation_aware",
+      "distance_m": 784.19,
+      "coverage_pct": 85.6,
+      "transfers": 1,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [
+        "partial_elevation_profile"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S2B",
+      "arm": "elevated",
+      "distance_m": 1021.34,
+      "coverage_pct": 85.6,
+      "transfers": 2,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [
+        "partial_elevation_profile",
+        "unknown_connector_cost"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": -282.77
+    },
+    {
+      "id": "S2B",
+      "arm": "street",
+      "distance_m": 738.57,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": -282.77
+    },
+    {
+      "id": "S3",
+      "arm": "baseline",
+      "distance_m": 1857.95,
+      "coverage_pct": 100.0,
+      "transfers": 2,
+      "elevation_model": "terrain_dtm_v1",
+      "graph_version": "4628016f",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S3",
+      "arm": "elevation_aware",
+      "distance_m": 1857.95,
+      "coverage_pct": 72.8,
+      "transfers": 2,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "4628016f",
+      "warnings": [
+        "partial_elevation_profile"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S4A",
+      "arm": "baseline",
+      "distance_m": 59.96,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "terrain_dtm_v1",
+      "graph_version": "88b520b2",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S4A",
+      "arm": "elevation_aware",
+      "distance_m": 59.96,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S4B",
+      "arm": "baseline",
+      "distance_m": 266.41,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "terrain_dtm_v1",
+      "graph_version": "4628016f",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S4B",
+      "arm": "elevation_aware",
+      "distance_m": 266.41,
+      "coverage_pct": 100.0,
+      "transfers": 0,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "4628016f",
+      "warnings": [],
+      "invariants_passed": 8,
+      "distance_delta_m": 0.0
+    },
+    {
+      "id": "S5",
+      "arm": "route",
+      "distance_m": 198.22,
+      "coverage_pct": 93.8,
+      "transfers": 1,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "88b520b2",
+      "warnings": [
+        "partial_elevation_profile",
+        "unknown_connector_cost",
+        "step_free_data_limited"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": null
+    },
+    {
+      "id": "S6",
+      "arm": "route",
+      "distance_m": 2372.93,
+      "coverage_pct": 78.7,
+      "transfers": 2,
+      "elevation_model": "structural_fusion_v1",
+      "graph_version": "4628016f",
+      "warnings": [
+        "partial_elevation_profile",
+        "step_free_data_limited"
+      ],
+      "invariants_passed": 8,
+      "distance_delta_m": null
+    }
+  ],
+  "non_preset": [
+    {
+      "name": "high-line route",
+      "status": 200,
+      "distances_m": [
+        1136.31
+      ]
+    },
+    {
+      "name": "high-line compare",
+      "status": 200,
+      "distances_m": [
+        673.43,
+        654.28
+      ]
+    },
+    {
+      "name": "brooklyn-bridge route",
+      "status": 200,
+      "distances_m": [
+        514.66
+      ]
+    },
+    {
+      "name": "brooklyn-bridge compare",
+      "status": 200,
+      "distances_m": [
+        452.57,
+        452.57
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "code": "invalid_request",
+      "status": 422
+    },
+    {
+      "code": "outside_coverage",
+      "status": 404
+    },
+    {
+      "code": "no_snap",
+      "status": 404
+    },
+    {
+      "code": "no_path",
+      "status": 404
+    }
+  ],
+  "bench_marks": {
+    "BBBR 1": {
+      "chainage_m": 1762.69,
+      "stair_top_offset_m": 4.27,
+      "noaa_navd88_m": 23.437,
+      "model_m": 23.408,
+      "residual_m": -0.029,
+      "grade_pct": -2.69,
+      "along_track_band_m": 0.269,
+      "confidence": "structural_anchor",
+      "source_ref": "brooklyn-bridge:432550260:10.0..brooklyn-bridge:432550260:20.0"
+    },
+    "BBBR 2": {
+      "chainage_m": 1913.69,
+      "stair_top_offset_m": 4.27,
+      "noaa_navd88_m": 23.886,
+      "model_m": 23.627,
+      "residual_m": -0.259,
+      "grade_pct": -1.13,
+      "along_track_band_m": 0.113,
+      "confidence": "connector_inferred",
+      "source_ref": "brooklyn-bridge:ramp:46177118"
+    }
+  },
+  "cue_closures": [
+    {
+      "id": "M4-C01",
+      "fixture": "S2A",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "api_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "pass_under",
+        "turn",
+        "vertical_entry",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "pass_under",
+        "turn",
+        "vertical_entry",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C02",
+      "fixture": "S2B",
+      "arm": "elevated",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry",
+        "vertical_exit"
+      ],
+      "api_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "turn",
+        "vertical_entry",
+        "vertical_exit",
+        "pass_under",
+        "turn",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "turn",
+        "vertical_entry",
+        "vertical_exit",
+        "pass_under",
+        "turn",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C03",
+      "fixture": "S3",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_exit"
+      ],
+      "api_result": [
+        "start",
+        "vertical_entry",
+        "sustained_grade",
+        "sustained_grade",
+        "vertical_exit",
+        "pass_under",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "vertical_entry",
+        "sustained_grade",
+        "sustained_grade",
+        "vertical_exit",
+        "pass_under",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C04",
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "api_result": [
+        "start",
+        "vertical_entry",
+        "turn",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "vertical_entry",
+        "turn",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C05",
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "vertical_entry_action",
+      "operator": "equals",
+      "expected": "elevator",
+      "api_result": "elevator",
+      "ui_result": "elevator",
+      "ui_matches_api": true,
+      "status": "pass"
+    }
+  ],
+  "ui_checks": [
+    {
+      "test": "test_ui_1_s1_hover_at_the_west_19th_witness",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_2_s2b_maps_stay_in_sync",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_3_s2b_overlay_toggle",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_4_s2b_cues",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_5_s3_profile_gap",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_6_s5_lift_details",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_7_s5_linked_views",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_8_rapid_switching",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_9_backend_stop_and_restart",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_10_narrow_viewport",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_11_keyboard_only",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_ui_12_network_and_console",
+      "outcome": "passed"
+    }
+  ],
+  "human_sign_off": {
+    "by": "SaiKathiroli",
+    "date": "2026-12-21",
+    "record": "docs/m5-e2e-and-ui-audit.md"
+  },
+  "open_manual_follow_ups": [
+    "Open the Library of Congress HAER NY-18 record in a browser and look for stationed promenade elevations with a datum.",
+    "Open gisdata.ny.gov/elevation/LIDAR/ in a browser and look for a New York City collection newer than 2017.",
+    "Recheck the operator access chart at thehighline.org/visit/ right before recording the demo."
+  ],
+  "personal_viva": {
+    "M1": "pending personal practice",
+    "M2": "pending personal practice",
+    "M3": "pending personal practice",
+    "M4": "pending personal practice",
+    "M5": "pending personal practice"
+  },
+  "exit_gates": [
+    {
+      "id": "M5-V01",
+      "requirement": "Release baseline",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m3_acceptance.py::test_m3_provenance_lock",
+        "test_m4_integration.py::test_m2_and_m3_reports_are_untouched",
+        "test_m5_reporting.py::test_historical_reports_match_the_release_baseline"
+      ],
+      "test_outcomes": {
+        "tests/test_m3_acceptance.py::test_m3_provenance_lock": "passed",
+        "tests/test_m4_integration.py::test_m2_and_m3_reports_are_untouched": "passed",
+        "tests/test_m5_reporting.py::test_historical_reports_match_the_release_baseline": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V02",
+      "requirement": "Brooklyn Bridge structural follow-up",
+      "rating": "CONDITIONAL",
+      "condition": "Branch B: way 375157261 keeps null heights (M3-V03 CONDITIONAL). LOC HAER NY-18 and the NYS lidar directory are NOT VERIFIED and open as M6 manual follow-ups.",
+      "test_selectors": [
+        "test_m5_reporting.py::test_branch_b_and_manual_follow_ups_are_recorded"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_reporting.py::test_branch_b_and_manual_follow_ups_are_recorded": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V03",
+      "requirement": "Access limitations",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_failure_analysis.py::test_unknown_height_keeps_paths_and_unknown_connectivity_blocks_them",
+        "test_m5_reporting.py::test_branch_b_and_manual_follow_ups_are_recorded"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_failure_analysis.py::test_unknown_height_keeps_paths_and_unknown_connectivity_blocks_them": "passed",
+        "tests/test_m5_reporting.py::test_branch_b_and_manual_follow_ups_are_recorded": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V04",
+      "requirement": "Routing regression parity",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_scenarios.py::test_pinned_scenario_acceptance",
+        "test_scenarios.py::test_independent_graph_regressions"
+      ],
+      "test_outcomes": {
+        "tests/test_scenarios.py::test_pinned_scenario_acceptance": "passed",
+        "tests/test_scenarios.py::test_independent_graph_regressions": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V05",
+      "requirement": "Elevation verification",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_profiles.py::test_all_five_pinned_m3_assertions_pass",
+        "test_m3_acceptance.py::test_m3_http_fixture_acceptance"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_all_five_pinned_m3_assertions_pass": "passed",
+        "tests/test_m3_acceptance.py::test_m3_http_fixture_acceptance": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V06",
+      "requirement": "Navigation verification",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m4_cues.py"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_cues.py::test_deferred_checks_match_the_contract_lock": "passed",
+        "tests/test_m4_cues.py::test_m4_c01_to_c05_close_on_api_and_rendered_ui": "passed",
+        "tests/test_m4_cues.py::test_rendered_cue_details_carry_each_disclosure": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S1]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S2A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S3]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4B]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V07",
+      "requirement": "End-to-end scenarios",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_e2e_validation.py::test_eight_presets_meet_targets_and_all_invariants",
+        "test_m5_e2e_validation.py::test_non_preset_routes_on_both_sites",
+        "test_m5_e2e_validation.py::test_four_negative_codes_over_http"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_e2e_validation.py::test_eight_presets_meet_targets_and_all_invariants": "passed",
+        "tests/test_m5_e2e_validation.py::test_non_preset_routes_on_both_sites": "passed",
+        "tests/test_m5_e2e_validation.py::test_four_negative_codes_over_http": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V08",
+      "requirement": "Reviewer comparison",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_e2e_validation.py::test_high_line_showcase_s1_and_s2b"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_e2e_validation.py::test_high_line_showcase_s1_and_s2b": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V09",
+      "requirement": "Meaningful failure analysis",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_failure_analysis.py::test_before_fix_the_dumbo_and_tillary_routes_have_no_path",
+        "test_m5_failure_analysis.py::test_after_fix_the_dumbo_route_is_continuous_and_legal",
+        "test_m5_failure_analysis.py::test_fix_adds_no_junction_node_or_edge",
+        "test_m5_failure_analysis.py::test_promotion_is_local_and_bracketed_by_one_deck_surface",
+        "test_m5_failure_analysis.py::test_promenade_chain_needs_the_fixed_point_pass",
+        "test_m5_failure_analysis.py::test_s4b_ground_route_never_touches_a_promoted_way",
+        "test_m5_failure_analysis.py::test_dead_end_spur_and_ground_join_stay_ground"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_failure_analysis.py::test_before_fix_the_dumbo_and_tillary_routes_have_no_path": "passed",
+        "tests/test_m5_failure_analysis.py::test_after_fix_the_dumbo_route_is_continuous_and_legal": "passed",
+        "tests/test_m5_failure_analysis.py::test_fix_adds_no_junction_node_or_edge": "passed",
+        "tests/test_m5_failure_analysis.py::test_promotion_is_local_and_bracketed_by_one_deck_surface": "passed",
+        "tests/test_m5_failure_analysis.py::test_promenade_chain_needs_the_fixed_point_pass": "passed",
+        "tests/test_m5_failure_analysis.py::test_s4b_ground_route_never_touches_a_promoted_way": "passed",
+        "tests/test_m5_failure_analysis.py::test_dead_end_spur_and_ground_join_stay_ground": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V10",
+      "requirement": "Data-quality handling",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_failure_analysis.py::test_every_data_quality_case_names_existing_tests",
+        "test_m5_failure_analysis.py::test_unknown_height_keeps_paths_and_unknown_connectivity_blocks_them",
+        "test_m5_failure_analysis.py::test_noaa_bench_marks_cross_check_the_brooklyn_approach"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_failure_analysis.py::test_every_data_quality_case_names_existing_tests": "passed",
+        "tests/test_m5_failure_analysis.py::test_unknown_height_keeps_paths_and_unknown_connectivity_blocks_them": "passed",
+        "tests/test_m5_failure_analysis.py::test_noaa_bench_marks_cross_check_the_brooklyn_approach": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V11",
+      "requirement": "Manual UI checks",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_e2e_validation.py::test_ui_1_s1_hover_at_the_west_19th_witness",
+        "test_m5_e2e_validation.py::test_ui_2_s2b_maps_stay_in_sync",
+        "test_m5_e2e_validation.py::test_ui_3_s2b_overlay_toggle",
+        "test_m5_e2e_validation.py::test_ui_4_s2b_cues",
+        "test_m5_e2e_validation.py::test_ui_5_s3_profile_gap",
+        "test_m5_e2e_validation.py::test_ui_6_s5_lift_details",
+        "test_m5_e2e_validation.py::test_ui_7_s5_linked_views",
+        "test_m5_e2e_validation.py::test_ui_8_rapid_switching",
+        "test_m5_e2e_validation.py::test_ui_9_backend_stop_and_restart",
+        "test_m5_e2e_validation.py::test_ui_10_narrow_viewport",
+        "test_m5_e2e_validation.py::test_ui_11_keyboard_only",
+        "test_m5_e2e_validation.py::test_ui_12_network_and_console",
+        "test_m5_e2e_validation.py::test_legend_totals_match_the_api_class_breakdown",
+        "test_m5_e2e_validation.py::test_audit_record_keeps_human_sign_off_separate"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_e2e_validation.py::test_ui_1_s1_hover_at_the_west_19th_witness": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_2_s2b_maps_stay_in_sync": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_3_s2b_overlay_toggle": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_4_s2b_cues": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_5_s3_profile_gap": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_6_s5_lift_details": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_7_s5_linked_views": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_8_rapid_switching": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_9_backend_stop_and_restart": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_10_narrow_viewport": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_11_keyboard_only": "passed",
+        "tests/test_m5_e2e_validation.py::test_ui_12_network_and_console": "passed",
+        "tests/test_m5_e2e_validation.py::test_legend_totals_match_the_api_class_breakdown": "passed",
+        "tests/test_m5_e2e_validation.py::test_audit_record_keeps_human_sign_off_separate": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V12",
+      "requirement": "Final Docker deployment",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m4_docker.py",
+        "test_m4_integration.py::test_docker_evidence_matches_the_current_tree",
+        "test_m5_hardening.py::test_release_record_screenshots_and_digest_are_consistent"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_docker.py::test_deployment_files_exist": "passed",
+        "tests/test_m4_docker.py::test_dockerfile_contract": "passed",
+        "tests/test_m4_docker.py::test_compose_contract": "passed",
+        "tests/test_m4_docker.py::test_dockerignore_keeps_every_runtime_file": "passed",
+        "tests/test_m4_docker.py::test_dockerignore_drops_scratch_and_dev_files": "passed",
+        "tests/test_m4_docker.py::test_constraints_match_the_pinned_dependencies": "passed",
+        "tests/test_m4_docker.py::test_build_files_are_lf_in_git": "passed",
+        "tests/test_m4_docker.py::test_readme_examples_match_the_presets": "passed",
+        "tests/test_m4_integration.py::test_docker_evidence_matches_the_current_tree": "passed",
+        "tests/test_m5_hardening.py::test_release_record_screenshots_and_digest_are_consistent": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V13",
+      "requirement": "Repository hardening",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_hardening.py"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_hardening.py::test_constraints_pin_the_exact_image_closure_with_platform_markers": "passed",
+        "tests/test_m5_hardening.py::test_no_secrets_private_paths_or_env_files_are_tracked": "passed",
+        "tests/test_m5_hardening.py::test_source_attribution_is_present_in_readme_manifest_and_ui": "passed",
+        "tests/test_m5_hardening.py::test_vendored_licences_are_tracked_and_inside_the_build_context": "passed",
+        "tests/test_m5_hardening.py::test_repository_stays_small_and_carries_no_raw_datasets": "passed",
+        "tests/test_m5_hardening.py::test_error_envelopes_hide_tracebacks_and_paths": "passed",
+        "tests/test_m5_hardening.py::test_runtime_is_non_root_read_only_and_needs_no_env_or_mounts": "passed",
+        "tests/test_m5_hardening.py::test_release_record_screenshots_and_digest_are_consistent": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V14",
+      "requirement": "Requirement traceability",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_reporting.py::test_traceability_maps_all_18_requirements_honestly"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_reporting.py::test_traceability_maps_all_18_requirements_honestly": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M5-V15",
+      "requirement": "M6 readiness",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m5_reporting.py::test_handoff_package_is_complete",
+        "test_m5_reporting.py::test_limitations_are_consolidated"
+      ],
+      "test_outcomes": {
+        "tests/test_m5_reporting.py::test_handoff_package_is_complete": "passed",
+        "tests/test_m5_reporting.py::test_limitations_are_consolidated": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ]
+}

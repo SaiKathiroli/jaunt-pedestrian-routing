@@ -9,6 +9,7 @@ from app.models import SiteId, load_scenario_fixtures
 from m2_reporting import EVIDENCE, ValidationReporter
 from m3_reporting import M3_EVIDENCE, M3ValidationReporter
 from m4_reporting import M4_EVIDENCE, M4ValidationReporter
+from m5_reporting import M5_EVIDENCE, M5ValidationReporter
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -18,18 +19,22 @@ def pytest_addoption(parser):
     parser.addoption("--write-m3-validation", action="store_true", help="Write the M3 JSON and Markdown reports")
     parser.addoption("--write-m4-validation", action="store_true",
                      help="Write the M4 JSON and Markdown reports and the docs/screenshots captures")
+    parser.addoption("--write-m5-validation", action="store_true", help="Write the M5 JSON and Markdown reports")
 
 
 def pytest_configure(config):
     config.stash[EVIDENCE] = {}
     config.stash[M3_EVIDENCE] = {}
     config.stash[M4_EVIDENCE] = {}
+    config.stash[M5_EVIDENCE] = {}
     if config.getoption("--write-m2-validation"):
         config.pluginmanager.register(ValidationReporter(config), "m2-validation-reporter")
     if config.getoption("--write-m3-validation"):
         config.pluginmanager.register(M3ValidationReporter(config), "m3-validation-reporter")
     if config.getoption("--write-m4-validation"):
         config.pluginmanager.register(M4ValidationReporter(config), "m4-validation-reporter")
+    if config.getoption("--write-m5-validation"):
+        config.pluginmanager.register(M5ValidationReporter(config), "m5-validation-reporter")
 
 
 @pytest.fixture(scope="session")
@@ -40,6 +45,11 @@ def m2_evidence(pytestconfig):
 @pytest.fixture(scope="session")
 def m4_evidence(pytestconfig):
     return pytestconfig.stash[M4_EVIDENCE]
+
+
+@pytest.fixture(scope="session")
+def m5_evidence(pytestconfig):
+    return pytestconfig.stash[M5_EVIDENCE]
 
 
 @pytest.fixture(scope="session")

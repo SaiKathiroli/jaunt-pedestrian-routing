@@ -97,10 +97,12 @@ def test_skip_sites_are_known_and_none_hides_a_capability():
             if "pytest.skip(" in line or "pytest.mark.skipif" in line:
                 sites.append(f"{path.name}:{line.strip()[:60]}")
     expected_prefixes = {"conftest.py", "test_m4_cues_and_errors.py", "test_m4_elevation_and_summaries.py", "test_m4_map_and_scenarios.py",
-                         "test_m4_integration.py", "test_m5_e2e_validation.py"}
+                         "test_m4_integration.py", "test_m5_e2e_validation.py", "test_m5_reporting.py"}
     assert {s.split(":")[0] for s in sites} <= expected_prefixes, sites
     integration = (ROOT / "tests" / "test_m4_integration.py").read_text(encoding="utf-8")
     assert 'if pytestconfig.getoption("--write-m4-validation"):\n        pytest.skip(' in integration
+    reporting = (ROOT / "tests" / "test_m5_reporting.py").read_text(encoding="utf-8")
+    assert 'if pytestconfig.getoption("--write-m5-validation"):\n        pytest.skip(' in reporting
     m4 = json.loads((ROOT / "data" / "m4-validation-results.json").read_text(encoding="utf-8"))
     assert m4["pytest_outcomes"] == {"passed": 357, "skipped": 1}
     assert m4["run_metadata"]["command"] == "python -m pytest -q --write-m4-validation"
@@ -108,10 +110,10 @@ def test_skip_sites_are_known_and_none_hides_a_capability():
 
 # ------------------------------------------------------------------ M5-R04 scenarios, non-preset, negatives
 
-def test_eight_presets_meet_targets_and_all_invariants(audit, router, graphs):
+def test_eight_presets_meet_targets_and_all_invariants(audit, router, graphs, m5_evidence):
     api = audit["api"]
     assert api["health_status"] == 200 and list(api["presets"]) == list(TARGETS)
-    checked = 0
+    checked, rows = 0, []
     for case_id, call in api["presets"].items():
         assert call["status"] == 200, case_id
         internal = _internal(router, call["endpoint"], call["request"])
@@ -120,6 +122,13 @@ def test_eight_presets_meet_targets_and_all_invariants(audit, router, graphs):
             invariants = _invariants(body, internal[arm], graph)
             assert all(invariants.values()), (case_id, arm, invariants)
             checked += 1
+            s = body["summary"]
+            rows.append({"id": case_id, "arm": arm, "distance_m": s["distance_m"],
+                         "coverage_pct": round(s["profile_covered_distance_m"] / s["distance_m"] * 100, 1),
+                         "transfers": s["vertical_transitions_count"], "elevation_model": s["elevation_model"],
+                         "graph_version": body["graph_version"][:8], "warnings": body["warnings"],
+                         "invariants_passed": sum(invariants.values()),
+                         "distance_delta_m": (call["body"].get("diff") or {}).get("distance_delta_m")})
             if arm in TARGETS[case_id]:
                 low, high, transfers, deck = TARGETS[case_id][arm]
                 s = body["summary"]
@@ -129,6 +138,7 @@ def test_eight_presets_meet_targets_and_all_invariants(audit, router, graphs):
                 if deck is not None:
                     assert _deck_share(s) >= deck, (case_id, arm, _deck_share(s))
     assert checked == 14
+    m5_evidence["scenario_arms"] = rows
     p = api["presets"]
     s2a = p["S2A"]["body"]["routes"]["elevation_aware"]["route"]
     assert any(s["connector_id"] == "high-line:stairs:277945798" for s in s2a["segments"])
@@ -144,7 +154,7 @@ def test_eight_presets_meet_targets_and_all_invariants(audit, router, graphs):
         assert "stairs" not in p[case_id]["body"]["summary"]["segment_class_breakdown_m"], case_id
 
 
-def test_non_preset_routes_on_both_sites(audit, router, graphs):
+def test_non_preset_routes_on_both_sites(audit, router, graphs, m5_evidence):
     calls = audit["api"]["non_preset"]
     fixtures = json.dumps(json.loads((ROOT / "data" / "scenarios-fixtures.json").read_text(encoding="utf-8")))
     sites = set()
@@ -161,9 +171,12 @@ def test_non_preset_routes_on_both_sites(audit, router, graphs):
             assert NYC[0] < lat < NYC[1] and NYC[2] < lon < NYC[3]
             assert body["elevation_profile"] and body["segments"] and body["navigation_cues"]
     assert sites == {"high-line", "brooklyn-bridge"}
+    m5_evidence["non_preset"] = [{"name": name, "status": call["status"],
+                                  "distances_m": [r["summary"]["distance_m"] for r in _arms(call["body"]).values()]}
+                                 for name, call in calls.items()]
 
 
-def test_four_negative_codes_over_http(audit):
+def test_four_negative_codes_over_http(audit, m5_evidence):
     neg = audit["api"]["negative"]
     expected = {"invalid_request": 422, "outside_coverage": 404, "no_snap": 404, "no_path": 404}
     for code, status in expected.items():
@@ -173,6 +186,7 @@ def test_four_negative_codes_over_http(audit):
     assert neg["invalid_request"]["body"]["error"]["details"]["fields"]
     assert neg["outside_coverage"]["body"]["error"]["details"]["reason"]
     assert neg["no_snap"]["body"]["error"]["details"]["unsnapped_endpoints"] == ["origin"]
+    m5_evidence["negative"] = [{"code": c, "status": neg[c]["status"]} for c in expected]
     details = neg["no_path"]["body"]["error"]["details"]
     assert details["snapping_diagnostics"]["origin"] and details["snapping_diagnostics"]["destination"]
 
