@@ -65,3 +65,19 @@ def test_writeup_source_states_the_five_findings_with_release_numbers():
                    "6dd9144", "7c1d6a9a", "2017 USACE NCMP topobathy lidar, New York City (NOAA Digital Coast dataset 9306)"):
         assert number in html, number
     assert not OVERCLAIM.search(html)
+
+
+def test_hashed_reports_keep_lf_on_windows_checkouts():
+    """M6-T04: a default Git for Windows clone (core.autocrlf=true) turned these reports into CRLF and broke their hashes."""
+    attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    assert "docs/m*-validation-results.md text eol=lf" in attributes
+    assert "data/*.json text eol=lf" in attributes
+
+
+def test_release_audit_records_gates_without_overclaiming_access():
+    audit = (ROOT / "docs" / "m6-release-audit.md").read_text(encoding="utf-8")
+    assert "f366b3220e7f17c0b114f33eef51794ede2b3eea" in audit and "7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c" in audit
+    assert "| M6-V04 Repository complete and accessible | FAIL (access) |" in audit
+    assert "| M6-V08 README independently usable | NOT VERIFIED |" in audit
+    assert "**407 passed, 0 skipped**" in audit and "406 passed and 1 failed" in audit
+    assert not OVERCLAIM.search(audit)
