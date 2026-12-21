@@ -1,6 +1,6 @@
 # M4 offline interface
 
-The reviewer interface is served by the same FastAPI app as the API, so one process and one origin run everything. M4-T01 lays the foundation: local assets, the page shell and the readiness lifecycle. Maps, profiles, summaries and cues build on it in M4-T02 to M4-T04. [Shell](../app/static/index.html) · [Controller](../app/static/app.js) · [Styles](../app/static/styles.css) · [Vendor versions](../app/static/vendor/VERSIONS.json)
+The reviewer interface is served by the same FastAPI app as the API, so one process and one origin run everything. M4-T01 lays the foundation: local assets, the page shell and the readiness lifecycle. M4-T02 adds live preset execution and real route maps (§ Scenarios and maps). Profiles, summaries and cues follow in M4-T03 and M4-T04. [Shell](../app/static/index.html) · [Controller](../app/static/app.js) · [Styles](../app/static/styles.css) · [Vendor versions](../app/static/vendor/VERSIONS.json)
 
 ## Serving
 
@@ -84,3 +84,74 @@ The browser checks below need a person at the page:
 2. **Reload:** refresh while loading. The page recovers.
 3. **Failure:** start with `JAUNT_DATA_DIR` pointing at an empty folder. The error panel appears with Retry.
 4. **DevTools audit:** every request goes to 127.0.0.1, with no 404s and no console errors.
+
+## Scenarios and maps (M4-T02)
+
+**Presets.** The selector lists the 8 presets from `GET /api/scenarios`, grouped as *Compare two routes* (6) and *Single route* (2). Nothing about a preset is stored in JavaScript. Choosing one fills the comparison context (title, description, site, request kind, levels, step-free, graph version, endpoint) and runs it: the preset's `request` is posted unchanged to its `endpoint`. **Re-run** repeats it. A link such as `/#scenario=S2B` opens and runs that preset, and the address updates as the selection changes.
+
+**Stale responses.** Each run follows four steps:
+
+1. Abort the previous request with its `AbortController`.
+2. Increment `activeRequestToken`.
+3. Clear the map and show "Computing route…".
+4. Render only a response whose token is still current.
+
+A failed request (non-200 or network) also clears the map and fills the error panel from the error envelope. Route requests time out after 60 s.
+
+**Offline context.** `scripts/prepare_map_context.py` builds `app/static/map-context/<site>-context.geojson` from the manifest-verified extract and its graph. It is deterministic, and a test regenerates it and compares it byte for byte.
+
+| `context_kind` | Source |
+| --- | --- |
+| `road_major`, `road_minor` | OSM vehicular highways (primary to tertiary and links; residential, unclassified, living street, service) |
+| `rail` | Surface `railway=rail` |
+| `structure_footprint` | Audited elevated-path and bridge ways from the graph |
+| `landmark_label` | Up to 60 named major and residential streets, placed at a midpoint |
+
+Lines are simplified to about 1 m and rounded to 5 decimals. The two files are 204 KB (High Line) and 304 KB (Brooklyn Bridge). The pinned extracts are walking-focused and contain **no water or coastline features**, so none are drawn. If a context file cannot load, a coordinate grid is drawn instead.
+
+**Coordinate orders.** `geometry` features are GeoJSON `[lon, lat]` and go straight to `L.geoJSON`. `snapping_diagnostics.*.snapped_latlon` is `[lat, lon]` and goes straight to the markers. Tests check every live coordinate against NYC bounds in its stated order.
+
+**Map rendering.**
+
+- **Route segments:** each traversed segment is a `LineString` styled by class. Semantic classes also differ by dash pattern; baseline `osm_raw` segments use one neutral colour.
+- **Popups:** each segment shows index, class, name, length, layer, start and end heights (*Unknown* when null), grade (*N/A* when null) and OSM way IDs.
+- **Point lift:** a zero-run lift is a separate **Lift** marker above the lines, with grade *N/A (zero horizontal run)*.
+- **Endpoints:** origin **A** and destination **B** are local `divIcon` markers at the snapped positions. A snap further than 1 m from the requested point gets a dotted tether, and the popup shows the snap diagnostics.
+
+**Layouts.**
+
+| Response | Layout |
+| --- | --- |
+| `/api/route` (S5, S6) | One map with a badge (distance, models, preference, step-free) |
+| `/api/compare` (S1–S4B) | Two synchronized maps fitted to the union of both arms at one zoom, with pan and zoom linked |
+| Overlay toggle | Both arms on one map: the first as a wide translucent casing, the second as a dark dashed line |
+
+When both arms share every edge (S1, S2A, S3, S4A, S4B), the note reads "Identical horizontal geometry". A failed arm keeps the other arm on screen and shows "Arm unavailable (code)" on its own pane.
+
+Maps use `minZoom` 12 and `maxZoom` 19, `fitBounds` uses a 32 px padding and stops at zoom 18, and `invalidateSize` runs after every layout change. The Leaflet attribution reads "Leaflet 1.9.4 (local)" with the OSM, USGS and NOAA credits.
+
+**Hooks for M4-T03 and M4-T04.**
+
+- `Jaunt.hooks.onRunStart`, `onScenarioResult(preset, payload)` and `onRunFailed`, or `Jaunt.onScenarioResult(fn)`;
+- `Jaunt.map.highlightSegment(armKey, segmentIndex)` and `clearSegmentHighlight()`;
+- `Jaunt.map.highlightDistanceMarker(armKey, lat, lon)`.
+
+**Verification.** `tests/test_m4_map_and_scenarios.py` (9 tests) covers:
+
+- context reproducibility, size, bounds and attribution;
+- deck footprints;
+- no hardcoded presets, answers or tiles in the scripts;
+- verbatim, abort-guarded wiring;
+- a Node syntax check;
+- live replay of all 8 presets with coordinate-order checks;
+- the S5 lift `Point`;
+- S2B distinct arms and shared edges on the held-geometry presets.
+
+Headless Chrome also loaded `/#scenario=…` for S1, S2A, S2B, S3, S4A, S4B, S5 and S6 against a live server, and reported no console messages for any of them:
+
+- every preset rendered its routes;
+- the held-geometry presets showed the identical-geometry note;
+- S2B showed two arms (1,021.34 m and 738.57 m) with A and B markers on both maps;
+- S5 showed the Lift marker.
+
+These checks still need a person at the page: the S2B visual comparison and synchronized pan and zoom, clicking the S5 lift popup, rapid switching (S3, then S2B, then S6, then S4A should end on S4A), the overlay toggle, and a DevTools network audit.

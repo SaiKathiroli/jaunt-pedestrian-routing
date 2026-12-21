@@ -4,3 +4,5 @@ data/*.osm -text
 data/*.json text eol=lf
 # Vendored frontend libraries keep their upstream bytes (hashes in VERSIONS.json).
 app/static/vendor/** -text
+# Generated map context is compared byte for byte with its generator.
+app/static/map-context/*.geojson text eol=lf

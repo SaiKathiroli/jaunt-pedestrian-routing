@@ -131,15 +131,33 @@ a { color: var(--accent); }
 
 .placeholder { color: var(--muted); font-style: italic; }
 
-.map-canvas {
-  height: 420px;
-  border: 1px dashed var(--line);
-  border-radius: 6px;
-  background: var(--wash);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.map-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.5rem; }
+.map-note { margin: 0; padding: 0.2rem 0.6rem; border-left: 3px solid var(--accent); background: var(--wash); }
+.map-waiting { min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--line); border-radius: 6px; }
+.map-canvas { height: 440px; border: 1px solid var(--line); border-radius: 6px; background: #eef1f4; }
+.map-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.map-pane { min-width: 0; }
+.map-frame { position: relative; }
+.arm-badge { margin: 0 0 0.35rem; font-size: 0.85rem; font-weight: 600; }
+.arm-unavailable {
+  position: absolute; inset: 40% 10% auto; z-index: 900; margin: 0; padding: 0.6rem 0.8rem;
+  border: 2px solid var(--bad); border-radius: 6px; background: var(--bad-wash); color: var(--bad); text-align: center;
 }
+.context-label { font-size: 11px; color: #52606d; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; pointer-events: none; }
+.lift-marker {
+  display: flex; align-items: center; gap: 2px; justify-content: center;
+  background: #fff; border: 2px solid #be185d; border-radius: 12px; color: #9d174d; font-weight: 700; font-size: 12px;
+}
+.endpoint-marker {
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff; border-radius: 50%; color: #fff; font-weight: 700; box-shadow: 0 0 0 1px #111827;
+}
+.endpoint-a { background: #166534; }
+.endpoint-b { background: #991b1b; border-radius: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.popup-table { border-collapse: collapse; font-size: 12px; margin-top: 0.3rem; }
+.popup-table th { text-align: left; padding: 1px 8px 1px 0; color: var(--muted); font-weight: 600; }
+.small { font-size: 0.85rem; }
 .attribution { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
 
 .datum-badge {
@@ -176,4 +194,5 @@ a { color: var(--accent); }
   }
   .scenario-selector, .error-panel, .diagnostics-panel { margin-left: 1rem; margin-right: 1rem; }
   .scenario-controls select { min-width: 0; width: 100%; }
+  .map-dual { grid-template-columns: minmax(0, 1fr); }
 }

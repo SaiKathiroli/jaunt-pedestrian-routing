@@ -53,10 +53,32 @@
 
     <section id="map-area" class="panel map-panel" aria-labelledby="map-heading">
       <h2 id="map-heading">Map</h2>
-      <div id="map" class="map-canvas" role="region" aria-label="Route map">
-        <p class="placeholder map-waiting">The route map appears here after a scenario runs.</p>
+      <div class="map-toolbar">
+        <label class="toggle"><input id="overlay-toggle" type="checkbox" disabled> Overlay both arms on one map</label>
+        <p id="map-note" class="map-note" aria-live="polite" hidden></p>
       </div>
-      <p id="map-attribution" class="attribution">Map context © OpenStreetMap contributors. No remote tiles are used.</p>
+      <p id="map-waiting" class="placeholder map-waiting">The route map appears here after a scenario runs.</p>
+      <div id="map-single-wrap" hidden>
+        <p id="badge-single" class="arm-badge"></p>
+        <div id="map-single" class="map-canvas" role="region" aria-label="Route map"></div>
+      </div>
+      <div id="map-dual" class="map-dual" hidden>
+        <div class="map-pane">
+          <p id="badge-arm-1" class="arm-badge"></p>
+          <div class="map-frame">
+            <div id="map-arm-1" class="map-canvas" role="region" aria-label="First comparison arm map"></div>
+            <p id="unavailable-arm-1" class="arm-unavailable" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="map-pane">
+          <p id="badge-arm-2" class="arm-badge"></p>
+          <div class="map-frame">
+            <div id="map-arm-2" class="map-canvas" role="region" aria-label="Second comparison arm map"></div>
+            <p id="unavailable-arm-2" class="arm-unavailable" role="status" hidden></p>
+          </div>
+        </div>
+      </div>
+      <p id="map-attribution" class="attribution">© OpenStreetMap contributors (pinned offline extracts) · Elevation: USGS 3DEP 1 m DEM (NY_CMPG_2013) and NOAA 2017 NYC lidar (class 17) · Map renderer: Leaflet 1.9.4 (local). No remote tiles are used.</p>
     </section>
 
     <aside id="segment-legend" class="panel legend-panel" aria-labelledby="legend-heading">
@@ -115,5 +137,6 @@
   <script src="/static/vendor/leaflet/leaflet.js"></script>
   <script src="/static/vendor/chartjs/chart.umd.js"></script>
   <script src="/static/app.js"></script>
+  <script src="/static/map.js"></script>
 </body>
 </html>
