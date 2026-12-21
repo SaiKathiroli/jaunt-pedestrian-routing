@@ -9,11 +9,11 @@ This file records what was run and observed. M6-T05 carries it into the M6 valid
 | Gate | Status | Basis |
 | --- | --- | --- |
 | M6-V03 Release candidate preserved | PASS | No runtime or build-input change since `6dd9144`; digest unchanged; M2–M4 reports byte-identical to the M5 baseline |
-| M6-V04 Repository complete and accessible | FAIL (access) | Contents and hygiene pass. Anonymous access fails: the repository is not public. Owner decision pending |
+| M6-V04 Repository complete and accessible | CONDITIONAL | Contents, hygiene and anonymous access pass. The repository failed the first access probe because it was private; the owner made it public and the recheck passed (section 3). Item 15, the demo link, waits for M6-T03 |
 | M6-V05 Starts with `docker compose up` | PASS | Clean checkout, README commands verbatim |
 | M6-V06 API reproducible | PASS | All README examples return 200 in bash, PowerShell 7 and Windows PowerShell 5.1 |
 | M6-V07 Regression integrity | PASS | Clean checkout: 407 passed, 0 skipped, after one checkout defect was fixed (below) |
-| M6-V08 README independently usable | NOT VERIFIED | Every step works as written, except that the anonymous `git clone` fails while the repository is private; the demo link is still pending (M6-T03) |
+| M6-V08 README independently usable | NOT VERIFIED | Every step works as written, including the anonymous HTTPS `git clone`. The demo link is still pending (M6-T03) |
 
 ## 1. Release candidate (M6-V03)
 
@@ -51,7 +51,9 @@ Hygiene results:
 | 7 | Names | `docker-compose.yml`, the folder `jaunt-pedestrian-routing` and every `docs/` path in the README match the clone |
 | 8 | Links | 37 relative links in `README.md`, `docs/requirements-traceability.md` and `docs/m5-handoff.md` resolve, with 0 broken. External links are the repository itself, its `blob/main/docs/…` pages and openstreetmap.org/copyright |
 
-## 3. Reviewer access (M6-V04, part 2): FAIL at audit time
+## 3. Reviewer access (M6-V04, part 2)
+
+### First probe: failed
 
 | Probe (no credentials, no cookies) | Result |
 | --- | --- |
@@ -66,6 +68,20 @@ The repository is private. The M6-T02 note that it was public was wrong: that pr
 - the six repository links in the write-up PDF fail for a reviewer.
 
 The clean checkout below therefore cloned over the owner's SSH remote.
+
+### Recheck after the owner made the repository public: passed
+
+Remote `main` was then `25ae973`, which adds only this record and its guards to the audited `f366b32`.
+
+| Probe (no credentials, no cookies) | Result |
+| --- | --- |
+| `git ls-remote` (same command as above) | `25ae973754cc98dbfbe9f435d6253c9ef00a8e55 refs/heads/main` |
+| Repository page, `blob/main/README.md` and `blob/main/docs/engineering-writeup.pdf` | 200 |
+| The write-up's five `blob/main/docs/…` links, and openstreetmap.org/copyright | 200 |
+| Raw `docs/engineering-writeup.pdf` | 200, with the same SHA-256 as the committed file |
+| The README's `git clone https://…/jaunt-pedestrian-routing.git` | Cloned `25ae973` (188 files) with no prompt. Runtime inputs and `.gitattributes` identical to `f366b32`; `docker compose config` exits 0; the six historical report hashes match the baseline |
+
+The commit history is now public too, including the author name and email on each commit.
 
 ## 4. Clean checkout
 
@@ -94,5 +110,5 @@ The whole run was then repeated from a fresh clone of `f366b32`:
 
 ## 5. Open items
 
-1. **Reviewer access (owner decision).** Make the repository public, or add the reviewers as collaborators. Then repeat section 3, and an anonymous HTTPS `git clone`, before row 17 can pass.
-2. **Demo link (M6-T03).** Row 18 also needs the verified demo link in README section 10.
+1. **Reviewer access:** closed. The repository is public and the anonymous recheck passed (section 3).
+2. **Demo link (M6-T03):** open. It closes M6-V04 item 15, M6-V08 and traceability rows 18 and 19.
