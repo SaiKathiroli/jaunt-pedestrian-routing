@@ -1,6 +1,6 @@
 # Requirement traceability (M5-D02, M6-D05)
 
-**Summary: 15 PASS, 1 CONDITIONAL (row 7, elevation profiles: M3-V03), 0 FAIL, 4 PENDING M6 (rows 17–20: repository access, README finalisation, demo recording, write-up).**
+**Summary: 16 PASS, 1 CONDITIONAL (row 7, elevation profiles: M3-V03), 0 FAIL, 3 PENDING M6 (rows 17–19: repository access, README literal check, demo recording).**
 
 Every row maps one of the 20 items in the original Jaunt assignment email. M6-T01 updated this matrix in place on 2026-12-21; M5-T05 had mapped the same scope in 18 rows. The evidence is bound to the verified release candidate: runtime commit `6dd9144`, Docker tree digest `7c1d6a9a…`.
 
@@ -27,8 +27,8 @@ A row is **implemented** when code and tests deliver it, and **documented design
 | 15 | At least four to five validation scenarios | Implemented: S1, S2A, S2B, S3, S4A, S4B, S5, S6 in `data/scenarios-fixtures.json` | 8 scenarios over 14 arms; 45 of 45 staged assertions; 140 of 140 invariants; four negative codes | PASS | Exceeds the minimum |
 | 16 | Meaningful defect found and fixed | Implemented: `docs/failure-analysis.md`, `app/graph/annotations.py` (`db8d419`, `0627878`) | Before and after: continuity off gives `no_path`, on gives 1,857.95 m. Negative controls; labelled fault injection (`tests/test_m5_failure_analysis.py`) | PASS | Ambiguous or unjoined gaps stay unresolved by design |
 | 17 | Repository | The GitHub repository, with runtime candidate `6dd9144` and the M5 closing commits | The eight-point hygiene audit (`tests/test_m5_hardening.py`); reviewer access and a clean clone are checked in M6-T04 | PENDING M6 | Reviewer access must be confirmed before sending |
-| 18 | README | `README.md` | All four `curl` examples return 200; the data and licences section is present | PENDING M6 | Needs the final repository, write-up and demo links (M6-T02, M6-T03), then a literal test in M6-T04 |
+| 18 | README | `README.md`, with all 10 sections written in M6-T02: problem, solution, quick start with the real clone URL, usage, API, architecture, validation, limitations, licences, write-up and demo | Four `curl` examples return 200; README guards in `tests/test_m4_docker.py`, `tests/test_m5_hardening.py` and `tests/test_m6_docs.py` | PENDING M6 | Waits for the demo link (M6-T03) and a literal run from a clean clone (M6-T04) |
 | 19 | Short demo recording | Planned for M6-T03, following the script in `docs/m5-handoff.md` | Recorded and its playback checked in M6-T03 | PENDING M6 | Must show the live app, the API, S1, S2B, S3, S5 and the limitations |
-| 20 | Engineering write-up (one to two pages) | Planned for M6-T02, using the source map in `docs/m5-handoff.md` | Written and its length checked in M6-T02 | PENDING M6 | One to two pages, measured numbers only |
+| 20 | Engineering write-up (one to two pages) | Implemented: `docs/engineering-writeup.pdf`, rendered from `docs/engineering-writeup.html` | Two pages, checked visually and from the PDF page tree; seven sections and five findings, with numbers matching the M5 evidence (`tests/test_m6_docs.py`) | PASS | Links in the PDF point to the public repository |
 
-No row claims more than its evidence shows. Row 7 stays CONDITIONAL until qualified bridge controls exist, and rows 17 to 20 wait for M6.
+No row claims more than its evidence shows. Row 7 stays CONDITIONAL until qualified bridge controls exist, and rows 17 to 19 wait for M6.

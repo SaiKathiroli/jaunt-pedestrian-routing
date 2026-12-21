@@ -46,10 +46,10 @@ def test_traceability_maps_all_20_requirements_honestly():
     assert [int(r[0]) for r in rows] == list(range(1, 21))
     statuses = [r[4].strip("*") for r in rows]
     assert set(statuses) <= TRACE_STATUSES | {"NOT VERIFIED"}
-    assert statuses.count("PASS") == 15 and statuses.count("CONDITIONAL") == 1
-    assert statuses.count("FAIL") == 0 and statuses.count("PENDING M6") == 4
-    assert statuses[6] == "CONDITIONAL" and statuses[16:] == ["PENDING M6"] * 4
-    assert "15 PASS, 1 CONDITIONAL" in text.splitlines()[2] and RUNTIME in text and "7c1d6a9a" in text
+    assert statuses.count("PASS") == 16 and statuses.count("CONDITIONAL") == 1
+    assert statuses.count("FAIL") == 0 and statuses.count("PENDING M6") == 3
+    assert statuses[6] == "CONDITIONAL" and statuses[16:19] == ["PENDING M6"] * 3 and statuses[19] == "PASS"
+    assert "16 PASS, 1 CONDITIONAL" in text.splitlines()[2] and RUNTIME in text and "7c1d6a9a" in text
     for index in (1, 2, 4):
         assert rows[index][2].startswith("Documented design"), rows[index][0]
     assert "402 passed and 0 skipped" in text and "401 passed and 1 skipped" in text

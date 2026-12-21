@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elevation-Aware Pedestrian Routing and Navigation Cues: Engineering Approach and Findings</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.4pt; line-height: 1.33; color: #1f2933; margin: 0; }
+  h1 { font-size: 14.5pt; line-height: 1.2; margin: 0 0 3pt; color: #111827; }
+  .byline { font-size: 8.6pt; color: #52606d; margin: 0 0 8pt; padding-bottom: 6pt; border-bottom: 1.5pt solid #1d4ed8; }
+  h2 { font-size: 10.5pt; margin: 7pt 0 2pt; color: #1d4ed8; break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  ul { margin: 0 0 5pt; padding-left: 13pt; }
+  li { margin: 0 0 2pt; }
+  b { color: #111827; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.7pt; background: #f1f4f8; padding: 0 2pt; border-radius: 2pt; }
+  a { color: #1d4ed8; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 6pt; font-size: 8.7pt; break-inside: avoid; }
+  th, td { border: 0.6pt solid #cbd2d9; padding: 2.5pt 4pt; vertical-align: top; text-align: left; }
+  th { background: #eef2f7; color: #111827; }
+  td.num { white-space: nowrap; }
+  .callout { background: #f5f7fa; border-left: 3pt solid #1d4ed8; padding: 4pt 7pt; margin: 4pt 0 6pt; font-size: 9pt; }
+  .sources { font-size: 8.2pt; color: #3e4c59; }
+  .sources li { margin-bottom: 1pt; }
+</style>
+</head>
+<body>
+
+<h1>Elevation-Aware Pedestrian Routing and Navigation Cues: Engineering Approach and Findings</h1>
+<p class="byline">Sai Kathiroli · Jaunt engineering assignment · 21 December 2026 ·
+<a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing">github.com/SaiKathiroli/jaunt-pedestrian-routing</a>
+· verified runtime commit <code>6dd9144</code>, Docker tree digest <code>7c1d6a9a…</code></p>
+
+<h2>1. Problem and assumptions</h2>
+<p>An elevated park or bridge promenade can sit directly above a street. The two paths overlap in plan but lie metres apart in height and are joined only at stairs, ramps or lifts. That breaks four habits of a plain 2D router: a point on the map does not say which surface the walker is on; a geometric crossing is not a connection; a bare-earth terrain model reports the ground under a deck rather than the deck; and cues such as "go up the stairs at West 18th Street" need to know where the surface changes.</p>
+<p><b>Assumptions:</b> two corridors (the High Line and the Brooklyn Bridge), pinned OpenStreetMap extracts verified by SHA-256, offline execution, and heights in NAVD88 metres.</p>
+
+<h2>2. Research findings</h2>
+<ul>
+  <li><b>OSM data.</b> Level is encoded in <code>layer</code>, <code>level</code>, <code>bridge</code> and <code>embankment</code>; connectors in <code>highway=steps</code>, <code>highway=elevator</code> and ramp tags. A shared node, not a crossing, is what connects two ways. Tags are often incomplete. The audit found decks without level tags and connectors whose lower landing never meets a sidewalk.</li>
+  <li><b>Routing engines.</b> OpenRouteService, GraphHopper and Valhalla were compared with a lightweight Python solver on ten dimensions. The prototype uses a NetworkX-based core inside a hybrid pipeline for full control of surface-aware snapping, connector evidence and provenance. Valhalla is the documented first trial for a production adapter.</li>
+  <li><b>Elevation sources.</b> The USGS 3DEP 1 m DEM is bare earth: the terrain cache built from it reads 1.715 m beneath the High Line deck at West 19th Street and −1.62 m under the Brooklyn Bridge. Class 17 bridge-deck returns in the 2017 USACE NCMP lidar (NOAA Digital Coast 9306) resolve the High Line and the bridge approaches, but leave a void over the main span.</li>
+</ul>
+
+<h2>3. Architecture and trade-offs</h2>
+<ul>
+  <li><b>Graph.</b> A versioned, directed multi-level graph is built from OSM and a corridor audit. High Line <code>88b520b2…</code> has 6,737 nodes and 15,885 edges; Brooklyn Bridge <code>4628016f…</code> has 15,920 and 35,447. Vertical connectors exist only where audited landings join both levels.</li>
+  <li><b>Search.</b> Level-aware snapping uses <code>auto</code>, <code>ground</code> or <code>elevated</code> hints. The cost search supports <code>elevated</code> or <code>street</code> preference and a step-free constraint.</li>
+  <li><b>Heights.</b> The walking surface comes from terrain on the ground and datum-verified deck controls on structures, and is inferred across connectors. Any span without qualified support stays <code>null</code>.</li>
+  <li><b>Classes and cues.</b> The baseline shows raw OSM tags with start, turn and arrival cues. The elevation-aware mode adds seven semantic classes and vertical-entry, vertical-exit, pass-under and sustained-grade cues.</li>
+  <li><b>Delivery.</b> A FastAPI service and an offline Leaflet and Chart.js interface, shipped as one read-only, non-root Docker Compose service.</li>
+</ul>
+<p><b>Trade-off.</b> A custom core made the evidence chain (way, connector and source IDs) fully inspectable, at the cost of reimplementing search that a production engine already optimises.</p>
+
+<h2>4. Implementation findings</h2>
+<div class="callout"><b>Finding 1. 2D topology is not inherently wrong.</b> Correctly mapped OSM paths can be routed correctly by conventional engines, and this work does not claim otherwise. The baseline here is the prototype's own <code>standard_2d</code> model on the same audited graph, not live ORS output. In S1, S2A, S3, S4A and S4B both modes take the identical path. The differences shown are surface-aware snapping, walking-surface heights instead of terrain, level-aware classes and cues, and the handling of missing structural tags.</div>
+<table>
+  <tr><th>Finding</th><th>Scenario</th><th>Measured result</th></tr>
+  <tr><td><b>2. Identical geometry isolates the elevation model</b></td><td>S1, High Line</td>
+      <td>Both modes walk the same 1,021.66 m with 0 transfers. At West 19th Street (674.37 m) the walking surface is <b>11.309 m</b> against bare-earth <b>1.715 m</b> (NAVD88): a 9.594 m difference caused only by the height model.</td></tr>
+  <tr><td><b>3. Elevated and street paths serve different intentions</b></td><td>S2B, High Line</td>
+      <td>From identical endpoint snaps, the elevated preference walks <b>1,021.34 m</b> with 2 audited transfers (West 18th Street up, West 26th Street down). The street preference walks <b>738.57 m</b> with 0 transfers, 282.77 m shorter. Coverage: 85.6% (elevated, incomplete totals) against 100% (street: 8.21 m up, 5.63 m down).</td></tr>
+  <tr><td>Step-free lift</td><td>S5</td>
+      <td>The West 14th Street lift is a zero-length point transfer. Its height change is reported as unknown because the lower landing has no measured height, not as zero.</td></tr>
+</table>
+<p><b>Verification at release.</b> Fixtures: 8 scenarios over 14 arms, 45 of 45 staged assertions and 140 of 140 route invariants, plus 4 non-preset requests and 4 negative error codes. Deployment: a cold <code>docker compose up</code> from a clean checkout gave 16 of 16 responses identical to the in-process service and also ran with <code>--network none</code>. Independent check: NOAA bench mark BBBR 1, set in the Brooklyn approach pavement, agrees with the model within 0.03 m. Test runs at M5: the plain suite recorded 402 passed and 0 skipped; the separate report-writer mode recorded 401 passed and 1 skipped.</p>
+
+<h2>5. Failure analysis</h2>
+<p><b>Finding 4. Conservative structural inference restores legal connectivity.</b></p>
+<ul>
+  <li><b>Defect.</b> Seven untagged Brooklyn Bridge ways (six promenade sections with <code>embankment=yes</code> but no <code>bridge</code> or <code>layer</code> tag, and one wooden footway) defaulted to ground. That split the deck into pieces no legal route could join. With the inference disabled (<code>enable_continuity_recovery=False</code>), both S3 (to DUMBO) and S6 (step-free to Tillary Street) return <code>no_path</code>.</li>
+  <li><b>Fix.</b> An untagged path way is promoted to the deck only when every neighbour at both ends is already on one elevated surface. The rule repeats to a fixed point, because <code>40534362</code> is only bracketed once <code>432550260</code> has been resolved.</li>
+  <li><b>Result.</b> S3 is 1,857.95 m via the audited DUMBO stairs and S6 is 2,372.93 m, with identical node IDs, edge IDs and adjacency: no junction is invented.</li>
+  <li><b>Negative controls.</b> S4B stays all-ground; nothing is promoted on the High Line; a dead-end spur and a link to a ground way stay on the ground.</li>
+</ul>
+<p>A separate, explicitly labelled fault-injection test strips tags from High Line way <code>1077054295</code>. Five smaller defects in the profile, segment and interface layers were also fixed with regression tests.</p>
+
+<h2>6. Limitations and next steps</h2>
+<p><b>Finding 5. Unknown walking heights are not fabricated.</b> The Brooklyn Bridge main span (way <code>375157261</code>, about 455 m) has no source that passes all seven qualification criteria. Its heights stay <code>null</code>: the profile line breaks, a <code>partial_elevation_profile</code> warning is raised, and totals read <i>Incomplete</i>. Coverage is 72.8% for S3 and 78.7% for S6. Two archival sources, LOC HAER NY-18 (record <code>ny1234</code>) and the NYS lidar directory, could not be opened (human verification and a 403) and are <b>not verified</b>.</p>
+<p><b>Other limits.</b> High Line access comes from a pinned snapshot. On 21 December 2026 the operator chart listed the West 18th and 26th Street stairs without a closure note, but this is not a live closure or elevator-status service, and a mapped step-free link is not a wheelchair guarantee. The West 14th Street lift's lower landing height is unknown, four unresolved connectors are left blocked, and coverage is two corridors.</p>
+<p><b>Next steps.</b> A datum-verified promenade survey or newer classified lidar, added through versioned change control; live operator closure and lift feeds kept apart from static topology; and a Valhalla or ORS adapter that carries the surface, connector and profile data.</p>
+
+<h2>7. Sources</h2>
+<p class="sources">Map data © OpenStreetMap contributors (ODbL) · USGS 3DEP 1 m DEM, NY_CMPG_2013 · 2017 USACE NCMP topobathy lidar, New York City (NOAA Digital Coast dataset 9306) · NOAA CO-OPS station 8517847 bench marks BBBR 1 and 2 · High Line operator access page, thehighline.org/visit/ (read 21 December 2026) · OpenRouteService, GraphHopper and Valhalla documentation.<br><b>Detail in the repository:</b>
+    <a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing/blob/main/docs/research.md">research</a> ·
+    <a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing/blob/main/docs/architecture.md">architecture</a> ·
+    <a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing/blob/main/docs/failure-analysis.md">failure analysis</a> ·
+    <a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing/blob/main/docs/m5-validation-results.md">M5 validation results</a> ·
+    <a href="https://github.com/SaiKathiroli/jaunt-pedestrian-routing/blob/main/docs/remaining-limitations.md">limitations</a></p>
+</body>
+</html>
