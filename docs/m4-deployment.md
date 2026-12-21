@@ -66,6 +66,22 @@ A container with `--network none` cannot publish a port, so one run cannot show 
 - **Startup time:** measured readiness was 8–12 s. The README says 10–30 s to allow for slower hosts.
 - **Local development:** the non-Docker command is carried over from `docs/m3-api.md`. M4-T05 did not re-run it in a fresh venv.
 
+## Re-verification after M4-T06 (2026-12-21)
+
+M4-T06 changed one file that goes into the image: `app/static/styles.css` gained a global `[hidden]` rule, the fix for the defect the screenshots exposed. The live checks were repeated on a clean export of `HEAD` with that file applied:
+
+| Check | Observed |
+| --- | --- |
+| DEP-01 | Config valid. Build 8 s (cached dependency layer), 48.67 MB context, 433 MB image. |
+| DEP-06 | 503 at 4 s, 200 at 10 s, Docker `healthy` at 12 s. The served stylesheet carries the new rule. |
+| DEP-03, DEP-04 | Same pinned graph versions and counts, both sites `available`. |
+| DEP-02, DEP-05 | All 8 presets and both error cases JSON-identical to in-process responses. Headless Chrome: 144 requests, all to `localhost:8000`, all 200. No console problems and no hidden element rendered on any preset. All four README `curl` lines returned 200. |
+| DEP-07 | `--network none`, read-only: `lo` only, DNS fails, ready in 7 s, 8 of 8 presets and `GET /` 200. |
+| DEP-08 | `stop`/`start` healthy in 11 s; `down`/`up --no-build` healthy in 11 s. |
+| Least privilege | `uid=10001(jaunt)`. |
+
+These checks bind to Docker tree digest `0312e3d7444148303df49cb6b46b21d171b9221a0a9b5283d885666cbf51b624`. That is the SHA-256 of the git blob ids of every file under `app/`, `data/`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `constraints.txt` and `pyproject.toml`. The milestone validation reports under `data/` are left out: the app never reads them, and the M4 writer rewrites its own on every run. `tests/test_m4_integration.py` recomputes it, and fails if any of those files changes without a new live Docker run recorded here.
+
 ## Automated guards
 
 `tests/test_m4_docker.py` checks the packaging files without running Docker:

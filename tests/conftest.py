@@ -8,6 +8,7 @@ from app.graph.evidence import load_corridor_evidence
 from app.models import SiteId, load_scenario_fixtures
 from m2_reporting import EVIDENCE, ValidationReporter
 from m3_reporting import M3_EVIDENCE, M3ValidationReporter
+from m4_reporting import M4_EVIDENCE, M4ValidationReporter
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -15,20 +16,47 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 def pytest_addoption(parser):
     parser.addoption("--write-m2-validation", action="store_true", help="Regenerate the M2 JSON and Markdown reports")
     parser.addoption("--write-m3-validation", action="store_true", help="Write the M3 JSON and Markdown reports")
+    parser.addoption("--write-m4-validation", action="store_true",
+                     help="Write the M4 JSON and Markdown reports and the docs/screenshots captures")
 
 
 def pytest_configure(config):
     config.stash[EVIDENCE] = {}
     config.stash[M3_EVIDENCE] = {}
+    config.stash[M4_EVIDENCE] = {}
     if config.getoption("--write-m2-validation"):
         config.pluginmanager.register(ValidationReporter(config), "m2-validation-reporter")
     if config.getoption("--write-m3-validation"):
         config.pluginmanager.register(M3ValidationReporter(config), "m3-validation-reporter")
+    if config.getoption("--write-m4-validation"):
+        config.pluginmanager.register(M4ValidationReporter(config), "m4-validation-reporter")
 
 
 @pytest.fixture(scope="session")
 def m2_evidence(pytestconfig):
     return pytestconfig.stash[EVIDENCE]
+
+
+@pytest.fixture(scope="session")
+def m4_evidence(pytestconfig):
+    return pytestconfig.stash[M4_EVIDENCE]
+
+
+@pytest.fixture(scope="session")
+def browser_audit(pytestconfig, m4_evidence):
+    """One live server plus headless Chrome for the whole session (M4-T06). Screenshots only with the writer flag."""
+    from m4_browser import BrowserUnavailable, run_browser_audit
+
+    shots = DATA_DIR.parent / "docs" / "screenshots" if pytestconfig.getoption("--write-m4-validation") else None
+    try:
+        audit = run_browser_audit(shots)
+    except BrowserUnavailable as exc:
+        m4_evidence["browser_unavailable"] = str(exc)
+        pytest.skip(f"live browser audit unavailable: {exc}")
+    m4_evidence["browser"] = {"chrome": audit["chrome"], "server_port": audit["server_port"],
+                              "request_count": audit["request_count"], "hosts": audit["hosts"],
+                              "screenshots": audit["screenshots"], "startup": audit["startup"]}
+    return audit
 
 
 @pytest.fixture(scope="session")

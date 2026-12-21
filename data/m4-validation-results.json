@@ -1,0 +1,1347 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_timestamp_utc": "2026-12-21T06:45:36+00:00",
+    "command": "python -m pytest -q --write-m4-validation",
+    "git_commit": "4c716d46d6b348d22b9d63870f665b7cd50de07c",
+    "git_branch": "main",
+    "uncommitted_paths": [
+      "app/static/styles.css",
+      "docs/m4-deployment.md",
+      "docs/m4-handoff.md",
+      "tests/conftest.py",
+      "tests/js/browser_audit.mjs",
+      "tests/m4_browser.py",
+      "tests/m4_reporting.py",
+      "tests/test_m4_cues.py",
+      "tests/test_m4_integration.py"
+    ],
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytest": "8.3.4",
+    "fastapi": "0.115.6",
+    "starlette": "0.41.3",
+    "pydantic": "2.9.2",
+    "uvicorn": "0.32.1",
+    "node": "v24.14.0",
+    "chrome": "chrome.exe",
+    "frontend_libraries": {
+      "leaflet": "1.9.4",
+      "chart.js": "4.4.9"
+    },
+    "docker_tree_digest": "0312e3d7444148303df49cb6b46b21d171b9221a0a9b5283d885666cbf51b624"
+  },
+  "verdict": "PASS",
+  "project_carry_forward": {
+    "M3-V03": "CONDITIONAL",
+    "reason": "Brooklyn Bridge main span 375157261 has no qualified walking-surface height (Tier 4); the UI shows it as an uninterpolated gap."
+  },
+  "personal_viva": {
+    "M1": "pending",
+    "M2": "pending",
+    "M3": "pending",
+    "M4": "pending"
+  },
+  "pytest_outcomes": {
+    "passed": 357,
+    "skipped": 1
+  },
+  "provenance_lock": {
+    "inputs_sha256": {
+      "scenarios-fixtures.json": "14d41b4b0f4e73409c8f47c3a24aa89b92d66c61731c922c5c2fe0405ff3ae69",
+      "manifest.json": "8d1ac1e2c54d40442e4f88d419f6b6b1ca0d8229384c681a6f6e4e2dfb644b5c",
+      "elevation-samples.json": "8e27d49dcdc035c274ff127ed40515be9ddb80c7bb7672bded942ef196a537dc"
+    },
+    "m2_reports_sha256": {
+      "data/m2-validation-results.json": "467d050dbb1ae5655bfcf12c93d8754bd12632f51eb1016d37cb0a69442dc0f7",
+      "docs/m2-validation-results.md": "f0ec0f67b0ee693453a9a89399f8f189d88d754d89a3f67345d51056ce1beb0f"
+    },
+    "sites": {
+      "high-line": {
+        "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+        "nodes": 6737,
+        "directed_edges": 15885,
+        "builder_rules_version": "m2-t04-v1:continuity=1",
+        "osm_sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd"
+      },
+      "brooklyn-bridge": {
+        "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+        "nodes": 15920,
+        "directed_edges": 35447,
+        "builder_rules_version": "m2-t04-v1:continuity=1",
+        "osm_sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015"
+      }
+    },
+    "terrain_caches": [
+      {
+        "site": "brooklyn-bridge",
+        "file": "terrain-cache-brooklyn-bridge.json",
+        "artifact_sha256": "c34208b791a50b83cddedc450e95e2b19d6ac61c8e9f2e776e0f6acc10bec561",
+        "grid_spacing_m": 15.0,
+        "native_raster_resolution_m": 1.0,
+        "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+        "rows": 265,
+        "cols": 212,
+        "covered": true,
+        "graph_nodes_without_terrain": 0,
+        "max_abs_residual_m": 0.492,
+        "mean_abs_residual_m": 0.175
+      },
+      {
+        "site": "high-line",
+        "file": "terrain-cache-high-line.json",
+        "artifact_sha256": "e2de6e41b4d1510ecbac69922d98be6e4ed89de2dede2a9710606484254c4afa",
+        "grid_spacing_m": 15.0,
+        "native_raster_resolution_m": 1.0,
+        "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+        "rows": 405,
+        "cols": 315,
+        "covered": true,
+        "graph_nodes_without_terrain": 0,
+        "max_abs_residual_m": 0.47,
+        "mean_abs_residual_m": 0.158
+      }
+    ],
+    "terrain_source": [
+      {
+        "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y451_NY_CMPG_2013.tif",
+        "sha256": "212a8b14b1f2b4976c88f8bcd7f54f6b8d12e202856c89e6ffe49f91173d1aaa"
+      },
+      {
+        "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y452_NY_CMPG_2013.tif",
+        "sha256": "5d7d24e5ed9c5d74c856b3e12cb2c264cbd837645a0edbab279715da34950fb8"
+      }
+    ],
+    "structural_anchors": {
+      "sha256": "25cad015289089796e5b87ab61c784b2a7f29cee85dfc30d6b64f4d8e48471ca",
+      "model_version": "structural-anchors-v1.0",
+      "controls": {
+        "high-line": 410,
+        "brooklyn-bridge": 262
+      },
+      "unsupported_intervals": 172,
+      "bridge_triage_tier": "4",
+      "m3_a04": "null",
+      "source": "2017 USACE NCMP topobathy lidar, New York City (NOAA Digital Coast dataset 9306)"
+    }
+  },
+  "browser_session": {
+    "chrome": "chrome.exe",
+    "server_port": 64264,
+    "request_count": 207,
+    "hosts": {
+      "127.0.0.1:64264": 207
+    },
+    "screenshots": [
+      {
+        "file": "s1-high-line-held-geometry.png",
+        "width": 1440,
+        "height": 3594
+      },
+      {
+        "file": "s2b-high-line-vs-street.png",
+        "width": 1440,
+        "height": 4038
+      },
+      {
+        "file": "s3-brooklyn-bridge-tier4-gap.png",
+        "width": 1440,
+        "height": 3986
+      },
+      {
+        "file": "s5-elevator-and-disclosures.png",
+        "width": 1440,
+        "height": 3078
+      },
+      {
+        "file": "mixed-arm-failure-handling.png",
+        "width": 1440,
+        "height": 3180
+      }
+    ],
+    "startup": {
+      "pill_sequence": [
+        {
+          "at_ms": 14,
+          "text": "◌ Initializing…",
+          "cls": "pill pill-initializing"
+        },
+        {
+          "at_ms": 232,
+          "text": "◌ Initializing pedestrian routing graphs and offline elevation caches… 0 s",
+          "cls": "pill pill-initializing"
+        },
+        {
+          "at_ms": 1718,
+          "text": "◌ Initializing pedestrian routing graphs and offline elevation caches… 2 s",
+          "cls": "pill pill-initializing"
+        },
+        {
+          "at_ms": 3259,
+          "text": "◌ Initializing pedestrian routing graphs and offline elevation caches… 3 s",
+          "cls": "pill pill-initializing"
+        },
+        {
+          "at_ms": 4929,
+          "text": "◌ Initializing pedestrian routing graphs and offline elevation caches… 5 s",
+          "cls": "pill pill-initializing"
+        },
+        {
+          "at_ms": 6463,
+          "text": "✓ Ready",
+          "cls": "pill pill-ready"
+        }
+      ],
+      "controls_disabled_while_initializing": true,
+      "ready_after_ms": 6463,
+      "ready": {
+        "text": "✓ Ready",
+        "cls": "pill pill-ready",
+        "disabled": true,
+        "sites": 2,
+        "versions": [
+          "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+          "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d"
+        ]
+      }
+    }
+  },
+  "startup": {
+    "pill_sequence": [
+      "◌ Initializing…",
+      "◌ Initializing pedestrian routing graphs and offline elevation caches… 0 s",
+      "◌ Initializing pedestrian routing graphs and offline elevation caches… 2 s",
+      "◌ Initializing pedestrian routing graphs and offline elevation caches… 3 s",
+      "◌ Initializing pedestrian routing graphs and offline elevation caches… 5 s",
+      "✓ Ready"
+    ],
+    "ready_after_ms": 6463
+  },
+  "cue_closures": [
+    {
+      "id": "M4-C01",
+      "fixture": "S2A",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "api_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "pass_under",
+        "turn",
+        "vertical_entry",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "pass_under",
+        "turn",
+        "vertical_entry",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C02",
+      "fixture": "S2B",
+      "arm": "elevated",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry",
+        "vertical_exit"
+      ],
+      "api_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "turn",
+        "vertical_entry",
+        "vertical_exit",
+        "pass_under",
+        "turn",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "pass_under",
+        "turn",
+        "turn",
+        "vertical_entry",
+        "vertical_exit",
+        "pass_under",
+        "turn",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C03",
+      "fixture": "S3",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_exit"
+      ],
+      "api_result": [
+        "start",
+        "vertical_entry",
+        "sustained_grade",
+        "sustained_grade",
+        "vertical_exit",
+        "pass_under",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "vertical_entry",
+        "sustained_grade",
+        "sustained_grade",
+        "vertical_exit",
+        "pass_under",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C04",
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "api_result": [
+        "start",
+        "vertical_entry",
+        "turn",
+        "arrival"
+      ],
+      "ui_result": [
+        "start",
+        "vertical_entry",
+        "turn",
+        "arrival"
+      ],
+      "ui_matches_api": true,
+      "status": "pass"
+    },
+    {
+      "id": "M4-C05",
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "vertical_entry_action",
+      "operator": "equals",
+      "expected": "elevator",
+      "api_result": "elevator",
+      "ui_result": "elevator",
+      "ui_matches_api": true,
+      "status": "pass"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 1021.66,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 9.42,
+          "total_descent_m": 10.44,
+          "vertical_transitions": 0,
+          "cues": 4,
+          "warnings": []
+        },
+        "elevation_aware": {
+          "distance_m": 1021.66,
+          "coverage_pct": 91.2,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 0,
+          "cues": 4,
+          "warnings": [
+            "partial_elevation_profile"
+          ]
+        }
+      },
+      "distance_delta_m": 0.0,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 1,
+        "map_note": "Identical horizontal geometry. Compare elevation models, segment classes and navigation cues below.",
+        "findings_headline": "Equal physical distance (0.00 m delta)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S2A",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 784.19,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 10.09,
+          "total_descent_m": 7.63,
+          "vertical_transitions": 1,
+          "cues": 4,
+          "warnings": []
+        },
+        "elevation_aware": {
+          "distance_m": 784.19,
+          "coverage_pct": 85.6,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 1,
+          "cues": 7,
+          "warnings": [
+            "partial_elevation_profile"
+          ]
+        }
+      },
+      "distance_delta_m": 0.0,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 1,
+        "map_note": "Identical horizontal geometry. Compare elevation models, segment classes and navigation cues below.",
+        "findings_headline": "Equal physical distance (0.00 m delta)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S2B",
+      "endpoint": "/api/compare",
+      "arms": {
+        "elevated": {
+          "distance_m": 1021.34,
+          "coverage_pct": 85.6,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 2,
+          "cues": 9,
+          "warnings": [
+            "partial_elevation_profile",
+            "unknown_connector_cost"
+          ]
+        },
+        "street": {
+          "distance_m": 738.57,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 8.21,
+          "total_descent_m": 5.63,
+          "vertical_transitions": 0,
+          "cues": 4,
+          "warnings": []
+        }
+      },
+      "distance_delta_m": -282.77,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 2,
+        "map_note": null,
+        "findings_headline": "Street route is 282.77 m shorter than Elevated route (−282.77 m)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S3",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 1857.95,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 28.05,
+          "total_descent_m": 23.17,
+          "vertical_transitions": 2,
+          "cues": 2,
+          "warnings": []
+        },
+        "elevation_aware": {
+          "distance_m": 1857.95,
+          "coverage_pct": 72.8,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 2,
+          "cues": 7,
+          "warnings": [
+            "partial_elevation_profile"
+          ]
+        }
+      },
+      "distance_delta_m": 0.0,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 1,
+        "map_note": "Identical horizontal geometry. Compare elevation models, segment classes and navigation cues below.",
+        "findings_headline": "Equal physical distance (0.00 m delta)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S4A",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 59.96,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 0.31,
+          "vertical_transitions": 0,
+          "cues": 2,
+          "warnings": []
+        },
+        "elevation_aware": {
+          "distance_m": 59.96,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 0.31,
+          "vertical_transitions": 0,
+          "cues": 2,
+          "warnings": []
+        }
+      },
+      "distance_delta_m": 0.0,
+      "ascent_delta_m": 0.0,
+      "ui": {
+        "charts": 1,
+        "map_note": "Identical horizontal geometry. Compare elevation models, segment classes and navigation cues below.",
+        "findings_headline": "Equal physical distance (0.00 m delta)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S4B",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 266.41,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 5.46,
+          "vertical_transitions": 0,
+          "cues": 4,
+          "warnings": []
+        },
+        "elevation_aware": {
+          "distance_m": 266.41,
+          "coverage_pct": 100.0,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 5.46,
+          "vertical_transitions": 0,
+          "cues": 4,
+          "warnings": []
+        }
+      },
+      "distance_delta_m": 0.0,
+      "ascent_delta_m": 0.0,
+      "ui": {
+        "charts": 1,
+        "map_note": "Identical horizontal geometry. Compare elevation models, segment classes and navigation cues below.",
+        "findings_headline": "Equal physical distance (0.00 m delta)",
+        "lift_markers": 0
+      }
+    },
+    {
+      "id": "S5",
+      "endpoint": "/api/route",
+      "arms": {
+        "route": {
+          "distance_m": 198.22,
+          "coverage_pct": 93.8,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 1,
+          "cues": 4,
+          "warnings": [
+            "partial_elevation_profile",
+            "unknown_connector_cost",
+            "step_free_data_limited"
+          ]
+        }
+      },
+      "distance_delta_m": null,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 1,
+        "map_note": null,
+        "findings_headline": null,
+        "lift_markers": 1
+      }
+    },
+    {
+      "id": "S6",
+      "endpoint": "/api/route",
+      "arms": {
+        "route": {
+          "distance_m": 2372.93,
+          "coverage_pct": 78.7,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "vertical_transitions": 2,
+          "cues": 6,
+          "warnings": [
+            "partial_elevation_profile",
+            "step_free_data_limited"
+          ]
+        }
+      },
+      "distance_delta_m": null,
+      "ascent_delta_m": null,
+      "ui": {
+        "charts": 1,
+        "map_note": null,
+        "findings_headline": null,
+        "lift_markers": 0
+      }
+    }
+  ],
+  "failure_handling": {
+    "mixed_headline": "Comparison metrics unavailable because Elevation-aware route failed (no_snap). The successful arm remains fully inspectable below.",
+    "error_title": "Invalid route request (HTTP 422, invalid_request)"
+  },
+  "rapid_switching": {
+    "order": [
+      "S3",
+      "S2B",
+      "S6",
+      "S4A"
+    ],
+    "posts_sent": 4,
+    "settled_on": "S4A"
+  },
+  "network": {
+    "requests": 207,
+    "hosts": {
+      "127.0.0.1:64264": 207
+    },
+    "unexpected_console": 0,
+    "expected_status_logs": 5
+  },
+  "regression": {
+    "m2_assertions": {
+      "pass": 35,
+      "fail": 0
+    },
+    "arms_evaluated": 14,
+    "invariants_passed": 140,
+    "invariants_failed": 0,
+    "m3_pinned_assertions_passed": 5,
+    "protected_reports_untouched": {
+      "data/m2-validation-results.json": true,
+      "docs/m2-validation-results.md": true,
+      "data/m3-validation-results.json": true,
+      "docs/m3-validation-results.md": true
+    }
+  },
+  "browser_checks": [
+    {
+      "id": 1,
+      "check": "Initial loading",
+      "observed": true,
+      "evidence": "First pill '◌ Initializing…', Run disabled until ready",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_foundation.py::test_background_startup_serves_the_loading_state_first": "passed",
+        "tests/test_m4_integration.py::test_startup_renders_initializing_then_ready": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 2,
+      "check": "Health ready",
+      "observed": true,
+      "evidence": "Ready after 6463 ms with both pinned graph versions listed",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_startup_renders_initializing_then_ready": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 3,
+      "check": "Eight scenarios",
+      "observed": true,
+      "evidence": "8 presets from /api/scenarios computed in the page and returned 200 over HTTP",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_execution_wiring_is_verbatim_guarded_and_ordered": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 4,
+      "check": "Same route in both arms",
+      "observed": true,
+      "evidence": "S1, S2A, S3, S4A, S4B: identical-geometry note, 0.00 m delta, both arms rendered",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_held_geometry_presets_show_both_arms_and_a_zero_delta": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 5,
+      "check": "Different routes",
+      "observed": true,
+      "evidence": "S2B: two charts, 1,021.34 m against 738.57 m",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s2b_renders_two_distinct_routes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 6,
+      "check": "Point elevator",
+      "observed": true,
+      "evidence": "S5: one lift marker from the API Point feature",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_s5_lift_is_a_point_at_west_14th_street": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 7,
+      "check": "Null profile height",
+      "observed": true,
+      "evidence": "S3 walking line has 110 null samples with spanGaps off; S6 likewise",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s3_and_s6_keep_the_tier4_gap_and_negative_terrain": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_tier4_span_stays_a_null_gap[S3]": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_tier4_span_stays_a_null_gap[S6]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 8,
+      "check": "Repeated distance",
+      "observed": true,
+      "evidence": "S5 chart keeps the lift's two samples at one distance, in API order",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 9,
+      "check": "Bounded estimate",
+      "observed": true,
+      "evidence": "No live preset carries range_m; covered by the Node synthetic test (band only, no midpoint)",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_elevation_and_summaries.py::test_bounded_estimates_draw_a_band_and_no_midpoint": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 10,
+      "check": "Negative elevation",
+      "observed": true,
+      "evidence": "S3 terrain −1.62 m at 971.18 m, y-axis minimum -6",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s3_and_s6_keep_the_tier4_gap_and_negative_terrain": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 11,
+      "check": "Null ascent/descent",
+      "observed": true,
+      "evidence": "6 partial-profile cards show Incomplete totals",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 12,
+      "check": "Null duration",
+      "observed": true,
+      "evidence": "Every summary card shows Unavailable for estimated_duration_s",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 13,
+      "check": "Comparison delta",
+      "observed": true,
+      "evidence": "S2B headline: Street route is 282.77 m shorter than Elevated route (−282.77 m)",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_s2b_renders_two_distinct_routes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 14,
+      "check": "One failed comparison arm",
+      "observed": true,
+      "evidence": "Live mixed-arm 200: baseline kept, no_snap arm inline, no delta",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_mixed_arm_and_failure_recovery_in_the_browser": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 15,
+      "check": "All navigation cues",
+      "observed": true,
+      "evidence": "All 14 rendered cue lists equal the API lists in order and text",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_cues.py::test_deferred_checks_match_the_contract_lock": "passed",
+        "tests/test_m4_cues.py::test_m4_c01_to_c05_close_on_api_and_rendered_ui": "passed",
+        "tests/test_m4_cues.py::test_rendered_cue_details_carry_each_disclosure": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S1]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S2A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S3]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4B]": "passed",
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 16,
+      "check": "Rapid scenario switching",
+      "observed": true,
+      "evidence": "S3 → S2B → S6 → S4A at 40 ms intervals settled on S4A, unchanged 3 s later",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_rapid_switching_settles_on_the_last_choice": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 17,
+      "check": "Offline dependencies",
+      "observed": true,
+      "evidence": "207 requests, all to the local server",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_offline_requests_and_clean_console": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": 18,
+      "check": "Browser console",
+      "observed": true,
+      "evidence": "No exceptions or console errors; only browser status logs for the expected 503 startup polls and the deliberate 422",
+      "status": "pass",
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_offline_requests_and_clean_console": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ],
+  "docker_checks": [
+    {
+      "id": 1,
+      "check": "Clean-checkout build and startup",
+      "evidence": "Built from `git archive` plus the build files: 48.67 MB context, 433 MB image",
+      "status": "pass"
+    },
+    {
+      "id": 2,
+      "check": "Container reaches ready state",
+      "evidence": "503 `not_ready`/`unchecked`, then 200 `ready`/`verified`, then Docker `healthy`",
+      "status": "pass"
+    },
+    {
+      "id": 3,
+      "check": "Both pinned graphs available",
+      "evidence": "high-line `88b520b2…` 6,737 / 15,885 and brooklyn-bridge `4628016f…` 15,920 / 35,447",
+      "status": "pass"
+    },
+    {
+      "id": 4,
+      "check": "Local terrain and structural assets loaded",
+      "evidence": "Both sites `elevation_status: available`; read-only root filesystem",
+      "status": "pass"
+    },
+    {
+      "id": 5,
+      "check": "UI opens from the exposed port",
+      "evidence": "`GET /` on `localhost:8000` returned 200",
+      "status": "pass"
+    },
+    {
+      "id": 6,
+      "check": "Route and compare requests succeed",
+      "evidence": "All four README `curl` lines returned 200; presets JSON-identical to in-process",
+      "status": "pass"
+    },
+    {
+      "id": 7,
+      "check": "All eight presets execute",
+      "evidence": "8 of 8 returned 200 over HTTP; headless Chrome saw only `localhost:8000` requests, all 200",
+      "status": "pass"
+    },
+    {
+      "id": 8,
+      "check": "Stop and restart work",
+      "evidence": "`stop`/`start` and `down`/`up --no-build` came back healthy, 8 of 8 presets 200",
+      "status": "pass"
+    },
+    {
+      "id": 9,
+      "check": "Runtime network independence",
+      "evidence": "`--network none` container: `lo` only, DNS fails, health 200, 8 of 8 presets and `GET /` 200",
+      "status": "pass"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "s1-high-line-held-geometry.png",
+      "width": 1440,
+      "height": 3594
+    },
+    {
+      "file": "s2b-high-line-vs-street.png",
+      "width": 1440,
+      "height": 4038
+    },
+    {
+      "file": "s3-brooklyn-bridge-tier4-gap.png",
+      "width": 1440,
+      "height": 3986
+    },
+    {
+      "file": "s5-elevator-and-disclosures.png",
+      "width": 1440,
+      "height": 3078
+    },
+    {
+      "file": "mixed-arm-failure-handling.png",
+      "width": 1440,
+      "height": 3180
+    }
+  ],
+  "integration_issues": [
+    {
+      "task": "M4-T01",
+      "issue": "Uvicorn finishes the lifespan hook before accepting connections, so the 503 loading state was never visible. The served app now loads on a background thread; tests keep synchronous loading."
+    },
+    {
+      "task": "M4-T02",
+      "issue": "The extracts are `.osm` XML and contain no water features, so the map context has no water layer."
+    },
+    {
+      "task": "M4-T02",
+      "issue": "S3 showed 'different paths of equal length' because per-segment edge groupings differ between models. Held geometry is now detected on the flat edge list."
+    },
+    {
+      "task": "M4-T03",
+      "issue": "The held-geometry tooltip could read an undefined arm; routes are keyed by the comparison's first and second arm."
+    },
+    {
+      "task": "M4-T04",
+      "issue": "Retry used to restart the health check for every failure. It now re-sends the same request, and re-checks health only for `graph_unavailable`."
+    },
+    {
+      "task": "M4-T04",
+      "issue": "Cue distances and summed segment extents are each rounded to 0.01 m, so the cue-to-segment lookup allows 0.05 m (S2B pass-under at 830.93 m against an extent starting at 830.94 m)."
+    },
+    {
+      "task": "M4-T04",
+      "issue": "Provenance tier counting used `|| 0`, which the chart guard forbids; it now initialises tiers explicitly."
+    },
+    {
+      "task": "M4-T05",
+      "issue": "The architecture names `docker-compose.yml`; the root filesystem is read-only with a tmpfs `/tmp`, which proves the service writes nothing. `uvloop` 0.24.0 is Linux-only and outside `constraints.txt`."
+    },
+    {
+      "task": "M4-T06",
+      "issue": "The first screenshots showed the 'Computing route…' box and empty dual-map panes still on screen: `.map-waiting` and `.map-dual` display rules beat the `hidden` attribute. A global `[hidden]` rule fixes it, and the browser audit now fails if any hidden element still renders. Docker was re-verified afterwards."
+    }
+  ],
+  "deviations": [
+    "The repository docs do not define M4-V01 to M4-V15, the §9.2 and §9.3 check lists or the M4 risk register. They follow the M4 brief. The register below lists the risks actually carried and observed, not a 13-item list.",
+    "S2A shows no endpoint-ambiguity warning: the API returns only `partial_elevation_profile` for it.",
+    "S4B has no underpass cue: the API returns start, turn and arrival only, so none is rendered.",
+    "No live preset returns a bounded estimate (`range_m`). Check 9 rests on the Node test of the real chart helpers.",
+    "Chrome logs a 'Failed to load resource' line for each expected 503 health poll during startup and for the deliberate 422; these are browser status logs, not page errors. Exceptions and console errors stay at zero."
+  ],
+  "exit_gates": [
+    {
+      "id": "M4-V01",
+      "requirement": "Startup readiness",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_foundation.py::test_readiness_contract_states",
+        "test_m4_foundation.py::test_background_startup_serves_the_loading_state_first",
+        "test_m4_foundation.py::test_background_startup_reports_unexpected_loader_errors",
+        "test_m4_integration.py::test_startup_renders_initializing_then_ready"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_foundation.py::test_readiness_contract_states": "passed",
+        "tests/test_m4_foundation.py::test_background_startup_serves_the_loading_state_first": "passed",
+        "tests/test_m4_foundation.py::test_background_startup_reports_unexpected_loader_errors": "passed",
+        "tests/test_m4_integration.py::test_startup_renders_initializing_then_ready": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V02",
+      "requirement": "Dynamic presets",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_map_and_scenarios.py::test_frontend_hardcodes_no_presets_or_tiles",
+        "test_m4_map_and_scenarios.py::test_execution_wiring_is_verbatim_guarded_and_ordered",
+        "test_m4_integration.py::test_eight_scenarios_api_and_ui",
+        "test_m4_integration.py::test_rapid_switching_settles_on_the_last_choice"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_map_and_scenarios.py::test_frontend_hardcodes_no_presets_or_tiles": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_execution_wiring_is_verbatim_guarded_and_ordered": "passed",
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed",
+        "tests/test_m4_integration.py::test_rapid_switching_settles_on_the_last_choice": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V03",
+      "requirement": "Geographic visualization",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_map_and_scenarios.py",
+        "test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_map_and_scenarios.py::test_map_context_is_reproducible_from_the_pinned_extract[high-line]": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_map_context_is_reproducible_from_the_pinned_extract[brooklyn-bridge]": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_structure_footprints_follow_the_audited_decks": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_frontend_hardcodes_no_presets_or_tiles": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_execution_wiring_is_verbatim_guarded_and_ordered": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_frontend_scripts_parse_in_node": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_every_preset_returns_arms_with_ordered_nyc_coordinates": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_s5_lift_is_a_point_at_west_14th_street": "passed",
+        "tests/test_m4_map_and_scenarios.py::test_s2b_arms_differ_and_held_geometry_arms_match": "passed",
+        "tests/test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V04",
+      "requirement": "Route comparisons",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_map_and_scenarios.py::test_s2b_arms_differ_and_held_geometry_arms_match",
+        "test_m4_elevation_and_summaries.py::test_held_geometry_detection_uses_the_full_edge_sequence",
+        "test_m4_elevation_and_summaries.py::test_comparison_findings_use_second_minus_first",
+        "test_m4_integration.py::test_held_geometry_presets_show_both_arms_and_a_zero_delta",
+        "test_m4_integration.py::test_s2b_renders_two_distinct_routes"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_map_and_scenarios.py::test_s2b_arms_differ_and_held_geometry_arms_match": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_held_geometry_detection_uses_the_full_edge_sequence": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_comparison_findings_use_second_minus_first": "passed",
+        "tests/test_m4_integration.py::test_held_geometry_presets_show_both_arms_and_a_zero_delta": "passed",
+        "tests/test_m4_integration.py::test_s2b_renders_two_distinct_routes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V05",
+      "requirement": "Elevation visualization",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_elevation_and_summaries.py::test_series_match_the_api_profile_exactly",
+        "test_m4_elevation_and_summaries.py::test_tier4_span_stays_a_null_gap",
+        "test_m4_elevation_and_summaries.py::test_point_lift_keeps_repeated_distance_and_unknown_landing",
+        "test_m4_elevation_and_summaries.py::test_negative_zero_and_isolated_points_survive",
+        "test_m4_elevation_and_summaries.py::test_bounded_estimates_draw_a_band_and_no_midpoint",
+        "test_m4_elevation_and_summaries.py::test_chart_engine_configuration_guards",
+        "test_m4_integration.py::test_s1_chart_holds_west_19th_deck_against_terrain",
+        "test_m4_integration.py::test_s3_and_s6_keep_the_tier4_gap_and_negative_terrain"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_elevation_and_summaries.py::test_series_match_the_api_profile_exactly": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_tier4_span_stays_a_null_gap[S3]": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_tier4_span_stays_a_null_gap[S6]": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_point_lift_keeps_repeated_distance_and_unknown_landing": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_negative_zero_and_isolated_points_survive": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_bounded_estimates_draw_a_band_and_no_midpoint": "passed",
+        "tests/test_m4_elevation_and_summaries.py::test_chart_engine_configuration_guards": "passed",
+        "tests/test_m4_integration.py::test_s1_chart_holds_west_19th_deck_against_terrain": "passed",
+        "tests/test_m4_integration.py::test_s3_and_s6_keep_the_tier4_gap_and_negative_terrain": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V06",
+      "requirement": "Segment visualization",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_elevation_and_summaries.py::test_segment_rows_and_legend_follow_backend_classes",
+        "test_m4_cues_and_errors.py::test_cue_click_lookup_prefers_the_cue_segment_class",
+        "test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_elevation_and_summaries.py::test_segment_rows_and_legend_follow_backend_classes": "passed",
+        "tests/test_m4_cues_and_errors.py::test_cue_click_lookup_prefers_the_cue_segment_class": "passed",
+        "tests/test_m4_integration.py::test_s5_point_lift_repeated_distance_and_linked_row": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V07",
+      "requirement": "Summary accuracy",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_elevation_and_summaries.py::test_summary_cards_follow_the_api",
+        "test_m4_integration.py::test_eight_scenarios_api_and_ui",
+        "test_m4_integration.py::test_s2b_renders_two_distinct_routes"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_elevation_and_summaries.py::test_summary_cards_follow_the_api": "passed",
+        "tests/test_m4_integration.py::test_eight_scenarios_api_and_ui": "passed",
+        "tests/test_m4_integration.py::test_s2b_renders_two_distinct_routes": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V08",
+      "requirement": "Navigation cue rendering",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_cues_and_errors.py::test_cue_rows_keep_backend_order_and_verbatim_text",
+        "test_m4_cues_and_errors.py::test_pinned_cue_disclosures",
+        "test_m4_cues.py::test_rendered_cue_details_carry_each_disclosure",
+        "test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_cues_and_errors.py::test_cue_rows_keep_backend_order_and_verbatim_text": "passed",
+        "tests/test_m4_cues_and_errors.py::test_pinned_cue_disclosures": "passed",
+        "tests/test_m4_cues.py::test_rendered_cue_details_carry_each_disclosure": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S1]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S2A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S3]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4B]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V09",
+      "requirement": "Provenance transparency",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_cues_and_errors.py::test_warning_badges_are_explicit_and_safe",
+        "test_m4_cues_and_errors.py::test_live_warning_codes_are_all_mapped",
+        "test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route",
+        "test_m4_cues_and_errors.py::test_graph_parity_reports_a_mismatch"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_cues_and_errors.py::test_warning_badges_are_explicit_and_safe": "passed",
+        "tests/test_m4_cues_and_errors.py::test_live_warning_codes_are_all_mapped": "passed",
+        "tests/test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route[S1]": "passed",
+        "tests/test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route[S2B]": "passed",
+        "tests/test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route[S3]": "passed",
+        "tests/test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route[S5]": "passed",
+        "tests/test_m4_cues_and_errors.py::test_provenance_summary_matches_the_route[S6]": "passed",
+        "tests/test_m4_cues_and_errors.py::test_graph_parity_reports_a_mismatch": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V10",
+      "requirement": "Failure handling",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_cues_and_errors.py::test_every_error_envelope_formats_cleanly",
+        "test_m4_cues_and_errors.py::test_payload_validator_accepts_live_responses_and_rejects_truncated_ones",
+        "test_m4_cues_and_errors.py::test_mixed_arm_comparison_keeps_the_working_arm",
+        "test_m4_integration.py::test_mixed_arm_and_failure_recovery_in_the_browser"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_cues_and_errors.py::test_every_error_envelope_formats_cleanly": "passed",
+        "tests/test_m4_cues_and_errors.py::test_payload_validator_accepts_live_responses_and_rejects_truncated_ones": "passed",
+        "tests/test_m4_cues_and_errors.py::test_mixed_arm_comparison_keeps_the_working_arm": "passed",
+        "tests/test_m4_integration.py::test_mixed_arm_and_failure_recovery_in_the_browser": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V11",
+      "requirement": "Offline runtime",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_foundation.py::test_page_assets_are_local_and_served",
+        "test_m4_foundation.py::test_vendor_files_match_their_pinned_hashes",
+        "test_m4_foundation.py::test_own_assets_reference_nothing_remote",
+        "test_m4_integration.py::test_offline_requests_and_clean_console",
+        "test_m4_integration.py::test_docker_evidence_matches_the_current_tree"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_foundation.py::test_page_assets_are_local_and_served": "passed",
+        "tests/test_m4_foundation.py::test_vendor_files_match_their_pinned_hashes": "passed",
+        "tests/test_m4_foundation.py::test_own_assets_reference_nothing_remote": "passed",
+        "tests/test_m4_integration.py::test_offline_requests_and_clean_console": "passed",
+        "tests/test_m4_integration.py::test_docker_evidence_matches_the_current_tree": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V12",
+      "requirement": "Docker deployment",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_docker.py",
+        "test_m4_integration.py::test_docker_evidence_matches_the_current_tree"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_docker.py::test_deployment_files_exist": "passed",
+        "tests/test_m4_docker.py::test_dockerfile_contract": "passed",
+        "tests/test_m4_docker.py::test_compose_contract": "passed",
+        "tests/test_m4_docker.py::test_dockerignore_keeps_every_runtime_file": "passed",
+        "tests/test_m4_docker.py::test_dockerignore_drops_scratch_and_dev_files": "passed",
+        "tests/test_m4_docker.py::test_constraints_match_the_pinned_dependencies": "passed",
+        "tests/test_m4_docker.py::test_build_files_are_lf_in_git": "passed",
+        "tests/test_m4_docker.py::test_readme_examples_match_the_presets": "passed",
+        "tests/test_m4_integration.py::test_docker_evidence_matches_the_current_tree": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V13",
+      "requirement": "Deferred cue checks",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_cues.py"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_cues.py::test_deferred_checks_match_the_contract_lock": "passed",
+        "tests/test_m4_cues.py::test_m4_c01_to_c05_close_on_api_and_rendered_ui": "passed",
+        "tests/test_m4_cues.py::test_rendered_cue_details_carry_each_disclosure": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S1]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S2A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S3]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4A]": "passed",
+        "tests/test_m4_cues.py::test_baseline_columns_render_only_start_turn_and_arrival[S4B]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V14",
+      "requirement": "Regression parity",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_scenarios.py::test_pinned_scenario_acceptance",
+        "test_scenarios.py::test_independent_graph_regressions",
+        "test_m3_acceptance.py",
+        "test_profiles.py::test_all_five_pinned_m3_assertions_pass",
+        "test_m4_integration.py::test_m2_and_m3_reports_are_untouched"
+      ],
+      "test_outcomes": {
+        "tests/test_scenarios.py::test_pinned_scenario_acceptance": "passed",
+        "tests/test_scenarios.py::test_independent_graph_regressions": "passed",
+        "tests/test_m3_acceptance.py::test_m3_provenance_lock": "passed",
+        "tests/test_m3_acceptance.py::test_m3_http_fixture_acceptance": "passed",
+        "tests/test_m3_acceptance.py::test_m4_handoff_document_freezes_the_contract": "passed",
+        "tests/test_profiles.py::test_all_five_pinned_m3_assertions_pass": "passed",
+        "tests/test_m4_integration.py::test_m2_and_m3_reports_are_untouched": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M4-V15",
+      "requirement": "M5 readiness",
+      "rating": "PASS",
+      "test_selectors": [
+        "test_m4_integration.py::test_handoff_and_report_contract",
+        "test_m4_integration.py::test_browser_checks_9_2"
+      ],
+      "test_outcomes": {
+        "tests/test_m4_integration.py::test_handoff_and_report_contract": "passed",
+        "tests/test_m4_integration.py::test_browser_checks_9_2": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Brooklyn Bridge main span 375157261 has no qualified walking-surface height (Tier 4); M3-V03 stays CONDITIONAL.",
+      "severity": "High",
+      "status": "Open, to M5",
+      "follow_up": "Acquire a NAVD88 promenade survey or a classified, datum-declared lidar profile."
+    },
+    {
+      "risk": "West 14th Street lift lower approach is a layer=-1 passage, so its height change is unknown.",
+      "severity": "Medium",
+      "status": "Open, to M5",
+      "follow_up": "Add a surveyed landing height or an indoor floor model."
+    },
+    {
+      "risk": "West 26th Street stairs carry an audited temporary reconstruction closure.",
+      "severity": "Medium",
+      "status": "Open, to M5",
+      "follow_up": "Recheck operator access before any demo and refresh the audit."
+    },
+    {
+      "risk": "Step-free results are static mapped connectivity, not live elevator or wheelchair status.",
+      "severity": "Medium",
+      "status": "Open, disclosed",
+      "follow_up": "Shown in every step-free cue and warning; a live feed would be needed to close it."
+    },
+    {
+      "risk": "West 19th Street terrain witness sits 0.0145 m above its 1.7 m floor.",
+      "severity": "Low",
+      "status": "Open, monitored",
+      "follow_up": "Keep the witness-independent kernel."
+    },
+    {
+      "risk": "A CDN, tile server or remote font could break offline use.",
+      "severity": "High",
+      "status": "Closed in M4",
+      "follow_up": "Vendored libraries and local map context; the audit and the no-network container see only local requests."
+    },
+    {
+      "risk": "Stale route views could sit beside a new error.",
+      "severity": "Medium",
+      "status": "Closed in M4",
+      "follow_up": "One clear hook runs before every request and on every failure; verified in the browser."
+    },
+    {
+      "risk": "A mixed-arm 200 could crash the page or invent a delta.",
+      "severity": "Medium",
+      "status": "Closed in M4",
+      "follow_up": "Validated payloads, per-arm failure states and a null-diff headline; verified live."
+    },
+    {
+      "risk": "Container startup could be reported healthy before the graphs load.",
+      "severity": "Medium",
+      "status": "Closed in M4",
+      "follow_up": "Healthcheck requires 200 from /api/health; observed 503 then 200 then healthy."
+    },
+    {
+      "risk": "Hidden UI elements could stay on screen through CSS display rules.",
+      "severity": "Low",
+      "status": "Closed in M4-T06",
+      "follow_up": "Global [hidden] rule plus an audit check over every preset."
+    }
+  ]
+}

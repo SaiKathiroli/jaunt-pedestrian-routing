@@ -1,3 +1,6 @@
+/* The hidden attribute always wins over a component's own display rule (M4-T06 screenshot finding). */
+[hidden] { display: none !important; }
+
 :root {
   --ink: #1f2933;
   --muted: #52606d;
