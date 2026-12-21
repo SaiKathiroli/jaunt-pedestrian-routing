@@ -87,7 +87,7 @@ a { color: var(--accent); }
   color: var(--bad);
 }
 .error-panel h2 { color: var(--bad); }
-.error-details { font-family: var(--mono); font-size: 0.85rem; white-space: pre-wrap; color: var(--ink); }
+
 
 .scenario-selector {
   margin: 1rem 1.5rem 0;
@@ -215,7 +215,33 @@ a { color: var(--accent); }
 .segment-table tr[tabindex] { cursor: pointer; }
 .segment-table tr.selected td { background: #dbeafe; }
 
-.cue-list { margin: 0; padding-left: 1.5rem; }
+.cue-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
+.cue-column h3 { margin: 0 0 0.2rem; font-size: 0.95rem; }
+.cue-list { margin: 0; padding: 0; list-style: none; }
+.cue { border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.5rem; cursor: pointer; }
+.cue-vertical { border-left-color: #7c3aed; }
+.cue-context { border-left-color: #0369a1; }
+.cue-neutral { border-left-color: var(--line); }
+.cue-disclosure { background: #fffbeb; }
+.cue-header { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; margin-bottom: 0.3rem; }
+.cue-step { font-weight: 700; min-width: 1.5rem; }
+.cue-type { font-weight: 700; }
+.cue-chip { border: 1px solid var(--line); border-radius: 999px; padding: 0 0.5rem; font-size: 0.8rem; }
+.cue-instruction { margin: 0; white-space: normal; overflow: visible; }
+.route-warnings { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 0.8rem; }
+.warning-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; }
+.warning-arm { font-weight: 700; padding-top: 0.2rem; }
+.warning-chip { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.4rem; max-width: 32rem; border: 1px solid var(--wait); border-radius: 6px;
+  background: var(--wait-wash); color: #713f12; padding: 0.25rem 0.5rem; font-size: 0.85rem; }
+.warning-text { flex-basis: 100%; font-size: 0.8rem; }
+.provenance-heading { margin: 1.2rem 0 0.5rem; font-size: 1rem; }
+.provenance-card { border: 1px solid var(--line); border-radius: 6px; padding: 0.7rem 0.9rem; margin-bottom: 0.8rem; }
+.provenance-card h4 { margin: 0 0 0.4rem; }
+.table-scroller { overflow-x: auto; }
+.source-list { margin: 0.6rem 0; }
+.error-recovery { font-weight: 600; }
+.error-details { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; color: var(--ink); font-size: 0.9rem; }
+.error-details dd { margin: 0; }
 
 .diagnostics-panel { margin: 0 1.5rem 1rem; }
 .diagnostics-summary { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1rem; }

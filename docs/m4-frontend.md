@@ -204,7 +204,7 @@ Each card ends with a model strip: elevation model, classes, datum, whether an e
 - **Headline:** for example "Street route is 282.77 m shorter than Elevated route (−282.77 m)", or "Equal physical distance (0.00 m delta)" when the distances match.
 - **Delta chips:** distance, ascent ("Unavailable (incomplete elevation profile)" when null), max elevation, snap layers and graph version.
 - **Lists:** each arm's access connectors and the backend `key_differences`.
-- **Failed arm:** the findings say "Comparison diff unavailable because one arm did not return a route".
+- **Failed arm:** the findings name the arm that failed and its code (M4-T04 wording, see below).
 
 **Verification.** `tests/test_m4_elevation_and_summaries.py` has 13 tests. They run `jaunt-core.js` under Node through `tests/js/core_harness.js`, against live API responses and synthetic cases, and cover:
 
@@ -232,3 +232,127 @@ These checks still need a person at the page:
 1. **S1 hover:** at 674.37 m the tooltip shows 11.309 m against 1.715 m.
 2. **S5 linking:** selecting the elevator and Chelsea Market rows highlights the map and chart.
 3. **Rapid switching:** S2B, S5, S3, S1 in quick succession produces no "Canvas is already in use" error.
+
+## Cues, provenance and failure handling (M4-T04)
+
+The new pure helpers live in `jaunt-core.js`, so the Node tests run the same code as the page. Three page modules use them: `cues.js`, `provenance.js` and `errors.js`.
+
+**Cues.** `buildCueRows(route)` keeps the backend order and `cue_index`, and copies `instruction` exactly. The text is rendered with `textContent`, and the stylesheet has no `line-clamp` or `text-overflow`, so it is never cut short.
+
+- **Each row shows:** step number, a cue-type badge with a symbol and label (so it does not rely on colour), a class chip from `segmentStyle`, distance from start, and a height chip.
+- **Height chip:** `formatCueElevationChange` gives a signed value such as "+8.2 m" or "−1.6 m" when the value is known. When it is null, a vertical cue shows "Height change: Unknown" and every other cue has no chip.
+- **Disclosures:** a cue whose text carries a closure, unknown-height, unavailable-heights or static-availability note gets a pale callout background. Its text is unchanged.
+- **Data attributes:** each `<li>` carries `data-cue-index`, `data-cue-type`, `data-segment-class` and `data-distance-m`. Each arm's list carries `data-arm-key` and `data-vertical-entry-action`.
+- **Vertical entry action:** `deriveVerticalEntryAction(cues)` returns the `segment_class` of the first `vertical_entry`. This is the Gap G1 derivation for M4-C05: "elevator" on S5. No API field is added.
+- **Columns:** a comparison shows one column per arm, labelled as in the summaries. The baseline column is subtitled "Standard 2D cues (start / turn / arrival only)". A failed arm shows "No navigation cues — arm failed (code)" with its message and details.
+- **Clicking a cue:** it selects a segment through `Jaunt.selectSegment`. `cueSegmentIndex` first looks for a segment of the cue's class whose extent contains the cue distance, then falls back to the nearest profile sample. This way a connector or lift cue selects the connector, not the approach edge that ends at the same distance. The class match allows 0.05 m, because cue distances and summed segment extents are each rounded to 0.01 m: the S2B pass-under at 830.93 m sits on an extent that starts at 830.94 m.
+
+**Warnings.** `WARNING_MAP` and `warningBadges` give each code a symbol, a title and a plain explanation. They appear as chips above the summary cards and in each arm's provenance card. Live presets emit only the first, second and fourth codes.
+
+| Code | Title |
+| --- | --- |
+| `partial_elevation_profile` | Partial elevation profile |
+| `unknown_connector_cost` | Unknown connector elevation/cost. Its wording describes data uncertainty only, never a closed or illegal connector. |
+| `auto_level_ambiguity` | Endpoint level ambiguity |
+| `step_free_data_limited` | Step-free data limited. It says that mapped lifts and ramps do not confirm live operation or compliance. |
+| Any other code | Route notice (`<code>`), so no code is dropped silently |
+
+**Provenance.** The Diagnostics section keeps the site health table and adds "Active route provenance and snapping diagnostics" below it. `provenanceSummary(route, health)` gives:
+
+- the labelled elevation and classification models and the datum ("Unknown" when null);
+- the graph version, with a parity note against `/api/health`: matches, differs, or not reported;
+- `ignored_fields` and the warnings;
+- profile sample counts and shares by `confidence`;
+- the unique `source_ref` values, in a collapsible list.
+
+`snapRows` fills the snapping table: requested level, `snapped_latlon` labelled `[lat, lon]`, distance, edge, surface, layer, nearest ground and elevated distances, and ambiguity. A permanent note says the heights are modelled from the cited sources, and that connectors come from the static offline extracts, not live status.
+
+**Failures.** `formatErrorEnvelope(status, body, transport)` turns either a whole envelope or one arm's error into a single model: code, status, title, message, detail lines, recovery text and retry kind.
+
+| Source | Code | Details shown |
+| --- | --- | --- |
+| 422 | `invalid_request` | Fields and each field's error |
+| 404 | `outside_coverage` | Requested site, the reason, and that endpoints never snap across sites |
+| 404, or a failed arm | `no_snap` | Unsnapped endpoints, level hints, final radius, and any endpoint that did snap |
+| 404, or a failed arm | `no_path` | The reason, plus origin and destination surface, layer, distance and edge |
+| 503 | `graph_unavailable` | Manifest status, loaded sites and the error class. Retry re-checks health. |
+| 404, 405 | `not_found`, `method_not_allowed` | Status and message |
+| 500 | `internal_error` | Message only. The details are not assumed and not shown. |
+| Client side | `network_error`, `timeout`, `invalid_response` | The cause. These codes exist only in the UI, not in the API. |
+
+`app.js` now sends every request through `Jaunt.runRequest(endpoint, body, meta)`. A preset is `runRequest(scenario.endpoint, scenario.request, scenario)`, so its request is still sent exactly as given. The same path, with its abort, token, validation and render steps, can also run live mixed-arm and error requests from DevTools or headless Chrome, so no test presets are needed in the UI.
+
+- **Clearing views:** before each run and on every failure, the `onClear` hook (`Jaunt.clearScenarioViews`) clears the map layers, destroys the charts, and empties the legend, tables, summaries, findings, cues, warnings and provenance. The site health table and the selector stay.
+- **Validating a 200:** `validateScenarioPayload` checks the response before anything renders: `routes` with two well-formed arms and a `diff` key for a comparison, the route fields for a single route. A truncated body becomes `invalid_response` instead of throwing a `TypeError`.
+- **Error panel:** it shows the title with status and code, the message, the recovery text and a list of details. Its Retry re-runs the same request, or re-checks health for `graph_unavailable`. Choosing any preset hides the panel and runs that preset.
+- **Mixed-arm 200:** it is never treated as a failure. The working arm renders everywhere. The failed arm shows its state in each panel:
+  - map: "Arm unavailable";
+  - chart: "Profile unavailable";
+  - segments: "No segments — arm failed";
+  - summary card: its code, message and details;
+  - cues and provenance: an inline failed-arm message.
+
+  With `diff: null`, the findings say "Comparison metrics unavailable because Elevation-aware route failed (no_snap). The successful arm remains fully inspectable below." No delta is invented.
+- **Both arms failed (200):** both arms show their failure blocks, and the panel shows "Both comparison arms failed" with Retry. No live input produces this case, so it is tested with a synthetic payload only.
+
+**Verification.** `tests/test_m4_cues_and_errors.py` has 18 tests, run under Node against live `TestClient` responses. They cover:
+
+- **Cue parity (all 14 arms):** count, order, exact text, distances, baseline limited to start, turn and arrival, and the height labels.
+- **Pinned disclosures:**
+  - S2B West 26th closure and unknown height;
+  - S5 elevator, with no "stairs";
+  - S3 midspan heights unavailable, and the DUMBO stairs at −1.6 m;
+  - S6 Tillary ramp at −5.4 m;
+  - S2A West 23rd at +8.2 m;
+  - no "28th" and no "open now" anywhere.
+- **M4-C01 to M4-C05:**
+  - S2A entry at +8.2 m before arrival;
+  - S2B entry at West 18th before the exit at West 26th;
+  - S3 exit by the DUMBO stairs;
+  - S5 entry, with the derived action "elevator".
+- **Cue click:** the S5 lift cue selects the elevator Point.
+- **Warnings:** all codes plus an unknown one, with no "closed", "illegal" or "out of service".
+- **Provenance:** S1, S2B, S3, S5 and S6 models, datum, graph parity (and a mismatch case), confidence counts and sources, and the order of the snap rows.
+- **Live error envelopes:**
+  - 422 for an extra field and for malformed JSON;
+  - 404 for `outside_coverage`, `no_snap`, `no_path` and an unknown path;
+  - 405;
+  - 503 from an unloaded app;
+  - 500 from a forced failure;
+  - plus synthetic network, timeout and garbage bodies.
+
+  The 503 details hold no path, and the 500 model has no details.
+- **Validator:** accepts every live response and rejects truncated or malformed ones.
+- **Mixed arm:** the live mixed-arm comparison, plus a synthetic case where both arms fail.
+- **Static guards:** script order and serving, no `innerHTML` and no hardcoded cue text or URLs in any static script, `runRequest` and the clear hook wired, and no clamping in the stylesheet.
+
+Two existing guards changed with this task:
+
+- The M4-T02 wiring test now asserts `runRequest(scenario.endpoint, scenario.request, scenario)` and `body: JSON.stringify(body)`, since the fetch moved into `runRequest`.
+- `provenanceSummary` counts tiers without `|| 0`, so the M4-T03 guard still holds.
+
+Headless Chrome, driven over the DevTools protocol against a live server:
+
+- **Presets (S1, S2A, S2B, S3, S5, S6):** cue lists match the API counts and order.
+  - S2B shows its West 18th entry (+8.7 m) and the full West 26th closure text with "Height change: Unknown".
+  - S5 carries `data-vertical-entry-action="elevator"` and "Height change: Unknown".
+  - S3 shows −1.6 m and S6 shows −5.4 m.
+  - Warning chips and provenance cards render, and the site table keeps its 2 rows.
+- **Cue click:** clicking the S5 lift cue selected the elevator row.
+- **Mixed-arm `runRequest`:** the baseline kept its cues, chart and provenance. The failed arm showed "No navigation cues — arm failed (no_snap)", and the findings gave the metrics-unavailable headline.
+- **422 and 404 `runRequest` after S2B:** charts, segment rows and provenance cleared, and the structured panel listed the field errors (`mode`, `bogus`) and the coverage reason with "Retry request".
+- **Recovery:** choosing S1 afterwards recovered cleanly.
+
+There were no JS exceptions or console errors from the page. The only browser log lines are Chrome's own "Failed to load resource" entries for the deliberate 422 and 404 responses.
+
+**Where this differs from the brief:**
+
+- The 503 Retry re-checks health rather than re-sending the route request.
+- The brief's "0 console errors" holds for page script. Network status logs for deliberate failures are browser output.
+
+These checks still need a person at the page:
+
+1. **S2B cues:** West 18th entry before West 26th exit, with the closure text in full.
+2. **S5 warnings:** three warning chips and the elevator cue with "Height change: Unknown".
+3. **S1 and S3 contrast:** baseline cues are start, turn and arrival only. Diagnostics shows the site table and the route provenance together.
+4. **Recovery:** load S2B, stop uvicorn, then choose S1. The old views clear, and a connection error with "Retry request" appears. Restart uvicorn and press Retry, and it recovers.

@@ -61,7 +61,7 @@
     var box = el("div", "segment-table-wrap");
     box.appendChild(el("h3", null, title));
     if (!route) {
-      box.appendChild(el("p", "placeholder", "Arm failed (" + (error && error.code ? error.code : "error") + ")."));
+      box.appendChild(el("p", "placeholder", "No segments — arm failed (" + (error && error.code ? error.code : "error") + ")."));
       $("segment-lists").appendChild(box);
       return;
     }
@@ -158,6 +158,7 @@
   document.addEventListener("keydown", function (event) { if (event.key === "Escape") { clearSegmentSelection(); } });
   Jaunt.hooks.onRunStart.push(clear);
   Jaunt.hooks.onRunFailed.push(clear);
+  Jaunt.hooks.onClear.push(clear);
   Jaunt.hooks.onScenarioResult.push(render);
   Jaunt.selectSegment = selectSegment;
   Jaunt.clearSegmentSelection = clearSegmentSelection;

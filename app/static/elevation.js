@@ -287,6 +287,7 @@
     $("profile-gaps").hidden = false;
   });
   Jaunt.hooks.onRunFailed.push(function () { destroyAll(); });
+  Jaunt.hooks.onClear.push(destroyAll);
   Jaunt.hooks.onScenarioResult.push(function (scenario, payload) {
     destroyAll();
     $("profile-gaps").hidden = true;

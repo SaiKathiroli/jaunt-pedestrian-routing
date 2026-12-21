@@ -102,7 +102,9 @@ def test_execution_wiring_is_verbatim_guarded_and_ordered():
     app_js = (STATIC_DIR / "app.js").read_text(encoding="utf-8")
     map_js = (STATIC_DIR / "map.js").read_text(encoding="utf-8")
     html = (STATIC_DIR / "index.html").read_text(encoding="utf-8")
-    assert "JSON.stringify(scenario.request)" in app_js and "fetchJson(scenario.endpoint" in app_js
+    # M4-T04 routes presets through runRequest: the preset request is still sent verbatim to the preset endpoint.
+    assert "runRequest(scenario.endpoint, scenario.request, scenario)" in app_js
+    assert "fetchJson(endpoint" in app_js and "body: JSON.stringify(body)" in app_js
     assert "activeController.abort()" in app_js and "token !== appState.activeRequestToken" in app_js
     assert html.index("leaflet.js") < html.index("/static/app.js") < html.index("/static/map.js")
     assert "scenario=" in app_js and "s.id === wanted" in app_js

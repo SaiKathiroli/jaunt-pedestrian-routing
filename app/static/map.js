@@ -268,7 +268,7 @@
     $("badge-single").textContent = armBadge("Route", route);
     var bounds = drawArm("single", "route", "Route", route, scenario.request, "normal");
     snapBounds(route).forEach(function (p) { bounds.extend(p); });
-    showContext("single", scenario.site, bounds);
+    showContext("single", route.site || scenario.site, bounds);
     requestAnimationFrame(function () { fitAll(["single"], bounds); });
     return map;
   }
@@ -289,7 +289,7 @@
           snapBounds(arm[0].route).forEach(function (p) { bounds.extend(p); });
         }
       });
-      showContext("single", scenario.site, bounds);
+      showContext("single", payload.site || scenario.site, bounds);
       requestAnimationFrame(function () { fitAll(["single"], bounds); });
     } else {
       showLayout("dual");
@@ -306,7 +306,7 @@
           box.hidden = false;
         }
       });
-      ["arm-1", "arm-2"].forEach(function (key) { showContext(key, scenario.site, bounds); });
+      ["arm-1", "arm-2"].forEach(function (key) { showContext(key, payload.site || scenario.site, bounds); });
       requestAnimationFrame(function () { syncing = true; fitAll(["arm-1", "arm-2"], bounds); syncing = false; });
     }
     if (identical) {
@@ -381,6 +381,7 @@
     $("map-waiting").textContent = scenario.id + " returned no route" + (error && error.code ? " (" + error.code + ")" : "") + ".";
   }
 
+  Jaunt.hooks.onClear.push(clearAll);
   Jaunt.hooks.onRunStart.push(onRunStart);
   Jaunt.hooks.onRunFailed.push(onRunFailed);
   Jaunt.hooks.onScenarioResult.push(render);

@@ -224,8 +224,11 @@
     var first = payload.routes[names.firstKey], second = payload.routes[names.secondKey];
     if (!payload.diff) {
       var failed = [names.firstKey, names.secondKey].filter(function (k) { return payload.routes[k] && payload.routes[k].error; });
+      var label = function (k) { return (k === names.firstKey ? names.first : names.second) + " failed (" + payload.routes[k].error.code + ")"; };
       return { available: false, names: names,
-        headline: "Comparison diff unavailable because one arm did not return a route",
+        headline: failed.length === 2 ? "Comparison metrics unavailable because both arms failed: " + label(failed[0]) + ", " + label(failed[1]) + "."
+          : failed.length === 1 ? "Comparison metrics unavailable because " + label(failed[0]) + ". The successful arm remains fully inspectable below."
+          : "Comparison metrics unavailable.",
         failed: failed.map(function (k) { return { arm: k, code: payload.routes[k].error.code }; }) };
     }
     var diff = payload.diff;
@@ -316,12 +319,255 @@
     };
   }
 
+
+  // ---------------------------------------------------------------- navigation cues
+
+  var CUE_META = {
+    "start": { label: "Start", symbol: "●", tone: "neutral" },
+    "turn": { label: "Turn", symbol: "↱", tone: "neutral" },
+    "arrival": { label: "Arrival", symbol: "◎", tone: "neutral" },
+    "vertical_entry": { label: "Vertical entry", symbol: "↑", tone: "vertical" },
+    "vertical_exit": { label: "Vertical exit", symbol: "↓", tone: "vertical" },
+    "vertical_transfer": { label: "Vertical transfer", symbol: "↕", tone: "vertical" },
+    "pass_under": { label: "Pass under", symbol: "⤓", tone: "context" },
+    "sustained_grade": { label: "Sustained grade", symbol: "↗", tone: "context" }
+  };
+  var VERTICAL_CUES = { vertical_entry: true, vertical_exit: true, vertical_transfer: true };
+  var DISCLOSURE = /closure|closed|reconstruction|unknown|not available|does not establish|not a check|availability/i;
+
+  function cueMeta(cue) {
+    return CUE_META[cue.cue_type] || { label: "Cue (" + cue.cue_type + ")", symbol: "•", tone: "neutral" };
+  }
+
+  function formatCueElevationChange(cue) {
+    if (isNum(cue.elevation_change_m)) { return "Height change: " + signed(cue.elevation_change_m, 1) + " m"; }
+    return VERTICAL_CUES[cue.cue_type] ? "Height change: Unknown" : null;
+  }
+
+  function deriveVerticalEntryAction(cues) {
+    var first = (cues || []).filter(function (cue) { return cue.cue_type === "vertical_entry"; })[0];
+    return first ? first.segment_class : null;
+  }
+
+  function buildCueRows(route) {
+    var model = route.summary.classification_model;
+    return (route.navigation_cues || []).map(function (cue) {
+      var meta = cueMeta(cue);
+      return {
+        cue_index: cue.cue_index, step: cue.cue_index + 1, cue_type: cue.cue_type, label: meta.label, symbol: meta.symbol,
+        tone: meta.tone, segment_class: cue.segment_class,
+        segment_label: cue.segment_class ? segmentStyle(cue.segment_class, model).label : "No segment",
+        distance_m: cue.distance_from_start_m,
+        distance_text: cue.distance_from_start_m === 0 ? "At route start" : meters(cue.distance_from_start_m, 1) + " from route start",
+        elevation_text: formatCueElevationChange(cue), elevation_change_m: cue.elevation_change_m,
+        instruction: cue.instruction, hasDisclosure: DISCLOSURE.test(cue.instruction)
+      };
+    });
+  }
+
+  function cueSegmentIndex(route, cue) {
+    var extents = segmentExtents(route), best = null;
+    var d = cue.distance_from_start_m;
+    route.segments.forEach(function (segment) {
+      var extent = extents[segment.segment_index];
+      if (segment.segment_class === cue.segment_class && extent.start - 0.05 <= d && d <= extent.end + 0.05) {
+        var score = Math.abs(extent.start - d);
+        if (!best || score < best.score) { best = { score: score, index: segment.segment_index }; }
+      }
+    });
+    if (best) { return best.index; }
+    var sample = nearestSample(route.elevation_profile, d, Infinity);
+    return sample && sample.segment_index !== null && sample.segment_index !== undefined ? sample.segment_index : null;
+  }
+
+  // ---------------------------------------------------------------- warnings and provenance
+
+  var WARNING_MAP = {
+    partial_elevation_profile: { title: "Partial elevation profile", symbol: "◐",
+      text: "Some spans lack qualified walking-surface heights. Unknown intervals are left uninterpolated, so total ascent and descent are incomplete." },
+    unknown_connector_cost: { title: "Unknown connector elevation/cost", symbol: "?",
+      text: "The height change or effort of a traversed connector cannot be estimated from the available data." },
+    auto_level_ambiguity: { title: "Endpoint level ambiguity", symbol: "≋",
+      text: "An auto-level origin or destination lies near both ground and elevated surfaces." },
+    step_free_data_limited: { title: "Step-free data limited", symbol: "♿",
+      text: "Mapped lifts and ramps are static connectivity. They do not confirm live elevator operation, temporary closures or wheelchair compliance." }
+  };
+
+  function warningBadges(warnings) {
+    return (warnings || []).map(function (code) {
+      var known = WARNING_MAP[code];
+      return known ? { code: code, title: known.title, symbol: known.symbol, text: known.text, known: true }
+        : { code: code, title: "Route notice (" + code + ")", symbol: "•", text: "The backend reported a notice this interface does not describe.", known: false };
+    });
+  }
+
+  var MODEL_LABELS = {
+    structural_fusion_v1: "Structural walking-surface model (structural_fusion_v1)",
+    terrain_dtm_v1: "Bare-earth terrain model (terrain_dtm_v1)",
+    semantic: "Seven-class semantic model (semantic)",
+    osm_raw: "Raw OSM highway tags (osm_raw)"
+  };
+  var CONFIDENCE_ORDER = ["terrain", "structural_anchor", "osm_ele", "connector_inferred", "bounded_estimate", "unknown"];
+
+  function provenanceSummary(route, health) {
+    var s = route.summary;
+    var samples = route.elevation_profile || [];
+    var counts = {};
+    CONFIDENCE_ORDER.forEach(function (key) { counts[key] = 0; });
+    var sources = [];
+    samples.forEach(function (sample) {
+      if (!(sample.confidence in counts)) { counts[sample.confidence] = 0; }
+      counts[sample.confidence] += 1;
+      if (sample.source_ref && sources.indexOf(sample.source_ref) < 0) { sources.push(sample.source_ref); }
+    });
+    var loaded = health && health.sites && health.sites[route.site] ? health.sites[route.site].graph_version : null;
+    return {
+      site: route.site, mode: route.mode,
+      elevation_model: MODEL_LABELS[s.elevation_model] || s.elevation_model,
+      classification_model: MODEL_LABELS[s.classification_model] || s.classification_model,
+      elevation_datum: s.elevation_datum || "Unknown",
+      graph_version: route.graph_version,
+      graph_parity: loaded === null ? "Loaded site graph not reported" : loaded === route.graph_version ? "Matches loaded site graph" : "Differs from loaded site graph",
+      ignored_fields: route.ignored_fields || [],
+      sample_count: samples.length,
+      confidence: Object.keys(counts).filter(function (k) { return counts[k] > 0; }).map(function (key) {
+        return { confidence: key, count: counts[key], pct: samples.length ? (counts[key] / samples.length) * 100 : 0 };
+      }),
+      sources: sources
+    };
+  }
+
+  function snapRows(route) {
+    var snaps = route.snapping_diagnostics || {};
+    return ["origin", "destination"].map(function (endpoint) {
+      var snap = snaps[endpoint];
+      if (!snap) { return { endpoint: endpoint, missing: true }; }
+      return {
+        endpoint: endpoint, missing: false, requested_level: snap.requested_level,
+        snapped_latlon: "[" + snap.snapped_latlon[0] + ", " + snap.snapped_latlon[1] + "] (lat, lon)",
+        snap_distance: meters(snap.snap_distance_m), selected_edge_id: snap.selected_edge_id, surface_kind: snap.surface_kind,
+        effective_layer: snap.effective_layer === null || snap.effective_layer === undefined ? "Unknown" : String(snap.effective_layer),
+        nearest_ground: meters(snap.nearest_ground_m) || "none", nearest_elevated: meters(snap.nearest_elevated_m) || "none",
+        ambiguity: snap.vertical_ambiguity_detected ? "yes" : "no"
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------- errors
+
+  var ERROR_TITLES = {
+    invalid_request: ["Invalid route request", "Fix the inputs or choose a preset."],
+    outside_coverage: ["Outside the supported study areas", "Choose a preset inside the High Line or Brooklyn Bridge area."],
+    no_snap: ["An endpoint could not snap to the network", "Choose another preset or retry."],
+    no_path: ["No valid pedestrian path found", "Choose another preset or retry."],
+    graph_unavailable: ["Routing service unavailable", "Retry once the graphs have loaded."],
+    not_found: ["Endpoint not available", "Choose a preset from the list."],
+    method_not_allowed: ["Endpoint not available", "Choose a preset from the list."],
+    internal_error: ["Internal server error", "Retry the request."],
+    network_error: ["Backend connection error", "Check that the local server is running, then retry."],
+    timeout: ["Request timed out", "Retry the request."],
+    invalid_response: ["Unexpected backend response", "Retry the request."]
+  };
+
+  function snapSummary(label, snap) {
+    if (!snap) { return [label, "not snapped"]; }
+    return [label, snap.surface_kind + ", layer " + (snap.effective_layer === null ? "unknown" : snap.effective_layer) +
+      ", " + meters(snap.snap_distance_m) + " from the request, edge " + snap.selected_edge_id];
+  }
+
+  function formatErrorEnvelope(status, body, transport) {
+    var error = null, code;
+    if (transport) {
+      code = transport === "timeout" ? "timeout" : "network_error";
+    } else if (body && body.error && typeof body.error === "object") {
+      error = body.error;
+    } else if (body && typeof body.code === "string") {
+      error = body;
+    }
+    if (!transport) { code = error && error.code ? error.code : "invalid_response"; }
+    var details = (error && error.details && typeof error.details === "object") ? error.details : {};
+    var lines = [];
+    if (code === "invalid_request") {
+      if (details.fields && details.fields.length) { lines.push(["Fields", details.fields.join(", ")]); }
+      (details.errors || []).forEach(function (e) { lines.push([e.field, e.message]); });
+      if (details.reason) { lines.push(["Reason", details.reason]); }
+    } else if (code === "outside_coverage") {
+      lines.push(["Requested site", details.requested_site || "none (chosen from the endpoints)"]);
+      if (details.reason) { lines.push(["Reason", details.reason]); }
+      lines.push(["Note", "Endpoints are never snapped across sites."]);
+    } else if (code === "no_snap") {
+      lines.push(["Unsnapped endpoints", (details.unsnapped_endpoints || []).join(", ") || "—"]);
+      lines.push(["Requested levels", (details.unsnapped_level_hints || []).join(", ") || "—"]);
+      if (isNum(details.snap_final_radius_m)) { lines.push(["Final search radius", meters(details.snap_final_radius_m)]); }
+      var snaps = details.snapping_diagnostics || {};
+      ["origin", "destination"].forEach(function (k) { if (snaps[k]) { lines.push(snapSummary("Snapped " + k, snaps[k])); } });
+    } else if (code === "no_path") {
+      if (details.reason) { lines.push(["Reason", details.reason]); }
+      var both = details.snapping_diagnostics || {};
+      lines.push(snapSummary("Origin", both.origin));
+      lines.push(snapSummary("Destination", both.destination));
+    } else if (code === "graph_unavailable") {
+      lines.push(["Manifest status", details.manifest_status || "unknown"]);
+      lines.push(["Loaded sites", (details.loaded_sites || []).join(", ") || "none"]);
+      if (details.reason) { lines.push(["Reason", details.reason]); }
+    } else if (code === "network_error") {
+      lines.push(["Cause", "No response from the local backend."]);
+    } else if (code === "timeout") {
+      lines.push(["Cause", "The backend did not answer in time."]);
+    } else if (code === "invalid_response") {
+      lines.push(["Cause", "The response was not the expected JSON structure."]);
+    } else if (code !== "internal_error") {
+      Object.keys(details).forEach(function (key) {
+        var value = details[key];
+        lines.push([key, typeof value === "object" ? JSON.stringify(value) : String(value)]);
+      });
+    }
+    var titles = ERROR_TITLES[code] || ["Request failed (" + code + ")", "Retry the request."];
+    return {
+      code: code, status: status || null, title: titles[0], recovery: titles[1],
+      message: error && error.message ? error.message : titles[0], details: lines,
+      retry: code === "graph_unavailable" ? "health" : "request"
+    };
+  }
+
+  function routeShapeProblem(route) {
+    if (!route || typeof route !== "object") { return "route is missing"; }
+    var needed = ["summary", "geometry", "elevation_profile", "segments", "navigation_cues", "warnings", "snapping_diagnostics"];
+    for (var i = 0; i < needed.length; i += 1) { if (!(needed[i] in route)) { return "route has no " + needed[i]; } }
+    if (!route.geometry || !Array.isArray(route.geometry.features)) { return "route geometry has no features"; }
+    var arrays = ["elevation_profile", "segments", "navigation_cues", "warnings"];
+    for (var j = 0; j < arrays.length; j += 1) { if (!Array.isArray(route[arrays[j]])) { return arrays[j] + " is not a list"; } }
+    return null;
+  }
+
+  function validateScenarioPayload(endpoint, payload) {
+    if (!payload || typeof payload !== "object") { return "response body is not an object"; }
+    if (endpoint === "/api/compare") {
+      if (!payload.routes || typeof payload.routes !== "object") { return "comparison has no routes"; }
+      var keys = Object.keys(payload.routes);
+      if (keys.length !== 2) { return "comparison does not have two arms"; }
+      for (var i = 0; i < keys.length; i += 1) {
+        var arm = payload.routes[keys[i]];
+        if (!arm || typeof arm !== "object" || !("route" in arm) || !("error" in arm)) { return "arm " + keys[i] + " is malformed"; }
+        if (arm.route === null && (!arm.error || typeof arm.error.code !== "string")) { return "arm " + keys[i] + " has neither route nor error"; }
+        if (arm.route !== null) { var problem = routeShapeProblem(arm.route); if (problem) { return keys[i] + ": " + problem; } }
+      }
+      if (!("diff" in payload)) { return "comparison has no diff"; }
+      return null;
+    }
+    return routeShapeProblem(payload);
+  }
+
   return {
     MINUS: MINUS, SEMANTIC: SEMANTIC, isNum: isNum, segmentStyle: segmentStyle,
     profileSeries: profileSeries, hasKnown: hasKnown, unknownIntervals: unknownIntervals, isBounded: isBounded,
     boundedBands: boundedBands, zeroRuns: zeroRuns, isolatedPoints: isolatedPoints, valueRange: valueRange,
     nearestSample: nearestSample, flatEdges: flatEdges, identicalGeometry: identicalGeometry, armNames: armNames,
     signed: signed, meters: meters, coverage: coverage, summaryRows: summaryRows, modelStrip: modelStrip,
-    diffFindings: diffFindings, segmentRows: segmentRows, segmentExtents: segmentExtents, legendEntries: legendEntries
+    diffFindings: diffFindings, segmentRows: segmentRows, segmentExtents: segmentExtents, legendEntries: legendEntries,
+    CUE_META: CUE_META, cueMeta: cueMeta, formatCueElevationChange: formatCueElevationChange,
+    deriveVerticalEntryAction: deriveVerticalEntryAction, buildCueRows: buildCueRows, cueSegmentIndex: cueSegmentIndex,
+    WARNING_MAP: WARNING_MAP, warningBadges: warningBadges, provenanceSummary: provenanceSummary, snapRows: snapRows,
+    formatErrorEnvelope: formatErrorEnvelope, validateScenarioPayload: validateScenarioPayload
   };
 });

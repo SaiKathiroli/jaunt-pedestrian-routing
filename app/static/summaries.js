@@ -29,6 +29,11 @@
     if (!route) {
       cardNode.appendChild(el("p", "arm-failed", "Arm failed (" + (error && error.code ? error.code : "error") + ")" +
         (error && error.message ? ": " + error.message : "")));
+      if (error) {
+        Core.formatErrorEnvelope(200, error, null).details.forEach(function (line) {
+          cardNode.appendChild(el("p", "small", line[0] + ": " + line[1]));
+        });
+      }
       return cardNode;
     }
     var list = el("dl", "summary-list");
@@ -112,6 +117,7 @@
 
   Jaunt.hooks.onRunStart.push(reset);
   Jaunt.hooks.onRunFailed.push(reset);
+  Jaunt.hooks.onClear.push(reset);
   Jaunt.hooks.onScenarioResult.push(function (scenario, payload) {
     renderSummaries(payload);
     if (payload.routes) { renderFindings(payload); }

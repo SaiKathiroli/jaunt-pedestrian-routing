@@ -37,6 +37,7 @@
     lastResponse: null,
     lastError: null,
     activeController: null,
+    retryAction: null,
     startedAt: Date.now(),
     unreachableAttempts: 0,
     pollTimer: null
@@ -45,6 +46,7 @@
   var hooks = {
     onScenariosReady: [],
     onScenarioSelected: [],
+    onClear: [],
     onRunStart: [],
     onScenarioResult: [],
     onRunFailed: [],
@@ -100,19 +102,29 @@
     $("run-button").disabled = !enabled || !appState.activeScenarioId;
   }
 
-  function setGlobalError(code, message, details) {
+  function setGlobalError(code, message, details, retry) {
     appState.lastError = { code: code, message: message, details: details || null };
     setText("error-title", code);
     setText("error-message", message);
-    var pre = $("error-details");
-    if (details && Object.keys(details).length) {
-      pre.textContent = JSON.stringify(details, null, 2);
-      pre.hidden = false;
-    } else {
-      pre.hidden = true;
-    }
+    setText("error-recovery", "");
+    var list = $("error-details");
+    list.textContent = "";
+    Object.keys(details || {}).forEach(function (key) {
+      var value = details[key];
+      var dt = document.createElement("dt");
+      dt.textContent = key;
+      var dd = document.createElement("dd");
+      dd.textContent = typeof value === "object" ? JSON.stringify(value) : String(value);
+      list.appendChild(dt);
+      list.appendChild(dd);
+    });
+    list.hidden = !list.childNodes.length;
+    setRetryAction(retry || restart);
+    $("error-retry").textContent = "Retry connection";
     $("error-panel").hidden = false;
   }
+
+  function setRetryAction(fn) { appState.retryAction = fn || null; }
 
   function clearGlobalError() {
     appState.lastError = null;
@@ -285,39 +297,74 @@
   function runScenario() {
     var scenario = appState.scenarios.filter(function (s) { return s.id === appState.activeScenarioId; })[0];
     if (!scenario) { return; }
+    runRequest(scenario.endpoint, scenario.request, scenario);
+  }
+
+  function clearScenarioViews() { emit("onClear"); }
+
+  function bothArmsFailed(payload) {
+    var keys = Object.keys(payload.routes || {});
+    return keys.length === 2 && keys.every(function (k) { return payload.routes[k].route === null; });
+  }
+
+  function runRequest(endpoint, body, meta) {
+    var info = Object.assign({ id: "request", endpoint: endpoint, request: body, site: body && body.site }, meta || {});
     if (appState.activeController) { appState.activeController.abort(); }
     var controller = new AbortController();
     appState.activeController = controller;
     var token = ++appState.activeRequestToken;
     appState.lastResponse = null;
     clearGlobalError();
-    setText("run-status", "Computing route for " + scenario.id + "…");
-    emit("onRunStart", scenario);
-    fetchJson(scenario.endpoint, {
+    setText("run-status", "Computing route for " + info.id + "…");
+    clearScenarioViews();
+    emit("onRunStart", info);
+    var Core = window.JauntCore;
+
+    function fail(model) {
+      setText("run-status", info.id + " failed.");
+      appState.lastError = model;
+      clearScenarioViews();
+      emit("onRunFailed", info, model);
+      if (window.Jaunt.showRequestError) {
+        window.Jaunt.showRequestError(model, model.retry === "health" ? restart : function () { runRequest(endpoint, body, meta); });
+      } else {
+        setGlobalError(model.code, model.message, null);
+      }
+    }
+
+    return fetchJson(endpoint, {
       method: "POST",
       headers: { "Accept": "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(scenario.request)
+      body: JSON.stringify(body)
     }, ROUTE_TIMEOUT_MS, controller.signal).then(function (result) {
       if (token !== appState.activeRequestToken) { return; }
-      appState.lastResponse = { scenario: scenario, status: result.status, body: result.body };
+      appState.lastResponse = { scenario: info, status: result.status, body: result.body };
       if (result.status === 200 && result.body) {
-        setText("run-status", scenario.id + " computed.");
-        emit("onScenarioResult", scenario, result.body);
+        var problem = Core.validateScenarioPayload(endpoint, result.body);
+        if (problem) {
+          var invalid = Core.formatErrorEnvelope(200, null, null);
+          invalid.message = "The backend response could not be displayed: " + problem + ".";
+          fail(invalid);
+        } else {
+          setText("run-status", info.id + " computed.");
+          emit("onScenarioResult", info, result.body);
+          if (endpoint === "/api/compare" && bothArmsFailed(result.body) && window.Jaunt.showRequestError) {
+            var routes = result.body.routes;
+            window.Jaunt.showRequestError({
+              code: "both_arms_failed", status: 200, title: "Both comparison arms failed",
+              message: "Neither arm returned a route, so there is nothing to compare.",
+              recovery: "Retry, or choose another preset.", retry: "request",
+              details: Object.keys(routes).map(function (k) { return [k, routes[k].error.code + ": " + routes[k].error.message]; })
+            }, function () { runRequest(endpoint, body, meta); });
+          }
+        }
       } else {
-        var error = (result.body && result.body.error) || {};
-        setText("run-status", scenario.id + " failed.");
-        setGlobalError(error.code || ("HTTP " + result.status), error.message || "The request failed.", error.details);
-        emit("onRunFailed", scenario, error);
+        fail(Core.formatErrorEnvelope(result.status, result.body, null));
       }
       emit("onResponse", appState.lastResponse);
     }).catch(function (error) {
       if (token !== appState.activeRequestToken) { return; }
-      setText("run-status", scenario.id + " failed.");
-      var timedOut = error && error.name === "AbortError";
-      setGlobalError(timedOut ? "Request timed out" : "Backend unreachable",
-        timedOut ? "The route request took too long and was stopped." : "The request did not complete. Check that the server is running.",
-        null);
-      emit("onRunFailed", scenario, null);
+      fail(Core.formatErrorEnvelope(null, null, error && error.name === "AbortError" ? "timeout" : "network"));
     }).finally(function () {
       if (token === appState.activeRequestToken) {
         appState.activeController = null;
@@ -348,7 +395,7 @@
       window.L.Icon.Default.imagePath = "/static/vendor/leaflet/images/";
     }
     $("retry-button").addEventListener("click", restart);
-    $("error-retry").addEventListener("click", restart);
+    $("error-retry").addEventListener("click", function () { (appState.retryAction || restart)(); });
     $("refresh-health").addEventListener("click", function () {
       fetchJson("/api/health").then(function (result) { renderDiagnostics(result.body); }).catch(function () {
         setText("diag-checked", "Health check failed at " + new Date().toLocaleTimeString());
@@ -375,6 +422,9 @@
     clearGlobalError: clearGlobalError,
     selectScenario: selectScenario,
     runScenario: runScenario,
+    runRequest: runRequest,
+    clearScenarioViews: clearScenarioViews,
+    setRetryAction: setRetryAction,
     fetchJson: fetchJson,
     restart: restart
   };

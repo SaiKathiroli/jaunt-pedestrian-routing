@@ -29,7 +29,8 @@
   <section id="error-panel" class="error-panel" role="alert" aria-live="assertive" hidden>
     <h2 id="error-title">Service unavailable</h2>
     <p id="error-message"></p>
-    <pre id="error-details" class="error-details" hidden></pre>
+    <p id="error-recovery" class="error-recovery"></p>
+    <dl id="error-details" class="error-details" hidden></dl>
     <button id="error-retry" type="button" class="button">Retry connection</button>
   </section>
 
@@ -88,6 +89,7 @@
 
     <section id="route-summaries" class="panel summaries-panel" aria-labelledby="summaries-heading">
       <h2 id="summaries-heading">Route summaries</h2>
+      <div id="route-warnings" class="route-warnings" aria-live="polite" hidden></div>
       <div id="summaries-body" class="placeholder">Run a scenario to see distance, cost, profile coverage and transitions.</div>
     </section>
 
@@ -111,8 +113,7 @@
 
     <section id="navigation-instructions" class="panel cues-panel" aria-labelledby="cues-heading">
       <h2 id="cues-heading">Navigation instructions</h2>
-      <ol id="cue-list" class="cue-list"></ol>
-      <p id="cues-placeholder" class="placeholder">Ordered instructions appear here after a scenario runs.</p>
+      <div id="cue-columns" class="cue-columns"><p class="placeholder">Ordered instructions appear here after a scenario runs.</p></div>
     </section>
   </main>
 
@@ -134,6 +135,8 @@
     </table>
     <p class="note">Elevation assets describe what is loaded for a site. Whether a route's profile is complete is reported per route.</p>
     <button id="refresh-health" type="button" class="button button-quiet">Refresh health</button>
+    <h3 class="provenance-heading">Active route provenance and snapping diagnostics</h3>
+    <div id="route-provenance" class="route-provenance"><p class="placeholder">Run a scenario to see where its heights and classes come from.</p></div>
   </section>
 
   <footer id="app-footer" class="app-footer">
@@ -149,5 +152,8 @@
   <script src="/static/elevation.js"></script>
   <script src="/static/segments.js"></script>
   <script src="/static/summaries.js"></script>
+  <script src="/static/cues.js"></script>
+  <script src="/static/provenance.js"></script>
+  <script src="/static/errors.js"></script>
 </body>
 </html>
