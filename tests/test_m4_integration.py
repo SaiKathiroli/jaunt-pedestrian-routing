@@ -45,7 +45,9 @@ def test_startup_renders_initializing_then_ready(browser_audit, m4_evidence):
     startup = browser_audit["startup"]
     texts = [row["text"] for row in startup["pill_sequence"]]
     assert "Initializing" in texts[0] and texts[-1].endswith("Ready")
-    assert all("Initializing" in t for t in texts[:-1])
+    # Before Ready the pill may also show LOADING_PRESETS (app.js), which a loaded machine can sample (M6-T05).
+    assert all(t.endswith(("Initializing…", "Loading scenario presets…")) or "Initializing" in t for t in texts[:-1])
+    assert all("pill-initializing" in row["cls"] for row in startup["pill_sequence"][:-1])
     assert startup["controls_disabled_while_initializing"] is True
     assert sorted(startup["ready"]["versions"]) == sorted(PINNED.values())
     m4_evidence["startup"] = {"pill_sequence": texts, "ready_after_ms": startup["ready_after_ms"]}

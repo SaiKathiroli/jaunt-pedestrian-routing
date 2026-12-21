@@ -82,3 +82,33 @@ def test_release_audit_records_gates_without_overclaiming_access():
     assert "| M6-V08 README independently usable | NOT VERIFIED |" in audit
     assert "**407 passed, 0 skipped**" in audit and "406 passed and 1 failed" in audit
     assert not OVERCLAIM.search(audit)
+
+
+def _report():
+    return (ROOT / "docs" / "m6-validation-results.md").read_text(encoding="utf-8")
+
+
+def test_m6_report_has_twelve_sections_and_keeps_the_viva_separate():
+    report = _report()
+    assert re.findall(r"^## (\d+)\. ", report, re.M) == [str(i) for i in range(1, 13)]
+    assert "**M6-P01: NOT VERIFIED.**" in report
+    for sha in ("6dd9144fc0805ceb5ed93cee9942918570778709", "0352abc", "9cfae3d", "f366b32", "c5c20c3",
+                "7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c"):
+        assert sha in report, sha
+    assert "401 passed, 1 skipped" in report and "**407 passed, 0 skipped**" in report
+    quoted = re.search(r"checked against these ten claims, none of which may be made:\n(.*?)\n\nNo surface makes", report, re.S)
+    assert quoted and len(re.findall(r"^\d+\. ", quoted.group(1), re.M)) == 10
+    assert not OVERCLAIM.search(report.replace(quoted.group(1), ""))
+
+
+def test_m6_verdict_follows_the_demo_state():
+    """The verdict is never pre-decided: while the README demo slot is pending, M6 cannot be ready."""
+    report, readme = _report(), _readme()
+    gates = dict(re.findall(r"^\| (M6-V\d\d) [^|]+\| \*\*([A-Z ]+)\*\* \|", report, re.M))
+    assert sorted(gates) == [f"M6-V{i:02d}" for i in range(1, 13)]
+    assert gates["M6-V02"] == "CONDITIONAL" and "FAIL" not in gates.values()
+    if re.search(r"\*\*Demo recording:\*\* pending", readme):
+        assert "**Verdict: NOT READY.**" in report
+        assert gates["M6-V10"] == "NOT VERIFIED" and gates["M6-V08"] == "NOT VERIFIED"
+    else:
+        assert "**Verdict: NOT READY.**" not in report and gates["M6-V10"] == "PASS"

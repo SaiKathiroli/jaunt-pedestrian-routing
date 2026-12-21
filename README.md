@@ -177,6 +177,7 @@ Milestone 5 closed as **CONDITIONAL PASS**: 14 gates PASS, 1 CONDITIONAL (the Br
 - **Deployment:** a cold `docker compose up` from a clean checkout of runtime commit `6dd9144`, with 16 of 16 responses identical to the in-process service, a run with `--network none`, and restart checks ([deployment](docs/m5-hardening-and-deployment.md)).
 - **Failure analysis:** seven untagged Brooklyn Bridge ways broke the DUMBO and step-free routes. It was fixed with bracketed continuity inference that adds no node or edge ([failure analysis](docs/failure-analysis.md)).
 - **Test runs, per the M5 report:** the plain `python -m pytest -q` reported 402 passed and 0 skipped. The separate writer mode, `--write-m5-validation`, reported 401 passed and 1 skipped, because it skips the check of the report it regenerates.
+- **Release audit (M6):** a fresh clone on Windows, with a new Python 3.11 environment, passed 407 tests with 0 skipped. Every README command then ran as written, in bash, PowerShell 7 and PowerShell 5.1 ([release audit](docs/m6-release-audit.md)).
 
 All 20 assignment items are mapped to evidence in [the requirement traceability](docs/requirements-traceability.md).
 
