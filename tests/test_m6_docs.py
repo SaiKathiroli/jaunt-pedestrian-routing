@@ -28,6 +28,17 @@ def test_readme_has_the_ten_reviewer_sections_and_real_links():
     assert not OVERCLAIM.search(text)
 
 
+def test_readme_windows_and_download_notes_are_accurate():
+    """Review fixes: PowerShell 5.1 mangles JSON quotes for curl.exe, and a cold build does fetch images and packages."""
+    text = _readme()
+    block = re.search(r"```powershell\n(.*?)```", text, re.S).group(1)
+    assert "Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/route" in block
+    assert "Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/compare" in block
+    assert "tested in PowerShell 5.1 and 7" in text and "PowerShell 7.3 and later" in text
+    assert "No downloads" not in text and "no separate data download" in text
+    assert "python:3.11.9-slim-bookworm" in text and "pinned Python packages" in text
+
+
 def test_writeup_pdf_is_one_or_two_pages_with_public_links():
     pdf = (ROOT / "docs" / "engineering-writeup.pdf").read_bytes()
     assert pdf[:5] == b"%PDF-"
@@ -50,6 +61,7 @@ def test_writeup_source_states_the_five_findings_with_release_numbers():
     for number in ("1,021.66 m", "11.309 m", "1.715 m", "9.594 m", "1,021.34 m", "738.57 m", "282.77 m", "1,857.95 m",
                    "2,372.93 m", "72.8%", "78.7%", "375157261", "ny1234", "not live ORS output",
                    "enable_continuity_recovery=False", "402 passed and 0 skipped", "401 passed and 1 skipped",
+                   "within 0.03 m", "BBBR 2", "0.26 m",
                    "6dd9144", "7c1d6a9a", "2017 USACE NCMP topobathy lidar, New York City (NOAA Digital Coast dataset 9306)"):
         assert number in html, number
     assert not OVERCLAIM.search(html)

@@ -27,7 +27,11 @@ It runs locally and offline, and covers two New York City study areas: **the Hig
 
 ## 3. Quick start
 
-Requirements: Docker with Compose v2. No downloads, API keys, `.env` file or Python setup are needed.
+Requirements: Docker with Compose v2.
+
+- **What you don't need:** no separate data download, API key, `.env` file or Python setup. The map extracts, terrain caches and structural anchors are in the repository.
+- **What the first build fetches:** the `python:3.11.9-slim-bookworm` base image and the pinned Python packages.
+- **At runtime:** the running service works offline.
 
 ```sh
 git clone https://github.com/SaiKathiroli/jaunt-pedestrian-routing.git
@@ -109,6 +113,8 @@ A compare request uses the same fields with `comparison_type` (`baseline_vs_elev
 
 [Full API notes](docs/m3-api.md)
 
+Bash, zsh, or PowerShell 7.3 and later (write `curl.exe` in PowerShell):
+
 ```sh
 curl -s http://localhost:8000/api/health
 curl -s http://localhost:8000/api/scenarios
@@ -126,7 +132,16 @@ S2B: the High Line compared with the street below it.
 curl -s -X POST http://localhost:8000/api/compare -H "Content-Type: application/json" -d '{"site": "high-line", "origin": {"lat": 40.7454371, "lon": -74.0064434}, "destination": {"lat": 40.7508332, "lon": -74.0020573}, "origin_level": "ground", "destination_level": "ground", "step_free": false, "comparison_type": "elevated_vs_street"}'
 ```
 
-In Windows PowerShell, write `curl.exe` instead of `curl`.
+**Windows PowerShell 5.1.** It strips the double quotes inside the JSON when it passes them to `curl.exe`, so the two POST examples fail there with `invalid_request`. Use `Invoke-RestMethod` instead; this block was tested in PowerShell 5.1 and 7:
+
+```powershell
+Invoke-RestMethod http://localhost:8000/api/health | ConvertTo-Json -Depth 3
+(Invoke-RestMethod http://localhost:8000/api/scenarios).scenarios | Format-Table id, title
+$body = '{"site": "high-line", "origin": {"lat": 40.7419342, "lon": -74.0079124}, "destination": {"lat": 40.7432546, "lon": -74.0070436}, "origin_level": "ground", "destination_level": "elevated", "step_free": true, "mode": "elevation_aware", "preference": "auto"}'
+(Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/route -ContentType "application/json" -Body $body).summary | Format-List
+$body = '{"site": "high-line", "origin": {"lat": 40.7454371, "lon": -74.0064434}, "destination": {"lat": 40.7508332, "lon": -74.0020573}, "origin_level": "ground", "destination_level": "ground", "step_free": false, "comparison_type": "elevated_vs_street"}'
+(Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/compare -ContentType "application/json" -Body $body).diff | Format-List
+```
 
 ## 6. Architecture
 
