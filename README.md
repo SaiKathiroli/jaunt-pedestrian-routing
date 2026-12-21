@@ -42,7 +42,7 @@ docker compose up --build
 
 Open <http://localhost:8000>.
 
-**Start-up.** The graphs load in the background, so the page shows *Initializing…* and `/api/health` returns 503 until they are ready. On the reference machine the service reported 200 `ready` after about 8 s and Docker `healthy` after about 12 s.
+**Start-up.** The graphs load in the background, so the page shows *Initializing…* and `/api/health` returns 503 until they are ready. On the reference machines the service was ready 8–22 s after the container started, and a first build adds about 30–45 s. Allow a minute or two on a first run.
 
 **What the image contains.** The pinned extracts, terrain caches, structural anchors and fixtures. After the build, the running service makes no external requests. It runs as a non-root user on a read-only filesystem.
 

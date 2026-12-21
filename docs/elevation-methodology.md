@@ -212,7 +212,7 @@ In the asset, way 375157261 has no controls and one `tier4_unsupported_span` int
 
 On the routed fixtures:
 
-- **S2A:** the West 19th stairs climb +8.22 m over 17.95 m, from terrain to the 10.91 m deck control.
+- **S2A:** the West 23rd Street stairs (way `277945798`) climb +8.22 m over 17.95 m, from terrain to the 10.91 m deck control.
 - **S3:** the DUMBO stairs descend −1.56 m from the 22.32 m deck control.
 - **S6:** the Tillary ramp descends −5.43 m over 481 m.
 - **S5:** the West 14th lift's lower approach is a `layer=-1` passage, so its delta stays unknown and the profile is partial.
