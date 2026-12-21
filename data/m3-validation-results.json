@@ -1,16 +1,12 @@
 {
   "schema_version": "1.0",
   "run_metadata": {
-    "run_timestamp_utc": "2026-12-21T00:25:38+00:00",
+    "run_timestamp_utc": "2026-12-21T00:27:07+00:00",
     "command": "python -m pytest -q --write-m3-validation",
-    "git_commit": "6d01054c9e41db80287ea6d8e7b4e529df4f26ac",
+    "git_commit": "84b1e8921c2d703672176cc90c789292a9d1ca5a",
     "git_branch": "main",
     "uncommitted_paths": [
-      "docs/m3-handoff.md",
-      "pp/api/service.py",
-      "tests/conftest.py",
-      "tests/m3_reporting.py",
-      "tests/test_m3_acceptance.py"
+      "tests/m3_reporting.py"
     ],
     "python": "3.11.9",
     "platform": "Windows-10-10.0.26300-SP0",

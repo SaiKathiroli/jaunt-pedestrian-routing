@@ -144,7 +144,7 @@ def _sha(path):
 
 def _git(root, *args):
     try:
-        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True, timeout=20).stdout.strip()
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True, timeout=20).stdout.rstrip()
     except (OSError, subprocess.SubprocessError):
         return None
 

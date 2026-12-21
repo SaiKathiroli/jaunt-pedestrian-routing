@@ -1,6 +1,6 @@
 # Milestone 3 validation results
 
-Milestone verdict **CONDITIONAL PASS**. Recorded `2026-12-21T00:25:38+00:00` on commit `6d01054` with 5 uncommitted paths (the change set that ships with this report). See the [machine-readable evidence](../data/m3-validation-results.json).
+Milestone verdict **CONDITIONAL PASS**. Recorded `2026-12-21T00:27:07+00:00` on commit `84b1e89` with 1 uncommitted paths (the change set that ships with this report). See the [machine-readable evidence](../data/m3-validation-results.json).
 
 Python 3.11.9, pytest 8.3.4, FastAPI 0.115.6, httpx 0.28.1, Shapely 2.0.6, NetworkX 3.4.2, Pydantic 2.9.2. Platform `Windows-10-10.0.26300-SP0`.
 
