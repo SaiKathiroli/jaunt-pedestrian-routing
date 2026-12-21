@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.4"]
+dev = ["pytest==8.3.4", "httpx==0.28.1"]
 elevation-prep = [
     "numpy==2.4.6",
     "rasterio==1.4.4",
