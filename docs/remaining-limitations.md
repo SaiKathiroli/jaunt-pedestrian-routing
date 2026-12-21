@@ -75,6 +75,21 @@ These P2 items were reviewed and left unchanged:
 | Step-free results | Static mapped connectivity, never live elevator or wheelchair status. |
 | West 19th Street terrain witness | 0.0145 m above its 1.7 m floor. Monitored. |
 
+## Pre-demo High Line access recheck (M6-T01, 2026-12-21)
+
+**What was read.** The operator's visitor page (`https://www.thehighline.org/visit/`, HTTP 200) and its linked elevator-status page (`https://www.thehighline.org/elevator-status/`).
+
+**Access chart.** The page's "Park access & info" list is the image `26_1110_Visit_AccessPoints_Phase2.png`, uploaded under `2026/12/18`. It is byte-identical to the copy read for M5-T01 (same SHA-256).
+
+| Item | Operator status on 2026-12-21 |
+| --- | --- |
+| West 18th Street (S2B entry) | "18th St." with a stairs symbol; no closure note |
+| West 26th Street (S2B exit) | "26th St." with a stairs symbol; no closure note |
+| Restrictions | Only "16th St." is marked "Temporarily closed for reconstruction" (its restrooms remain open). The elevator-status page gives no per-location status, only that temporary closures may occur during maintenance. Winter hours, 1 December to 31 March: 7am to 8pm. |
+| S2B for the demo | Appropriate, with the framing below |
+
+**S2B framing for the demo.** S2B demonstrates routing on the pinned OSM snapshot (graph `88b520b2…`), which carries the dated December 7 closure note at West 26th Street. The operator's current chart lists those stairs without a closure. Live operation is a separate fact: the prototype is not a live closure-aware or elevator-status service. Recheck the chart again right before recording.
+
 ## Consolidated register at the M5 exit (M5-T05)
 
 These limitations hold for release candidate `6dd9144` (Docker tree digest `7c1d6a9a…`).
@@ -91,11 +106,11 @@ These limitations hold for release candidate `6dd9144` (Docker tree digest `7c1d
 
 ## Open manual follow-ups for M6
 
-These were **not** checked. They stay **NOT VERIFIED**, and none blocks the write-up:
+None of these blocks the write-up.
 
-1. **LOC HAER NY-18:** open the record in a browser and look for stationed promenade elevations with a stated datum.
-2. **NYS lidar directory:** open `gisdata.ny.gov/elevation/LIDAR/` in a browser and look for a New York City collection newer than 2017.
-3. **Operator chart:** recheck `thehighline.org/visit/` right before recording the demo.
+1. **LOC HAER NY-18:** stays **NOT VERIFIED**. A browser attempt on 2026-12-21 reached catalogue record `ny1234` (one sheet, "Plan, elevation, detail at Manhattan tower"). The drawing page stopped at a Cloudflare human-verification check, so the sheet could not be read. See [the dated disposition](m5-elevation-followup.md#m6-manual-browser-attempt-m6-t01-2026-12-21).
+2. **NYS lidar directory:** stays **NOT VERIFIED**. `gisdata.ny.gov/elevation/LIDAR/` returned 403 in a browser on 2026-12-21. The state catalogue showed no downloadable post-2017 coverage of the bridge: a 2025 NYCDEP Watershed collection is in progress, and the 2024 Long Island collection covers Nassau and Suffolk only.
+3. **Operator chart:** rechecked on 2026-12-21 (above). Recheck it once more right before recording the demo.
 
 If item 1 or 2 yields promenade controls convertible to NAVD88, that is a separate **Branch A** change-control task after M5:
 1. a new versioned anchor asset bound to graph `4628016f…`;

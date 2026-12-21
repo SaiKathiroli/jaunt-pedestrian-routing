@@ -62,7 +62,7 @@ The post-fix screenshots also include `docs/screenshots/m5/s5-elevator-and-discl
 
 ## 5. Open manual follow-ups (not blocking the write-up)
 
-These were **not** checked and are **NOT VERIFIED**:
+These are **NOT VERIFIED**. A browser attempt on 2026-12-21 was blocked (Cloudflare human verification on LOC; 403 on the NYS directory). The dated record is in [the bridge follow-up](m5-elevation-followup.md#m6-manual-browser-attempt-m6-t01-2026-12-21):
 
 1. **LOC HAER NY-18:** open the record in a browser and look for stationed promenade elevations with a datum.
 2. **NYS lidar directory:** open `gisdata.ny.gov/elevation/LIDAR/` and look for New York City lidar newer than 2017.

@@ -92,6 +92,44 @@
 - **Not reached:** The contract drawings are held offline at NYC DOT and the NYC Municipal Archives.
 - **Verdict:** **NOT VERIFIED** offline archive. Request the Contract 2 and 3 promenade drawings if M5 or M6 time allows.
 
+## M6 manual browser attempt (M6-T01, 2026-12-21)
+
+The project owner opened both sources in a real browser. Neither could be inspected, so both stay **NOT VERIFIED**: no claim is made that they lack qualifying data. Human-verification and 403 blocks were not bypassed.
+
+### LOC HAER NY-18
+
+| Field | Record |
+| --- | --- |
+| 1. Source URL | Catalogue record `https://www.loc.gov/item/ny1234/`. Drawing sheet `https://www.loc.gov/pictures/resource/hhh.ny1234.sheet.00001a/`. The URL first suggested (`ny0164`) did not load; the correct record is `ny1234`. |
+| 2. Access date | 2026-12-21 |
+| 3. Accessible? | Catalogue yes; drawing no. The drawing page stopped at a Cloudflare human-verification check. |
+| 4. Record identified | The catalogue lists one measured sheet: "Plan, elevation, detail at Manhattan tower". |
+| 5. Geographic and structural relevance | Unknown. The sheet could not be viewed. By its title it is a general plan and elevation with a tower detail, so promenade stationing along way `375157261` is not established. |
+| 6. Datum and units | Unknown (sheet not viewed) |
+| 7. Seven-criterion result | Not assessable: criteria 1 to 7 cannot be judged without the sheet |
+| 8. Decision | **Branch B — NOT VERIFIED** (inaccessible) |
+
+### NYS lidar directory
+
+| Field | Record |
+| --- | --- |
+| 1. Source URL | `https://gisdata.ny.gov/elevation/LIDAR/`. Also consulted: the state catalogue `https://gis.ny.gov/node/171` and the 2024 Long Island image service `https://elevation.its.ny.gov/arcgis/rest/services/DEM_2024_Long_Island/ImageServer`. |
+| 2. Access date | 2026-12-21 |
+| 3. Accessible? | Directory no: 403 Forbidden in a real browser. Catalogue yes. |
+| 4. Dataset identified | The catalogue lists the 2017 New York City collection (already assessed) and marks a 2025 NYCDEP Watershed collection as in progress. The 2024 Long Island collection covers Nassau and Suffolk counties. The directory's post-2017 NYC folders remain unknown. |
+| 5. Geographic and structural relevance | No downloadable post-2017 collection over the East River span was identified. The 2024 Long Island coverage does not include Kings or New York counties. |
+| 6. Datum and units | Not applicable; no candidate dataset was identified |
+| 7. Seven-criterion result | Not assessable: no candidate dataset |
+| 8. Decision | **Branch B — NOT VERIFIED** (directory inaccessible) |
+
+**Outcome.** Branch B stands:
+- way `375157261` keeps null walking heights;
+- S3 and S6 keep their partial profiles;
+- M3-V03 and M5-V02 stay CONDITIONAL;
+- M6-V02 is **CONDITIONAL**, because both sources remain inaccessible.
+
+Both stay on the follow-up list for after submission. A later readable sheet or post-2017 NYC collection that passes all seven criteria would start the Branch A change-control task.
+
 ## What stays true
 
 - **Interface:** Way `375157261` keeps null walking heights. The interface draws the amber uninterpolated interval and labels totals *Incomplete*.

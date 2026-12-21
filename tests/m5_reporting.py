@@ -69,7 +69,7 @@ GATES = (
     ("M5-V12", "Final Docker deployment", ("test_m4_docker.py", "test_m4_integration.py::test_docker_evidence_matches_the_current_tree",
                                           HD + "test_release_record_screenshots_and_digest_are_consistent"), None),
     ("M5-V13", "Repository hardening", ("test_m5_hardening.py",), None),
-    ("M5-V14", "Requirement traceability", (RP + "test_traceability_maps_all_18_requirements_honestly",), None),
+    ("M5-V14", "Requirement traceability", (RP + "test_traceability_maps_all_20_requirements_honestly",), None),
     ("M5-V15", "M6 readiness", (RP + "test_handoff_package_is_complete", RP + "test_limitations_are_consolidated"), None),
 )
 MANUAL_FOLLOW_UPS = (

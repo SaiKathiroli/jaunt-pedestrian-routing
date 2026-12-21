@@ -38,19 +38,23 @@ def test_historical_reports_match_the_release_baseline():
     assert len(re.findall(r"m[234]-validation-results", baseline)) >= 6
 
 
-def test_traceability_maps_all_18_requirements_honestly():
+def test_traceability_maps_all_20_requirements_honestly():
+    """The 20 items of the original assignment email (M6-T01), updated in place from the 18-row M5 matrix."""
     text = _read("requirements-traceability.md")
-    rows = _table_rows(text, "| # | Requirement |")
-    assert [int(r[0]) for r in rows] == list(range(1, 19))
-    statuses = [r[-1].strip("*") for r in rows]
-    assert set(statuses) <= TRACE_STATUSES
-    assert statuses.count("PASS") == 16 and statuses.count("CONDITIONAL") == 1
-    assert statuses.count("FAIL") == 0 and statuses.count("PENDING M6") == 1
-    assert statuses[7] == "CONDITIONAL" and statuses[17] == "PENDING M6"
-    assert "16 PASS, 1 CONDITIONAL" in text.splitlines()[2] and RUNTIME in text and "7c1d6a9a" in text
-    assert "Documented design" in rows[1][2] and "Documented design" in rows[10][2]
+    header = "| # | Requirement (original email) | Scope and location | Evidence | Status | Limitations |"
+    rows = _table_rows(text, header)
+    assert [int(r[0]) for r in rows] == list(range(1, 21))
+    statuses = [r[4].strip("*") for r in rows]
+    assert set(statuses) <= TRACE_STATUSES | {"NOT VERIFIED"}
+    assert statuses.count("PASS") == 15 and statuses.count("CONDITIONAL") == 1
+    assert statuses.count("FAIL") == 0 and statuses.count("PENDING M6") == 4
+    assert statuses[6] == "CONDITIONAL" and statuses[16:] == ["PENDING M6"] * 4
+    assert "15 PASS, 1 CONDITIONAL" in text.splitlines()[2] and RUNTIME in text and "7c1d6a9a" in text
+    for index in (1, 2, 4):
+        assert rows[index][2].startswith("Documented design"), rows[index][0]
+    assert "402 passed and 0 skipped" in text and "401 passed and 1 skipped" in text
     for row in rows:
-        for path in re.findall(r"`((?:app|data|docs|tests)/[^`\s]+|README\.md|Dockerfile|docker-compose\.yml)`", row[3]):
+        for path in re.findall(r"`((?:app|data|docs|tests)/[^`\s]+|README\.md|Dockerfile|docker-compose\.yml)`", row[2] + row[3]):
             assert (ROOT / path).exists(), (row[0], path)
     assert not OVERCLAIM.search(text)
 
@@ -114,3 +118,17 @@ def test_committed_m5_validation_report(pytestconfig):
     markdown = _read("m5-validation-results.md")
     assert "Milestone 5 verdict **CONDITIONAL PASS**" in markdown and "NOT VERIFIED" in markdown
     assert not OVERCLAIM.search(markdown)
+
+
+def test_m6_source_dispositions_are_dated_and_not_overclaimed():
+    """M6-T01: both archival sources have a dated eight-field record and stay NOT VERIFIED."""
+    text = _read("m5-elevation-followup.md")
+    section = text[text.index("## M6 manual browser attempt"):text.index("## What stays true")]
+    for source in ("### LOC HAER NY-18", "### NYS lidar directory"):
+        block = section[section.index(source):]
+        rows = _table_rows(block, "| Field | Record |")
+        assert [r[0].split(".")[0] for r in rows] == [str(i) for i in range(1, 9)], source
+        assert "2026-12-21" in rows[1][1] and "Branch B — NOT VERIFIED" in rows[7][1], source
+    assert "ny1234" in section and "Cloudflare human-verification" in section and "403" in section
+    assert "M6-V02 is **CONDITIONAL**" in section
+    assert not re.search(r"no qualifying data (exists|was found)|confirmed (absent|empty)", section, re.I)
