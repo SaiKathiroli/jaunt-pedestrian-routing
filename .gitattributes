@@ -11,3 +11,5 @@ Dockerfile text eol=lf
 docker-compose.yml text eol=lf
 .dockerignore text eol=lf
 constraints.txt text eol=lf
+# Validation reports are compared byte for byte with the hashes in docs/m5-release-baseline.md.
+docs/m*-validation-results.md text eol=lf
