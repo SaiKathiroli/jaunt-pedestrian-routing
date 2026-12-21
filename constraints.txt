@@ -1,5 +1,6 @@
 # Exact versions of the runtime dependency closure the test suite ran with (Python 3.11.9).
-# Used by the Dockerfile as a pip constraints file. Linux-only extras such as uvloop are not listed.
+# Used by the Dockerfile as a pip constraints file. The list equals `pip freeze` inside the Linux image.
+# uvloop is a Linux-only extra of uvicorn[standard], pinned with a platform marker (M5-T04).
 annotated-types==0.8.0
 anyio==4.16.0
 click==8.5.1
@@ -19,3 +20,4 @@ typing_extensions==4.16.0
 uvicorn==0.32.1
 watchfiles==1.3.0
 websockets==17.4
+uvloop==0.24.0; sys_platform != "win32"

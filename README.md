@@ -57,4 +57,11 @@ Use Python 3.11. Set `JAUNT_DATA_DIR` to read the data from a directory other th
 - **Modelled heights:** heights are estimates from the cited sources (USGS 3DEP terrain, NOAA 2017 lidar deck returns), not field surveys.
 - **Brooklyn Bridge gap:** the main promenade, way `375157261`, has no qualified walking-surface heights. It is shown as an uninterpolated gap, and ascent and descent totals for routes across it are incomplete.
 
+## Data and licences
+
+- **Map data:** © OpenStreetMap contributors, available under the Open Database License (ODbL 1.0). <https://www.openstreetmap.org/copyright>. The pinned extracts and their hashes are listed in `data/manifest.json`.
+- **Terrain:** USGS 3D Elevation Program (3DEP), 1 m DEM, project NY_CMPG_2013 (public domain).
+- **Structural heights:** the 2017 USACE NCMP topobathymetric lidar of New York City, distributed through NOAA Digital Coast (dataset 9306). Only class 17 bridge-deck returns are used.
+- **Libraries:** Leaflet 1.9.4 (BSD-2-Clause) and Chart.js 4.4.9 (MIT). Their licence files ship with the image under `app/static/vendor/`, and `app/static/vendor/VERSIONS.json` records their hashes.
+
 [Architecture](docs/architecture.md) · [Interface](docs/m4-frontend.md) · [Deployment evidence](docs/m4-deployment.md)
