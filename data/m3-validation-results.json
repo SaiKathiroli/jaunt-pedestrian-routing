@@ -1,0 +1,1620 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_timestamp_utc": "2026-12-21T00:25:38+00:00",
+    "command": "python -m pytest -q --write-m3-validation",
+    "git_commit": "6d01054c9e41db80287ea6d8e7b4e529df4f26ac",
+    "git_branch": "main",
+    "uncommitted_paths": [
+      "docs/m3-handoff.md",
+      "pp/api/service.py",
+      "tests/conftest.py",
+      "tests/m3_reporting.py",
+      "tests/test_m3_acceptance.py"
+    ],
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytest": "8.3.4",
+    "shapely": "2.0.6",
+    "networkx": "3.4.2",
+    "pydantic": "2.9.2",
+    "fastapi": "0.115.6",
+    "httpx": "0.28.1",
+    "offline": "Every network-blocking test passed; the suite makes no external requests."
+  },
+  "verdict": "CONDITIONAL PASS",
+  "conditional_gates": [
+    "M3-V03"
+  ],
+  "personal_viva": "pending",
+  "pytest_outcomes": {
+    "passed": 275
+  },
+  "provenance_lock": {
+    "inputs_sha256": {
+      "scenarios-fixtures.json": "14d41b4b0f4e73409c8f47c3a24aa89b92d66c61731c922c5c2fe0405ff3ae69",
+      "manifest.json": "8d1ac1e2c54d40442e4f88d419f6b6b1ca0d8229384c681a6f6e4e2dfb644b5c",
+      "elevation-samples.json": "8e27d49dcdc035c274ff127ed40515be9ddb80c7bb7672bded942ef196a537dc"
+    },
+    "m2_reports_sha256": {
+      "data/m2-validation-results.json": "467d050dbb1ae5655bfcf12c93d8754bd12632f51eb1016d37cb0a69442dc0f7",
+      "docs/m2-validation-results.md": "f0ec0f67b0ee693453a9a89399f8f189d88d754d89a3f67345d51056ce1beb0f"
+    },
+    "sites": {
+      "high-line": {
+        "graph_version": "88b520b2ebd0c36962321d1361de55a19a6a1bc25788d95c351063996fe48aee",
+        "nodes": 6737,
+        "directed_edges": 15885,
+        "builder_rules_version": "m2-t04-v1:continuity=1",
+        "osm_sha256": "ce826cad926fce179cfcf8b17df8ff31b72fff966e10248432ff11f92a3cd6cd"
+      },
+      "brooklyn-bridge": {
+        "graph_version": "4628016fc082137d14d16ceddf6bac15c583f9097f241923db17c5a5c31b5f8d",
+        "nodes": 15920,
+        "directed_edges": 35447,
+        "builder_rules_version": "m2-t04-v1:continuity=1",
+        "osm_sha256": "c999da61c25c2831f8e8ffbe607fde2f21e9d516257c150db3f28efe7f07e015"
+      }
+    },
+    "terrain_caches": [
+      {
+        "site": "brooklyn-bridge",
+        "file": "terrain-cache-brooklyn-bridge.json",
+        "artifact_sha256": "c34208b791a50b83cddedc450e95e2b19d6ac61c8e9f2e776e0f6acc10bec561",
+        "grid_spacing_m": 15.0,
+        "native_raster_resolution_m": 1.0,
+        "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+        "rows": 265,
+        "cols": 212,
+        "covered": true,
+        "graph_nodes_without_terrain": 0,
+        "max_abs_residual_m": 0.492,
+        "mean_abs_residual_m": 0.175
+      },
+      {
+        "site": "high-line",
+        "file": "terrain-cache-high-line.json",
+        "artifact_sha256": "e2de6e41b4d1510ecbac69922d98be6e4ed89de2dede2a9710606484254c4afa",
+        "grid_spacing_m": 15.0,
+        "native_raster_resolution_m": 1.0,
+        "sampling_method": "native_crs_median_9x9_then_bilinear_lookup",
+        "rows": 405,
+        "cols": 315,
+        "covered": true,
+        "graph_nodes_without_terrain": 0,
+        "max_abs_residual_m": 0.47,
+        "mean_abs_residual_m": 0.158
+      }
+    ],
+    "terrain_source": [
+      {
+        "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y451_NY_CMPG_2013.tif",
+        "sha256": "212a8b14b1f2b4976c88f8bcd7f54f6b8d12e202856c89e6ffe49f91173d1aaa"
+      },
+      {
+        "identifier": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x58y452_NY_CMPG_2013.tif",
+        "sha256": "5d7d24e5ed9c5d74c856b3e12cb2c264cbd837645a0edbab279715da34950fb8"
+      }
+    ],
+    "structural_anchors": {
+      "sha256": "25cad015289089796e5b87ab61c784b2a7f29cee85dfc30d6b64f4d8e48471ca",
+      "model_version": "structural-anchors-v1.0",
+      "controls": {
+        "high-line": 410,
+        "brooklyn-bridge": 262
+      },
+      "unsupported_intervals": 172,
+      "bridge_triage_tier": "4",
+      "m3_a04": "null",
+      "source": "2017 USACE NCMP topobathy lidar, New York City (NOAA Digital Coast dataset 9306)"
+    }
+  },
+  "m2_regression_summary": {
+    "m2_assertions": {
+      "pass": 35,
+      "fail": 0
+    },
+    "arms_evaluated": 14,
+    "invariants_passed": 140,
+    "invariants_failed": 0,
+    "illegal_transfers": 0,
+    "forbidden_way_uses": 0,
+    "unsupported_crossing_transitions": 0,
+    "m2_reports_untouched": {
+      "data/m2-validation-results.json": true,
+      "docs/m2-validation-results.md": true
+    }
+  },
+  "staged_assertions": [
+    {
+      "fixture": "S1",
+      "arm": "elevation_aware",
+      "metric": "w19_elevation_m",
+      "operator": "between_inclusive",
+      "expected": [
+        10.8,
+        11.8
+      ],
+      "actual": 11.309,
+      "milestone": "M3",
+      "witness_chainage_m": 674.37,
+      "status": "pass"
+    },
+    {
+      "fixture": "S1",
+      "arm": "baseline",
+      "metric": "w19_terrain_elevation_m",
+      "operator": "between_inclusive",
+      "expected": [
+        1.7,
+        2.7
+      ],
+      "actual": 1.715,
+      "milestone": "M3",
+      "witness_chainage_m": 674.37,
+      "status": "pass"
+    },
+    {
+      "fixture": "S2A",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "actual": [
+        "start",
+        "pass_under",
+        "turn",
+        "pass_under",
+        "turn",
+        "vertical_entry",
+        "arrival"
+      ],
+      "milestone": "M4",
+      "status": "deferred_to_m4",
+      "m3_unit_verified": true
+    },
+    {
+      "fixture": "S2B",
+      "arm": "elevated",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry",
+        "vertical_exit"
+      ],
+      "actual": [
+        "start",
+        "pass_under",
+        "turn",
+        "turn",
+        "vertical_entry",
+        "vertical_exit",
+        "pass_under",
+        "turn",
+        "arrival"
+      ],
+      "milestone": "M4",
+      "status": "deferred_to_m4",
+      "m3_unit_verified": true
+    },
+    {
+      "fixture": "S3",
+      "arm": "baseline",
+      "metric": "brooklyn_midspan_terrain_elevation_m",
+      "operator": "between_inclusive",
+      "expected": [
+        -2.12,
+        -1.12
+      ],
+      "actual": -1.62,
+      "milestone": "M3",
+      "witness_chainage_m": 971.18,
+      "status": "pass"
+    },
+    {
+      "fixture": "S3",
+      "arm": "elevation_aware",
+      "metric": "brooklyn_midspan_walking_elevation_m",
+      "operator": "equals",
+      "expected": null,
+      "actual": null,
+      "milestone": "M3",
+      "witness_chainage_m": 971.18,
+      "status": "pass"
+    },
+    {
+      "fixture": "S3",
+      "arm": "elevation_aware",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_exit"
+      ],
+      "actual": [
+        "start",
+        "vertical_entry",
+        "sustained_grade",
+        "sustained_grade",
+        "vertical_exit",
+        "pass_under",
+        "arrival"
+      ],
+      "milestone": "M4",
+      "status": "deferred_to_m4",
+      "m3_unit_verified": true
+    },
+    {
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "elevator_grade_pct",
+      "operator": "equals",
+      "expected": null,
+      "actual": null,
+      "milestone": "M3",
+      "status": "pass"
+    },
+    {
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "cue_types",
+      "operator": "contains_all",
+      "expected": [
+        "vertical_entry"
+      ],
+      "actual": [
+        "start",
+        "vertical_entry",
+        "turn",
+        "arrival"
+      ],
+      "milestone": "M4",
+      "status": "deferred_to_m4",
+      "m3_unit_verified": true
+    },
+    {
+      "fixture": "S5",
+      "arm": "route",
+      "metric": "vertical_entry_action",
+      "operator": "equals",
+      "expected": "elevator",
+      "actual": "elevator",
+      "milestone": "M4",
+      "status": "deferred_to_m4",
+      "m3_unit_verified": true
+    }
+  ],
+  "staged_assertion_counts": {
+    "pass": 5,
+    "deferred_to_m4": 5
+  },
+  "fixture_enriched_snapshots": [
+    {
+      "id": "S1",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 1021.66,
+          "cost_equiv_m": 1021.66,
+          "profile_complete": true,
+          "profile_covered_distance_m": 1021.66,
+          "total_ascent_m": 9.42,
+          "total_descent_m": 10.44,
+          "min_elevation_m": -2.11,
+          "max_elevation_m": 3.68,
+          "elevation_model": "terrain_dtm_v1",
+          "classification_model": "osm_raw",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "footway": 1021.66
+          },
+          "segment_count": 3,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "turn",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 291,
+          "null_samples": 0
+        },
+        "elevation_aware": {
+          "distance_m": 1021.66,
+          "cost_equiv_m": 868.41,
+          "profile_complete": false,
+          "profile_covered_distance_m": 931.66,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": 10.91,
+          "max_elevation_m": 11.64,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "elevated-path": 1021.66
+          },
+          "segment_count": 3,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "turn",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [
+            "partial_elevation_profile"
+          ],
+          "profile_samples": 291,
+          "null_samples": 21
+        }
+      },
+      "diff": {
+        "distance_delta_m": 0.0,
+        "ascent_delta_m": null,
+        "max_elevation_delta_m": 7.96,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "baseline": [],
+          "elevation_aware": []
+        },
+        "key_differences": [
+          "Both arms follow the same path (1021.66 m).",
+          "Heights compare the baseline terrain_dtm_v1 profile against the elevation_aware structural_fusion_v1 profile on the same horizontal positions.",
+          "Segments use osm_raw classes for baseline and semantic classes for elevation_aware.",
+          "The elevation_aware elevation profile is partial, so its ascent and descent totals are null."
+        ]
+      }
+    },
+    {
+      "id": "S2A",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 784.19,
+          "cost_equiv_m": 784.19,
+          "profile_complete": true,
+          "profile_covered_distance_m": 784.19,
+          "total_ascent_m": 10.09,
+          "total_descent_m": 7.63,
+          "min_elevation_m": -0.38,
+          "max_elevation_m": 4.57,
+          "elevation_model": "terrain_dtm_v1",
+          "classification_model": "osm_raw",
+          "vertical_transitions_count": 1,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "residential": 34.27,
+            "footway": 738.0,
+            "steps": 11.91
+          },
+          "segment_count": 7,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "turn",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 202,
+          "null_samples": 0
+        },
+        "elevation_aware": {
+          "distance_m": 784.19,
+          "cost_equiv_m": 742.49,
+          "profile_complete": false,
+          "profile_covered_distance_m": 671.51,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": -0.38,
+          "max_elevation_m": 13.4,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 1,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "underpass": 74.24,
+            "street": 324.74,
+            "stairs": 17.95,
+            "elevated-path": 367.26
+          },
+          "segment_count": 5,
+          "cue_count": 7,
+          "cue_types": [
+            "start",
+            "pass_under",
+            "turn",
+            "pass_under",
+            "turn",
+            "vertical_entry",
+            "arrival"
+          ],
+          "vertical_cues": [
+            {
+              "cue_type": "vertical_entry",
+              "segment_class": "stairs",
+              "distance_m": 398.98,
+              "elevation_change_m": 8.2,
+              "instruction": "Take the stairs up to the High Line at West 23rd Street, climbing about 8.2 m."
+            }
+          ],
+          "warnings": [
+            "partial_elevation_profile"
+          ],
+          "profile_samples": 202,
+          "null_samples": 26
+        }
+      },
+      "diff": {
+        "distance_delta_m": 0.0,
+        "ascent_delta_m": null,
+        "max_elevation_delta_m": 8.83,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "baseline": [
+            "high-line:stairs:277945798"
+          ],
+          "elevation_aware": [
+            "high-line:stairs:277945798"
+          ]
+        },
+        "key_differences": [
+          "Both arms follow the same path (784.19 m).",
+          "The baseline arm uses 1 vertical connector(s): high-line:stairs:277945798.",
+          "The elevation_aware arm uses 1 vertical connector(s): high-line:stairs:277945798.",
+          "Heights compare the baseline terrain_dtm_v1 profile against the elevation_aware structural_fusion_v1 profile on the same horizontal positions.",
+          "Segments use osm_raw classes for baseline and semantic classes for elevation_aware.",
+          "The elevation_aware elevation profile is partial, so its ascent and descent totals are null."
+        ]
+      }
+    },
+    {
+      "id": "S2B",
+      "endpoint": "/api/compare",
+      "arms": {
+        "elevated": {
+          "distance_m": 1021.34,
+          "cost_equiv_m": 800.04,
+          "profile_complete": false,
+          "profile_covered_distance_m": 874.17,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": 1.54,
+          "max_elevation_m": 13.4,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 2,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "underpass": 82.47,
+            "street": 240.96,
+            "stairs": 43.48,
+            "elevated-path": 654.44
+          },
+          "segment_count": 9,
+          "cue_count": 9,
+          "cue_types": [
+            "start",
+            "pass_under",
+            "turn",
+            "turn",
+            "vertical_entry",
+            "vertical_exit",
+            "pass_under",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [
+            {
+              "cue_type": "vertical_entry",
+              "segment_class": "stairs",
+              "distance_m": 129.28,
+              "elevation_change_m": 8.7,
+              "instruction": "Take the stairs up to the High Line at West 18th Street, climbing about 8.7 m."
+            },
+            {
+              "cue_type": "vertical_exit",
+              "segment_class": "stairs",
+              "distance_m": 818.4,
+              "elevation_change_m": null,
+              "instruction": "Take the stairs down to street level at West 26th Street. The December 7 access-chart check reported a temporary reconstruction closure. The height change here is unknown."
+            }
+          ],
+          "warnings": [
+            "partial_elevation_profile",
+            "unknown_connector_cost"
+          ],
+          "profile_samples": 272,
+          "null_samples": 35
+        },
+        "street": {
+          "distance_m": 738.57,
+          "cost_equiv_m": 738.57,
+          "profile_complete": true,
+          "profile_covered_distance_m": 738.57,
+          "total_ascent_m": 8.21,
+          "total_descent_m": 5.63,
+          "min_elevation_m": -0.38,
+          "max_elevation_m": 4.36,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": false,
+          "segment_class_breakdown_m": {
+            "underpass": 34.27,
+            "street": 704.3
+          },
+          "segment_count": 2,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "pass_under",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 168,
+          "null_samples": 0
+        }
+      },
+      "diff": {
+        "distance_delta_m": -282.77,
+        "ascent_delta_m": null,
+        "max_elevation_delta_m": -9.04,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "elevated": [
+            "high-line:stairs:261569305",
+            "high-line:stairs:469001908"
+          ],
+          "street": []
+        },
+        "key_differences": [
+          "The street arm is 282.77 m shorter than the elevated arm.",
+          "Only the elevated arm uses an elevated structure.",
+          "The elevated arm uses 2 vertical connector(s): high-line:stairs:261569305, high-line:stairs:469001908.",
+          "The elevated elevation profile is partial, so its ascent and descent totals are null."
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 1857.95,
+          "cost_equiv_m": 1857.95,
+          "profile_complete": true,
+          "profile_covered_distance_m": 1857.95,
+          "total_ascent_m": 28.05,
+          "total_descent_m": 23.17,
+          "min_elevation_m": -1.62,
+          "max_elevation_m": 21.32,
+          "elevation_model": "terrain_dtm_v1",
+          "classification_model": "osm_raw",
+          "vertical_transitions_count": 2,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "footway": 1849.19,
+            "steps": 8.77
+          },
+          "segment_count": 9,
+          "cue_count": 2,
+          "cue_types": [
+            "start",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 519,
+          "null_samples": 0
+        },
+        "elevation_aware": {
+          "distance_m": 1857.95,
+          "cost_equiv_m": 1877.31,
+          "profile_complete": false,
+          "profile_covered_distance_m": 1352.37,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": 11.96,
+          "max_elevation_m": 41.88,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 2,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "street": 62.98,
+            "ramp": 32.05,
+            "bridge": 1733.14,
+            "stairs": 13.95,
+            "underpass": 15.84
+          },
+          "segment_count": 8,
+          "cue_count": 7,
+          "cue_types": [
+            "start",
+            "vertical_entry",
+            "sustained_grade",
+            "sustained_grade",
+            "vertical_exit",
+            "pass_under",
+            "arrival"
+          ],
+          "vertical_cues": [
+            {
+              "cue_type": "vertical_entry",
+              "segment_class": "ramp",
+              "distance_m": 61.49,
+              "elevation_change_m": 1.2,
+              "instruction": "Follow the ramp up to the Brooklyn Bridge promenade via the Centre Street promenade approach, climbing about 1.2 m."
+            },
+            {
+              "cue_type": "vertical_exit",
+              "segment_class": "stairs",
+              "distance_m": 1826.67,
+              "elevation_change_m": -1.6,
+              "instruction": "Take the stairs down to street level at Washington and Prospect streets, Brooklyn (DUMBO), descending about 1.6 m."
+            }
+          ],
+          "warnings": [
+            "partial_elevation_profile"
+          ],
+          "profile_samples": 520,
+          "null_samples": 110
+        }
+      },
+      "diff": {
+        "distance_delta_m": 0.0,
+        "ascent_delta_m": null,
+        "max_elevation_delta_m": 20.56,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "baseline": [
+            "brooklyn-bridge:ramp:439842773",
+            "brooklyn-bridge:stairs:39513382"
+          ],
+          "elevation_aware": [
+            "brooklyn-bridge:ramp:439842773",
+            "brooklyn-bridge:stairs:39513382"
+          ]
+        },
+        "key_differences": [
+          "Both arms follow the same path (1857.95 m).",
+          "The baseline arm uses 2 vertical connector(s): brooklyn-bridge:ramp:439842773, brooklyn-bridge:stairs:39513382.",
+          "The elevation_aware arm uses 2 vertical connector(s): brooklyn-bridge:ramp:439842773, brooklyn-bridge:stairs:39513382.",
+          "Heights compare the baseline terrain_dtm_v1 profile against the elevation_aware structural_fusion_v1 profile on the same horizontal positions.",
+          "Segments use osm_raw classes for baseline and semantic classes for elevation_aware.",
+          "The elevation_aware elevation profile is partial, so its ascent and descent totals are null."
+        ]
+      }
+    },
+    {
+      "id": "S4A",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 59.96,
+          "cost_equiv_m": 59.96,
+          "profile_complete": true,
+          "profile_covered_distance_m": 59.96,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 0.31,
+          "min_elevation_m": 2.72,
+          "max_elevation_m": 3.1,
+          "elevation_model": "terrain_dtm_v1",
+          "classification_model": "osm_raw",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": false,
+          "segment_class_breakdown_m": {
+            "footway": 59.96
+          },
+          "segment_count": 1,
+          "cue_count": 2,
+          "cue_types": [
+            "start",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 14,
+          "null_samples": 0
+        },
+        "elevation_aware": {
+          "distance_m": 59.96,
+          "cost_equiv_m": 59.96,
+          "profile_complete": true,
+          "profile_covered_distance_m": 59.96,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 0.31,
+          "min_elevation_m": 2.72,
+          "max_elevation_m": 3.1,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": false,
+          "segment_class_breakdown_m": {
+            "street": 59.96
+          },
+          "segment_count": 1,
+          "cue_count": 2,
+          "cue_types": [
+            "start",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 14,
+          "null_samples": 0
+        }
+      },
+      "diff": {
+        "distance_delta_m": 0.0,
+        "ascent_delta_m": 0.0,
+        "max_elevation_delta_m": 0.0,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "baseline": [],
+          "elevation_aware": []
+        },
+        "key_differences": [
+          "Both arms follow the same path (59.96 m).",
+          "Heights compare the baseline terrain_dtm_v1 profile against the elevation_aware structural_fusion_v1 profile on the same horizontal positions.",
+          "Segments use osm_raw classes for baseline and semantic classes for elevation_aware."
+        ]
+      }
+    },
+    {
+      "id": "S4B",
+      "endpoint": "/api/compare",
+      "arms": {
+        "baseline": {
+          "distance_m": 266.41,
+          "cost_equiv_m": 266.41,
+          "profile_complete": true,
+          "profile_covered_distance_m": 266.41,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 5.46,
+          "min_elevation_m": 1.73,
+          "max_elevation_m": 7.2,
+          "elevation_model": "terrain_dtm_v1",
+          "classification_model": "osm_raw",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": false,
+          "segment_class_breakdown_m": {
+            "footway": 41.43,
+            "secondary": 224.98
+          },
+          "segment_count": 3,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "turn",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 63,
+          "null_samples": 0
+        },
+        "elevation_aware": {
+          "distance_m": 266.41,
+          "cost_equiv_m": 266.41,
+          "profile_complete": true,
+          "profile_covered_distance_m": 266.41,
+          "total_ascent_m": 0.0,
+          "total_descent_m": 5.46,
+          "min_elevation_m": 1.73,
+          "max_elevation_m": 7.2,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 0,
+          "uses_elevated_structure": false,
+          "segment_class_breakdown_m": {
+            "street": 266.41
+          },
+          "segment_count": 3,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "turn",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [],
+          "warnings": [],
+          "profile_samples": 63,
+          "null_samples": 0
+        }
+      },
+      "diff": {
+        "distance_delta_m": 0.0,
+        "ascent_delta_m": 0.0,
+        "max_elevation_delta_m": 0.0,
+        "snapping_layer_changed": {
+          "origin": false,
+          "destination": false
+        },
+        "valid_access_connectors_used": {
+          "baseline": [],
+          "elevation_aware": []
+        },
+        "key_differences": [
+          "Both arms follow the same path (266.41 m).",
+          "Heights compare the baseline terrain_dtm_v1 profile against the elevation_aware structural_fusion_v1 profile on the same horizontal positions.",
+          "Segments use osm_raw classes for baseline and semantic classes for elevation_aware."
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "endpoint": "/api/route",
+      "arms": {
+        "route": {
+          "distance_m": 198.22,
+          "cost_equiv_m": 213.82,
+          "profile_complete": false,
+          "profile_covered_distance_m": 185.98,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": 11.02,
+          "max_elevation_m": 11.54,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 1,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "street": 2.24,
+            "elevator": 0.0,
+            "elevated-path": 195.98
+          },
+          "segment_count": 4,
+          "cue_count": 4,
+          "cue_types": [
+            "start",
+            "vertical_entry",
+            "turn",
+            "arrival"
+          ],
+          "vertical_cues": [
+            {
+              "cue_type": "vertical_entry",
+              "segment_class": "elevator",
+              "distance_m": 2.24,
+              "elevation_change_m": null,
+              "instruction": "Take the elevator up to the High Line. Mapped lift connectivity does not establish current elevator availability. This step-free link is mapped connectivity, not a check of live operation or wheelchair compliance. The height change here is unknown."
+            }
+          ],
+          "warnings": [
+            "partial_elevation_profile",
+            "unknown_connector_cost",
+            "step_free_data_limited"
+          ],
+          "profile_samples": 59,
+          "null_samples": 6
+        }
+      },
+      "diff": null
+    },
+    {
+      "id": "S6",
+      "endpoint": "/api/route",
+      "arms": {
+        "route": {
+          "distance_m": 2372.93,
+          "cost_equiv_m": 2406.6,
+          "profile_complete": false,
+          "profile_covered_distance_m": 1867.35,
+          "total_ascent_m": null,
+          "total_descent_m": null,
+          "min_elevation_m": 11.96,
+          "max_elevation_m": 41.88,
+          "elevation_model": "structural_fusion_v1",
+          "classification_model": "semantic",
+          "vertical_transitions_count": 2,
+          "uses_elevated_structure": true,
+          "segment_class_breakdown_m": {
+            "street": 84.39,
+            "ramp": 513.33,
+            "bridge": 1775.21
+          },
+          "segment_count": 6,
+          "cue_count": 6,
+          "cue_types": [
+            "start",
+            "vertical_entry",
+            "sustained_grade",
+            "sustained_grade",
+            "vertical_exit",
+            "arrival"
+          ],
+          "vertical_cues": [
+            {
+              "cue_type": "vertical_entry",
+              "segment_class": "ramp",
+              "distance_m": 61.49,
+              "elevation_change_m": 1.2,
+              "instruction": "Follow the ramp up to the Brooklyn Bridge promenade via the Centre Street promenade approach, climbing about 1.2 m. This step-free link is mapped connectivity, not a check of live operation or wheelchair compliance."
+            },
+            {
+              "cue_type": "vertical_exit",
+              "segment_class": "ramp",
+              "distance_m": 1868.74,
+              "elevation_change_m": -5.4,
+              "instruction": "Follow the ramp down to street level at Tillary and Adams streets, descending about 5.4 m. This step-free link is mapped connectivity, not a check of live operation or wheelchair compliance."
+            }
+          ],
+          "warnings": [
+            "partial_elevation_profile",
+            "step_free_data_limited"
+          ],
+          "profile_samples": 636,
+          "null_samples": 110
+        }
+      },
+      "diff": null
+    }
+  ],
+  "additional_checks": [
+    {
+      "check": "Mismatched cache graph_version",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_stale_graph_binding_is_reported_not_raised",
+        "test_api.py::test_missing_elevation_assets_degrade_without_503",
+        "test_api.py::test_stale_anchors_make_a_site_partial"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_stale_graph_binding_is_reported_not_raised": "passed",
+        "tests/test_api.py::test_missing_elevation_assets_degrade_without_503": "passed",
+        "tests/test_api.py::test_stale_anchors_make_a_site_partial": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Unsupported elevation source datum",
+      "status": "pass",
+      "test_selectors": [
+        "test_structural_assets.py::test_incompatible_or_unverified_datum_is_rejected"
+      ],
+      "test_outcomes": {
+        "tests/test_structural_assets.py::test_incompatible_or_unverified_datum_is_rejected[vertical_datum-MHW]": "passed",
+        "tests/test_structural_assets.py::test_incompatible_or_unverified_datum_is_rejected[vertical_datum_verified-False]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Valid negative terrain",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_midspan_terrain_stays_a_negative_number_at_the_witness_node",
+        "test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_midspan_terrain_stays_a_negative_number_at_the_witness_node": "passed",
+        "tests/test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Provider no-data sentinel",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Valid zero terrain height",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Interior cache interpolation",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_grid_posts_bilinear_cells_and_boundaries_are_deterministic"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_grid_posts_bilinear_cells_and_boundaries_are_deterministic": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Interpolation with a missing contributor",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_cell_with_a_null_corner_returns_null"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_cell_with_a_null_corner_returns_null": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Structural anchor on a wrong surface",
+      "status": "pass",
+      "test_selectors": [
+        "test_structural_assets.py::test_wrong_surface_class_is_rejected_at_load",
+        "test_structural_assets.py::test_anchor_on_a_ground_street_way_is_rejected_against_the_graph"
+      ],
+      "test_outcomes": {
+        "tests/test_structural_assets.py::test_wrong_surface_class_is_rejected_at_load[street]": "passed",
+        "tests/test_structural_assets.py::test_wrong_surface_class_is_rejected_at_load[underpass]": "passed",
+        "tests/test_structural_assets.py::test_anchor_on_a_ground_street_way_is_rejected_against_the_graph": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Unknown height between two known points",
+      "status": "pass",
+      "test_selectors": [
+        "test_profiles.py::test_null_gap_never_invents_ascent"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_null_gap_never_invents_ascent": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Reversed stair connector",
+      "status": "pass",
+      "test_selectors": [
+        "test_profiles.py::test_connectors_reverse_exactly",
+        "test_navigation.py::test_reversed_route_swaps_entry_and_exit"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_connectors_reverse_exactly[S2A-high-line:stairs:277945798]": "passed",
+        "tests/test_profiles.py::test_connectors_reverse_exactly[S6-brooklyn-bridge:ramp:46177118]": "passed",
+        "tests/test_navigation.py::test_reversed_route_swaps_entry_and_exit": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Point elevator",
+      "status": "pass",
+      "test_selectors": [
+        "test_profiles.py::test_point_lift_has_two_samples_at_one_distance_and_null_grade",
+        "test_classification.py::test_point_lift_is_its_own_point_segment",
+        "test_api.py::test_route_response_shape_and_coordinate_order"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_point_lift_has_two_samples_at_one_distance_and_null_grade": "passed",
+        "tests/test_classification.py::test_point_lift_is_its_own_point_segment": "passed",
+        "tests/test_api.py::test_route_response_shape_and_coordinate_order": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Profile final distance",
+      "status": "pass",
+      "test_selectors": [
+        "test_profiles.py::test_every_arm_profile_follows_its_route",
+        "test_m3_acceptance.py::test_m3_http_fixture_acceptance"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_every_arm_profile_follows_its_route": "passed",
+        "tests/test_m3_acceptance.py::test_m3_http_fixture_acceptance": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Segmented route length",
+      "status": "pass",
+      "test_selectors": [
+        "test_classification.py::test_segments_conserve_length_order_and_profile_binding",
+        "test_api.py::test_route_response_shape_and_coordinate_order"
+      ],
+      "test_outcomes": {
+        "tests/test_classification.py::test_segments_conserve_length_order_and_profile_binding": "passed",
+        "tests/test_api.py::test_route_response_shape_and_coordinate_order": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Cue names",
+      "status": "pass",
+      "test_selectors": [
+        "test_navigation.py::test_s2b_names_the_traversed_stairs_never_west_28th",
+        "test_api.py::test_s2b_public_diff_is_second_minus_first"
+      ],
+      "test_outcomes": {
+        "tests/test_navigation.py::test_s2b_names_the_traversed_stairs_never_west_28th": "passed",
+        "tests/test_api.py::test_s2b_public_diff_is_second_minus_first": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Cue ordering",
+      "status": "pass",
+      "test_selectors": [
+        "test_navigation.py::test_cues_are_ordered_bounded_and_t08_shaped"
+      ],
+      "test_outcomes": {
+        "tests/test_navigation.py::test_cues_are_ordered_bounded_and_t08_shaped": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Compare sign",
+      "status": "pass",
+      "test_selectors": [
+        "test_api.py::test_s2b_public_diff_is_second_minus_first"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_s2b_public_diff_is_second_minus_first": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Mixed comparison failure",
+      "status": "pass",
+      "test_selectors": [
+        "test_api.py::test_one_failing_arm_returns_200_with_null_diff"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_one_failing_arm_returns_200_with_null_diff": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Non-preset API input",
+      "status": "pass",
+      "test_selectors": [
+        "test_api.py::test_non_preset_routes_are_enriched",
+        "test_structural_elevation.py::test_arbitrary_non_preset_deck_routes_profile_from_the_asset"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_non_preset_routes_are_enriched[standard_2d-high-line-origin0-destination0]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[standard_2d-brooklyn-bridge-origin1-destination1]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[elevation_aware-high-line-origin0-destination0]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[elevation_aware-brooklyn-bridge-origin1-destination1]": "passed",
+        "tests/test_structural_elevation.py::test_arbitrary_non_preset_deck_routes_profile_from_the_asset[high-line-high-line:1169896439:10.0-high-line:1501251547:100.0]": "passed",
+        "tests/test_structural_elevation.py::test_arbitrary_non_preset_deck_routes_profile_from_the_asset[brooklyn-bridge-brooklyn-bridge:808611022:100.0-brooklyn-bridge:439842790:100.0]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "check": "Offline application request",
+      "status": "pass",
+      "test_selectors": [
+        "test_terrain_caches.py::test_cache_loading_and_lookup_need_no_network",
+        "test_profiles.py::test_profiles_are_deterministic_offline_and_leave_the_graph_untouched",
+        "test_api.py::test_api_runs_offline_concurrently_and_deterministically"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_cache_loading_and_lookup_need_no_network": "passed",
+        "tests/test_profiles.py::test_profiles_are_deterministic_offline_and_leave_the_graph_untouched": "passed",
+        "tests/test_api.py::test_api_runs_offline_concurrently_and_deterministically": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ],
+  "exit_gates": [
+    {
+      "id": "M3-V01",
+      "requirement": "M2 compatibility",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m3_contract.py",
+        "test_scenarios.py::test_pinned_scenario_acceptance",
+        "test_scenarios.py::test_independent_graph_regressions",
+        "test_m3_acceptance.py::test_m3_provenance_lock"
+      ],
+      "test_outcomes": {
+        "tests/test_m3_contract.py::test_fixture_staging_is_35_m2_and_ten_exact_deferred_checks": "passed",
+        "tests/test_m3_contract.py::test_committed_m2_evidence_still_matches_the_live_build": "passed",
+        "tests/test_m3_contract.py::test_t08_contract_terms_are_present_in_the_architecture": "passed",
+        "tests/test_m3_contract.py::test_internal_comparison_delta_is_first_minus_second": "passed",
+        "tests/test_m3_contract.py::test_height_witnesses_lie_on_both_routed_arms[S1-hl_w19_crossing-674.37-350563861]": "passed",
+        "tests/test_m3_contract.py::test_height_witnesses_lie_on_both_routed_arms[S3-bb_midspan-971.18-375157261]": "passed",
+        "tests/test_m3_contract.py::test_bridge_walking_height_stays_unknown_in_pinned_evidence": "passed",
+        "tests/test_m3_contract.py::test_m3_lock_document_records_the_resolved_decisions": "passed",
+        "tests/test_scenarios.py::test_pinned_scenario_acceptance": "passed",
+        "tests/test_scenarios.py::test_independent_graph_regressions": "passed",
+        "tests/test_m3_acceptance.py::test_m3_provenance_lock": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V02",
+      "requirement": "Terrain-cache readiness",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_terrain_caches.py"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_caches_bind_to_live_graphs_and_cover_their_bounds[high-line]": "passed",
+        "tests/test_terrain_caches.py::test_caches_bind_to_live_graphs_and_cover_their_bounds[brooklyn-bridge]": "passed",
+        "tests/test_terrain_caches.py::test_report_separates_native_resolution_from_grid_spacing[high-line]": "passed",
+        "tests/test_terrain_caches.py::test_report_separates_native_resolution_from_grid_spacing[brooklyn-bridge]": "passed",
+        "tests/test_terrain_caches.py::test_report_residuals_cover_every_epqs_sample": "passed",
+        "tests/test_terrain_caches.py::test_terrain_witnesses_land_in_their_windows[bb_midspan]": "passed",
+        "tests/test_terrain_caches.py::test_terrain_witnesses_land_in_their_windows[hl_w19_crossing]": "passed",
+        "tests/test_terrain_caches.py::test_midspan_terrain_stays_a_negative_number_at_the_witness_node": "passed",
+        "tests/test_terrain_caches.py::test_grid_posts_bilinear_cells_and_boundaries_are_deterministic": "passed",
+        "tests/test_terrain_caches.py::test_cell_with_a_null_corner_returns_null": "passed",
+        "tests/test_terrain_caches.py::test_sentinels_zero_and_negative_heights_on_a_real_cache_slice": "passed",
+        "tests/test_terrain_caches.py::test_stale_graph_binding_is_reported_not_raised": "passed",
+        "tests/test_terrain_caches.py::test_m1_evidence_samples_are_untouched": "passed",
+        "tests/test_terrain_caches.py::test_cache_loading_and_lookup_need_no_network": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V03",
+      "requirement": "Structural elevation",
+      "rating": "CONDITIONAL",
+      "condition": "Brooklyn Bridge main span 375157261 has no qualified walking control (Tier 4). Heights there are null with partial_elevation_profile, and the bridge profile is not complete.",
+      "test_selectors": [
+        "test_structural_assets.py",
+        "test_structural_elevation.py"
+      ],
+      "test_outcomes": {
+        "tests/test_structural_assets.py::test_asset_binds_to_live_graphs_without_violations[high-line]": "passed",
+        "tests/test_structural_assets.py::test_asset_binds_to_live_graphs_without_violations[brooklyn-bridge]": "passed",
+        "tests/test_structural_assets.py::test_every_control_carries_the_mandatory_attributes": "passed",
+        "tests/test_structural_assets.py::test_controls_sit_on_elevated_surfaces_of_their_graph": "passed",
+        "tests/test_structural_assets.py::test_west_19th_street_deck_control_meets_m3_a01": "passed",
+        "tests/test_structural_assets.py::test_documented_spot_checks_reproduce": "passed",
+        "tests/test_structural_assets.py::test_chelsea_market_passage_keeps_deck_continuity": "passed",
+        "tests/test_structural_assets.py::test_brooklyn_bridge_span_is_tier4_unsupported": "passed",
+        "tests/test_structural_assets.py::test_raised_promenade_approaches_carry_deck_controls[808611019]": "passed",
+        "tests/test_structural_assets.py::test_raised_promenade_approaches_carry_deck_controls[40534362]": "passed",
+        "tests/test_structural_assets.py::test_promenade_controls_never_take_bare_earth_heights": "passed",
+        "tests/test_structural_assets.py::test_unsupported_intervals_never_carry_point_heights": "passed",
+        "tests/test_structural_assets.py::test_long_gaps_are_not_bridged_and_short_gaps_are": "passed",
+        "tests/test_structural_assets.py::test_wrong_surface_class_is_rejected_at_load[street]": "passed",
+        "tests/test_structural_assets.py::test_wrong_surface_class_is_rejected_at_load[underpass]": "passed",
+        "tests/test_structural_assets.py::test_anchor_on_a_ground_street_way_is_rejected_against_the_graph": "passed",
+        "tests/test_structural_assets.py::test_incompatible_or_unverified_datum_is_rejected[vertical_datum-MHW]": "passed",
+        "tests/test_structural_assets.py::test_incompatible_or_unverified_datum_is_rejected[vertical_datum_verified-False]": "passed",
+        "tests/test_structural_assets.py::test_terrain_confidence_and_fabricated_bounded_points_are_rejected": "passed",
+        "tests/test_structural_assets.py::test_tier4_interval_cannot_permit_interpolation": "passed",
+        "tests/test_structural_assets.py::test_stale_binding_degrades_instead_of_raising": "passed",
+        "tests/test_structural_assets.py::test_asset_is_geographic_not_per_fixture": "passed",
+        "tests/test_structural_assets.py::test_loading_and_lookup_need_no_network": "passed",
+        "tests/test_structural_elevation.py::test_contexts_bind_both_assets_for_both_sites": "passed",
+        "tests/test_structural_elevation.py::test_overlapping_coordinates_keep_deck_and_terrain_apart": "passed",
+        "tests/test_structural_elevation.py::test_ground_edges_ignore_overhead_structural_controls": "passed",
+        "tests/test_structural_elevation.py::test_chelsea_market_passages_bracket_on_the_deck[277885765]": "passed",
+        "tests/test_structural_elevation.py::test_chelsea_market_passages_bracket_on_the_deck[277945776]": "passed",
+        "tests/test_structural_elevation.py::test_chelsea_market_passages_bracket_on_the_deck[277951750]": "passed",
+        "tests/test_structural_elevation.py::test_forbidden_passages_stay_null[304580881]": "passed",
+        "tests/test_structural_elevation.py::test_forbidden_passages_stay_null[975459587]": "passed",
+        "tests/test_structural_elevation.py::test_forbidden_passages_stay_null[1234760704]": "passed",
+        "tests/test_structural_elevation.py::test_brooklyn_bridge_tier4_span_is_null_never_terrain": "passed",
+        "tests/test_structural_elevation.py::test_supported_bridge_controls_and_dumbo_return_heights": "passed",
+        "tests/test_structural_elevation.py::test_below_ground_lift_landing_has_no_terrain_substitute": "passed",
+        "tests/test_structural_elevation.py::test_arbitrary_non_preset_deck_routes_profile_from_the_asset[high-line-high-line:1169896439:10.0-high-line:1501251547:100.0]": "passed",
+        "tests/test_structural_elevation.py::test_arbitrary_non_preset_deck_routes_profile_from_the_asset[brooklyn-bridge-brooklyn-bridge:808611022:100.0-brooklyn-bridge:439842790:100.0]": "passed",
+        "tests/test_structural_elevation.py::test_missing_assets_degrade_to_nulls_without_raising": "passed",
+        "tests/test_structural_elevation.py::test_stale_assets_are_ignored_for_that_site": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V04",
+      "requirement": "Connector elevation",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_profiles.py::test_connectors_reverse_exactly",
+        "test_profiles.py::test_point_lift_has_two_samples_at_one_distance_and_null_grade",
+        "test_profiles.py::test_unknown_connector_landing_stays_null",
+        "test_profiles.py::test_s2a_stairs_climb_from_terrain_to_deck",
+        "test_profiles.py::test_non_connector_jump_is_a_discontinuity_not_ascent"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_connectors_reverse_exactly[S2A-high-line:stairs:277945798]": "passed",
+        "tests/test_profiles.py::test_connectors_reverse_exactly[S6-brooklyn-bridge:ramp:46177118]": "passed",
+        "tests/test_profiles.py::test_point_lift_has_two_samples_at_one_distance_and_null_grade": "passed",
+        "tests/test_profiles.py::test_unknown_connector_landing_stays_null": "passed",
+        "tests/test_profiles.py::test_s2a_stairs_climb_from_terrain_to_deck": "passed",
+        "tests/test_profiles.py::test_non_connector_jump_is_a_discontinuity_not_ascent": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V05",
+      "requirement": "Profile correctness",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_profiles.py::test_every_arm_profile_follows_its_route",
+        "test_profiles.py::test_partial_edges_sample_their_sliced_geometry",
+        "test_profiles.py::test_witnesses_have_exact_samples_and_sources",
+        "test_profiles.py::test_held_geometry_contrasts_terrain_and_deck"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_every_arm_profile_follows_its_route": "passed",
+        "tests/test_profiles.py::test_partial_edges_sample_their_sliced_geometry": "passed",
+        "tests/test_profiles.py::test_witnesses_have_exact_samples_and_sources": "passed",
+        "tests/test_profiles.py::test_held_geometry_contrasts_terrain_and_deck": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V06",
+      "requirement": "Elevation statistics",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_profiles.py::test_null_gap_never_invents_ascent",
+        "test_profiles.py::test_complete_profile_totals_and_reversal",
+        "test_profiles.py::test_flat_profile_has_zero_ascent_and_grade",
+        "test_profiles.py::test_zero_run_lift_gain_counts_with_null_grade",
+        "test_profiles.py::test_terrain_hysteresis_suppresses_small_reversals_and_keeps_net_change",
+        "test_profiles.py::test_grades_are_finite_and_null_where_undefined",
+        "test_profiles.py::test_slice_summary_matches_segment_contract"
+      ],
+      "test_outcomes": {
+        "tests/test_profiles.py::test_null_gap_never_invents_ascent": "passed",
+        "tests/test_profiles.py::test_complete_profile_totals_and_reversal": "passed",
+        "tests/test_profiles.py::test_flat_profile_has_zero_ascent_and_grade": "passed",
+        "tests/test_profiles.py::test_zero_run_lift_gain_counts_with_null_grade": "passed",
+        "tests/test_profiles.py::test_terrain_hysteresis_suppresses_small_reversals_and_keeps_net_change": "passed",
+        "tests/test_profiles.py::test_grades_are_finite_and_null_where_undefined": "passed",
+        "tests/test_profiles.py::test_slice_summary_matches_segment_contract": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V07",
+      "requirement": "Provenance",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_terrain_caches.py::test_report_separates_native_resolution_from_grid_spacing",
+        "test_terrain_caches.py::test_m1_evidence_samples_are_untouched",
+        "test_structural_assets.py::test_every_control_carries_the_mandatory_attributes",
+        "test_profiles.py::test_public_profile_is_t08_shaped_and_json_safe"
+      ],
+      "test_outcomes": {
+        "tests/test_terrain_caches.py::test_report_separates_native_resolution_from_grid_spacing[high-line]": "passed",
+        "tests/test_terrain_caches.py::test_report_separates_native_resolution_from_grid_spacing[brooklyn-bridge]": "passed",
+        "tests/test_terrain_caches.py::test_m1_evidence_samples_are_untouched": "passed",
+        "tests/test_structural_assets.py::test_every_control_carries_the_mandatory_attributes": "passed",
+        "tests/test_profiles.py::test_public_profile_is_t08_shaped_and_json_safe": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V08",
+      "requirement": "Segment classification",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_classification.py"
+      ],
+      "test_outcomes": {
+        "tests/test_classification.py::test_models_and_class_sets": "passed",
+        "tests/test_classification.py::test_segments_conserve_length_order_and_profile_binding": "passed",
+        "tests/test_classification.py::test_public_segments_and_features_follow_t08": "passed",
+        "tests/test_classification.py::test_connector_edges_inherit_the_connector_class": "passed",
+        "tests/test_classification.py::test_covered_chelsea_market_passages_stay_elevated": "passed",
+        "tests/test_classification.py::test_s3_keeps_the_bridge_and_one_dumbo_staircase": "passed",
+        "tests/test_classification.py::test_elevated_and_street_arms_are_distinguishable": "passed",
+        "tests/test_classification.py::test_ground_route_by_the_bridge_has_no_proximity_underpass": "passed",
+        "tests/test_classification.py::test_point_lift_is_its_own_point_segment": "passed",
+        "tests/test_classification.py::test_segments_split_on_name_and_turn_but_not_per_edge": "passed",
+        "tests/test_classification.py::test_coincident_route_has_no_segments": "passed",
+        "tests/test_classification.py::test_classification_leaves_the_graph_untouched": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V09",
+      "requirement": "Cue engine",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_navigation.py"
+      ],
+      "test_outcomes": {
+        "tests/test_navigation.py::test_cues_are_ordered_bounded_and_t08_shaped": "passed",
+        "tests/test_navigation.py::test_baseline_uses_only_start_turn_and_arrival": "passed",
+        "tests/test_navigation.py::test_m4_cue_capabilities_pass_now": "passed",
+        "tests/test_navigation.py::test_entry_fires_at_the_start_of_the_climb": "passed",
+        "tests/test_navigation.py::test_s2b_names_the_traversed_stairs_never_west_28th": "passed",
+        "tests/test_navigation.py::test_reversed_route_swaps_entry_and_exit": "passed",
+        "tests/test_navigation.py::test_s5_lift_is_an_elevator_entry_with_no_invented_height": "passed",
+        "tests/test_navigation.py::test_bridge_cues_claim_no_height_over_the_tier4_span[key0]": "passed",
+        "tests/test_navigation.py::test_bridge_cues_claim_no_height_over_the_tier4_span[key1]": "passed",
+        "tests/test_navigation.py::test_dumbo_and_tillary_exits_carry_known_descents": "passed",
+        "tests/test_navigation.py::test_long_corridors_do_not_spam_cues": "passed",
+        "tests/test_navigation.py::test_held_geometry_aware_cues_add_structure_context": "passed",
+        "tests/test_navigation.py::test_underpasses_announce_only_verified_structures": "passed",
+        "tests/test_navigation.py::test_warnings_use_the_locked_codes[key0-expected0]": "passed",
+        "tests/test_navigation.py::test_warnings_use_the_locked_codes[key1-expected1]": "passed",
+        "tests/test_navigation.py::test_warnings_use_the_locked_codes[key2-expected2]": "passed",
+        "tests/test_navigation.py::test_warnings_use_the_locked_codes[key3-expected3]": "passed",
+        "tests/test_navigation.py::test_auto_level_ambiguity_warning": "passed",
+        "tests/test_navigation.py::test_zero_distance_trip_reports_start_and_arrival": "passed",
+        "tests/test_navigation.py::test_cues_are_deterministic": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V10",
+      "requirement": "Route API",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_api.py::test_route_response_shape_and_coordinate_order",
+        "test_api.py::test_baseline_nulls_preference_and_lists_explicit_ignored_fields",
+        "test_api.py::test_responses_are_finite_json",
+        "test_api.py::test_non_preset_routes_are_enriched"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_route_response_shape_and_coordinate_order": "passed",
+        "tests/test_api.py::test_baseline_nulls_preference_and_lists_explicit_ignored_fields": "passed",
+        "tests/test_api.py::test_responses_are_finite_json": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[standard_2d-high-line-origin0-destination0]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[standard_2d-brooklyn-bridge-origin1-destination1]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[elevation_aware-high-line-origin0-destination0]": "passed",
+        "tests/test_api.py::test_non_preset_routes_are_enriched[elevation_aware-brooklyn-bridge-origin1-destination1]": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V11",
+      "requirement": "Comparison API",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_api.py::test_s2b_public_diff_is_second_minus_first",
+        "test_api.py::test_equal_distance_comparisons_stay_visible",
+        "test_api.py::test_held_geometry_contrast_reaches_the_http_profile",
+        "test_api.py::test_one_failing_arm_returns_200_with_null_diff"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_s2b_public_diff_is_second_minus_first": "passed",
+        "tests/test_api.py::test_equal_distance_comparisons_stay_visible[S1]": "passed",
+        "tests/test_api.py::test_equal_distance_comparisons_stay_visible[S3]": "passed",
+        "tests/test_api.py::test_equal_distance_comparisons_stay_visible[S4A]": "passed",
+        "tests/test_api.py::test_equal_distance_comparisons_stay_visible[S4B]": "passed",
+        "tests/test_api.py::test_held_geometry_contrast_reaches_the_http_profile": "passed",
+        "tests/test_api.py::test_one_failing_arm_returns_200_with_null_diff": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V12",
+      "requirement": "Lifecycle and error handling",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_api.py::test_health_reports_ready_verified_graphs",
+        "test_api.py::test_assets_load_once_and_are_reused",
+        "test_api.py::test_before_startup_nothing_is_served",
+        "test_api.py::test_failed_manifest_is_not_ready",
+        "test_api.py::test_missing_elevation_assets_degrade_without_503",
+        "test_api.py::test_scenarios_list_every_pinned_preset",
+        "test_api.py::test_invalid_requests_use_the_t08_envelope",
+        "test_api.py::test_outside_coverage_is_404",
+        "test_api.py::test_no_snap_and_no_path_details",
+        "test_api.py::test_unhandled_errors_return_a_generic_500_envelope",
+        "test_api.py::test_api_runs_offline_concurrently_and_deterministically"
+      ],
+      "test_outcomes": {
+        "tests/test_api.py::test_health_reports_ready_verified_graphs": "passed",
+        "tests/test_api.py::test_assets_load_once_and_are_reused": "passed",
+        "tests/test_api.py::test_before_startup_nothing_is_served": "passed",
+        "tests/test_api.py::test_failed_manifest_is_not_ready": "passed",
+        "tests/test_api.py::test_missing_elevation_assets_degrade_without_503": "passed",
+        "tests/test_api.py::test_scenarios_list_every_pinned_preset": "passed",
+        "tests/test_api.py::test_invalid_requests_use_the_t08_envelope[/api/route-body0-surprise]": "passed",
+        "tests/test_api.py::test_invalid_requests_use_the_t08_envelope[/api/route-body1-origin.lat]": "passed",
+        "tests/test_api.py::test_invalid_requests_use_the_t08_envelope[/api/route-body2-mode]": "passed",
+        "tests/test_api.py::test_invalid_requests_use_the_t08_envelope[/api/compare-body3-comparison_type]": "passed",
+        "tests/test_api.py::test_invalid_requests_use_the_t08_envelope[/api/compare-body4-mode]": "passed",
+        "tests/test_api.py::test_outside_coverage_is_404[body0]": "passed",
+        "tests/test_api.py::test_outside_coverage_is_404[body1]": "passed",
+        "tests/test_api.py::test_no_snap_and_no_path_details": "passed",
+        "tests/test_api.py::test_unhandled_errors_return_a_generic_500_envelope": "passed",
+        "tests/test_api.py::test_api_runs_offline_concurrently_and_deterministically": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V13",
+      "requirement": "Fixture acceptance",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m3_acceptance.py::test_m3_http_fixture_acceptance",
+        "test_profiles.py::test_all_five_pinned_m3_assertions_pass",
+        "test_navigation.py::test_m4_cue_capabilities_pass_now"
+      ],
+      "test_outcomes": {
+        "tests/test_m3_acceptance.py::test_m3_http_fixture_acceptance": "passed",
+        "tests/test_profiles.py::test_all_five_pinned_m3_assertions_pass": "passed",
+        "tests/test_navigation.py::test_m4_cue_capabilities_pass_now": "passed"
+      },
+      "missing_test_selectors": []
+    },
+    {
+      "id": "M3-V14",
+      "requirement": "M4 readiness",
+      "rating": "PASS",
+      "condition": null,
+      "test_selectors": [
+        "test_m3_acceptance.py::test_m4_handoff_document_freezes_the_contract"
+      ],
+      "test_outcomes": {
+        "tests/test_m3_acceptance.py::test_m4_handoff_document_freezes_the_contract": "passed"
+      },
+      "missing_test_selectors": []
+    }
+  ],
+  "engineering_decisions": [
+    "Terrain lattice: 15 m posts from the 1 m USGS 3DEP NY_CMPG_2013 DEM, each the median of 9 × 9 native cells, chosen by RMSE against 1,500 random graph nodes, not by the witnesses. A 4 m pit near West 19th Street leaves that witness at 1.7145 m (1.715 m in the API), just inside the 1.7 m floor.",
+    "Brooklyn Bridge Tier 4: the USGS EPT centreline arch (about 44.8 m crest) declares no vertical datum and has only unclassified returns, and NOAA 2017 class 17 has a void over the span, so way 375157261 stays unsupported.",
+    "The at-grade promenade tie heuristic was dropped. The six promenade ends are embankment=yes and sit 1.4–26.6 m above the terrain cache, so they carry deck controls.",
+    "The repository contract was followed over the task briefs: 5 m profile spacing and a 0.3 m ground hysteresis (architecture §3.5, methodology §4.1), a null height for the below-ground West 14th lift landing, 40° turns, sustained grades of 80 m at 2.5%, disclosures inside cue text, and ignored_fields only for caller-supplied non-default values.",
+    "Bugs found and fixed before exit: the densify loop reordered samples, a connector landing ignored the node's own below-ground surface, turns at connector joints split segments, and comparison text repeated connector IDs."
+  ],
+  "risks": [
+    {
+      "risk": "Brooklyn Bridge main span 375157261 walking height is unsupported (Tier 4).",
+      "severity": "High",
+      "follow_up": "Acquire a NAVD88 promenade survey or a classified, datum-declared lidar profile and run the seven-step change control."
+    },
+    {
+      "risk": "West 14th Street lift lower approach is a layer=-1 passage, so its height delta is unknown.",
+      "severity": "Medium",
+      "follow_up": "Add a surveyed landing height or indoor floor model."
+    },
+    {
+      "risk": "West 26th Street stairs carry an audited temporary reconstruction closure. West 28th, West 23rd lift and West 34th spur stay unresolved.",
+      "severity": "Medium",
+      "follow_up": "Recheck operator access before M4 demos and refresh the audit."
+    },
+    {
+      "risk": "Step-free results are static mapped connectivity, not live elevator or wheelchair status.",
+      "severity": "Medium",
+      "follow_up": "Integrate a live accessibility or outage feed if one becomes available."
+    },
+    {
+      "risk": "West 19th Street terrain witness sits 0.0145 m above its 1.7 m floor.",
+      "severity": "Low",
+      "follow_up": "Keep the witness-independent kernel. A finer lattice would need a loader that accepts a non-uniform grid."
+    }
+  ]
+}

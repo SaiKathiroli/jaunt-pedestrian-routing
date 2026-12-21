@@ -37,7 +37,7 @@ def require_ready(state: AppState) -> None:
         raise ApiError(503, "graph_unavailable", "The routing graphs are not loaded.", {
             "manifest_status": state.manifest_status,
             "loaded_sites": sorted(site.value for site in state.graphs),
-            "reason": state.failure,
+            "reason": state.failure.split(":", 1)[0] if state.failure else None,
         })
 
 
