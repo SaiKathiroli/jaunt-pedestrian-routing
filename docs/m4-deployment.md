@@ -100,6 +100,24 @@ The live checks were repeated on a clean export of `HEAD` with those files appli
 
 These checks bind to Docker tree digest `3c9608bb3bdf875ef01cb9115069fbbd1368a645e96960547bde2e2f53c3a734`. The M5 final clean-checkout run (M5-T04) still repeats the full deployment check.
 
+## M5 final release candidate (M5-T04, 2026-12-21)
+
+M5-T04 pinned the Linux-only `uvloop 0.24.0` wheel in `constraints.txt`. That file is a build input, so the digest changed.
+
+The full deployment check was repeated from a pure `git archive` export of runtime commit `6dd9144`. Docker started from a clean state, with no prior Jaunt image or container, and the exact `docker compose up` ran on port 8000. Every step passed:
+- the cold build;
+- 503, then 200, then `healthy`;
+- 16 of 16 JSON-identical responses (presets, non-preset requests, negative codes);
+- the four README `curl` lines;
+- the browser pass with screenshots;
+- stop and start, and down and up without a rebuild;
+- `--network none`;
+- the non-root, read-only checks.
+
+The full record is in [the M5 hardening and deployment record](m5-hardening-and-deployment.md).
+
+These checks bind to Docker tree digest `7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c`.
+
 ## Automated guards
 
 `tests/test_m4_docker.py` checks the packaging files without running Docker:

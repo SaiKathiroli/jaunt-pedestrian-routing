@@ -146,3 +146,20 @@ def test_runtime_is_non_root_read_only_and_needs_no_env_or_mounts():
     assert "read_only: true" in compose and "tmpfs:\n      - /tmp" in compose
     for forbidden in ("env_file", ".env", "volumes:", "privileged", "cap_add"):
         assert forbidden not in compose, forbidden
+
+
+def test_release_record_screenshots_and_digest_are_consistent():
+    record = (ROOT / "docs" / "m5-hardening-and-deployment.md").read_text(encoding="utf-8")
+    deployment = (ROOT / "docs" / "m4-deployment.md").read_text(encoding="utf-8")
+    digests = re.findall(r"Docker tree digest `([0-9a-f]{64})`", deployment)
+    assert digests and digests[-1] in record
+    assert "M5-V12, final Docker deployment | **PASS**" in record and "M5-V13, repository hardening | **PASS**" in record
+    commit = re.search(r"Runtime commit `([0-9a-f]{40})`", record).group(1)
+    assert subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=ROOT).returncode == 0
+    for name in ("s1-high-line-held-geometry.png", "s2b-high-line-vs-street.png", "s3-brooklyn-bridge-tier4-gap.png",
+                 "s5-elevator-and-disclosures.png", "s2b-narrow-390px.png"):
+        data = (ROOT / "docs" / "screenshots" / "m5" / name).read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) > 50_000, name
+        assert f"docs/screenshots/m5/{name}" in record, name
+    # M4 historical captures stay untouched.
+    assert subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "docs/screenshots/*.png"], cwd=ROOT).returncode == 0

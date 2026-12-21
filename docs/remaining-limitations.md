@@ -57,6 +57,15 @@ Without West 26th, the elevated preference returns the street route (738.57 m, n
 | Elevation completeness | The lower approach is a `layer=-1` passage. No authoritative height was found for its landing in the time-box (searches of the operator pages and public descriptions give no floor height), so `elevation_change_m` stays null, with `unknown_connector_cost`. No floor height is guessed. |
 | Live availability | The operator chart lists "14th St. (elevator access)" with no closure note. The elevator status page gives no per-location status. A mapped lift is not live operation, so `step_free_data_limited` stays verbatim. |
 
+## Release hardening (M5-T04)
+
+These P2 items were reviewed and left unchanged:
+- **Bridge data:** the Brooklyn Bridge Tier 4 gap, M3-V03 CONDITIONAL.
+- **West 14th lift:** the landing height is unknown.
+- **West 26th stairs:** the dated December 7 snapshot note.
+- **Unread sources:** the LOC HAER NY-18 drawings and the NYS lidar directory returned 403 to automated fetches and stay NOT VERIFIED.
+- **Timings:** startup, readiness and suite durations are measured on one Windows 11 machine with Docker Desktop and will differ elsewhere.
+
 ## Other carried limitations
 
 | Item | Status |
