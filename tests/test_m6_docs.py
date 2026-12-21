@@ -22,7 +22,7 @@ def test_readme_has_the_ten_reviewer_sections_and_real_links():
     for link in re.findall(r"\]\(((?:docs|app)/[^)#]+)", text):
         assert (ROOT / link).exists(), link
     assert "[docs/engineering-writeup.pdf](docs/engineering-writeup.pdf)" in text
-    assert re.search(r"\*\*Demo recording:\*\* pending", text)
+    assert "**Demo recording:** <https://youtu.be/pmOz7Z-sAFY>" in text and "pending" not in text.lower()
     assert "402 passed and 0 skipped" in text and "401 passed and 1 skipped" in text
     assert "NOT VERIFIED" in text and "375157261" in text and "not a live closure or elevator-status service" in text
     assert not OVERCLAIM.search(text)
@@ -77,9 +77,9 @@ def test_hashed_reports_keep_lf_on_windows_checkouts():
 def test_release_audit_records_gates_without_overclaiming_access():
     audit = (ROOT / "docs" / "m6-release-audit.md").read_text(encoding="utf-8")
     assert "f366b3220e7f17c0b114f33eef51794ede2b3eea" in audit and "7c1d6a9a445151d2e3ceb253a469961b8b55e5d983545e594e62779bde84bf1c" in audit
-    assert "| M6-V04 Repository complete and accessible | CONDITIONAL |" in audit
+    assert "| M6-V04 Repository complete and accessible | PASS |" in audit
     assert "### First probe: failed" in audit and "### Recheck after the owner made the repository public: passed" in audit
-    assert "| M6-V08 README independently usable | NOT VERIFIED |" in audit
+    assert "| M6-V08 README independently usable | PASS |" in audit
     assert "**407 passed, 0 skipped**" in audit and "406 passed and 1 failed" in audit
     assert not OVERCLAIM.search(audit)
 
@@ -112,3 +112,6 @@ def test_m6_verdict_follows_the_demo_state():
         assert gates["M6-V10"] == "NOT VERIFIED" and gates["M6-V08"] == "NOT VERIFIED"
     else:
         assert "**Verdict: NOT READY.**" not in report and gates["M6-V10"] == "PASS"
+        assert "**Verdict: READY WITH DOCUMENTED LIMITATIONS.**" in report
+        assert [g for g, s in gates.items() if s != "PASS"] == ["M6-V02"]
+        assert "https://youtu.be/pmOz7Z-sAFY" in report and "https://youtu.be/pmOz7Z-sAFY" in readme

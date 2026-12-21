@@ -202,4 +202,4 @@ Full register: [remaining limitations](docs/remaining-limitations.md).
 ## 10. Engineering write-up and demo
 
 - **Engineering write-up** (two pages): [docs/engineering-writeup.pdf](docs/engineering-writeup.pdf). The source is [docs/engineering-writeup.html](docs/engineering-writeup.html).
-- **Demo recording:** pending. The link will be added here once the recording is made.
+- **Demo recording:** <https://youtu.be/pmOz7Z-sAFY> (8 min 26 s, unlisted on YouTube). The video description has chapters, and corrects two spoken slips: the S1 tooltip position and the S2B entry street.

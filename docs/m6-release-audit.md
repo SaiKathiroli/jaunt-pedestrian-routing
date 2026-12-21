@@ -9,11 +9,11 @@ This file records what was run and observed. M6-T05 carries it into the M6 valid
 | Gate | Status | Basis |
 | --- | --- | --- |
 | M6-V03 Release candidate preserved | PASS | No runtime or build-input change since `6dd9144`; digest unchanged; M2–M4 reports byte-identical to the M5 baseline |
-| M6-V04 Repository complete and accessible | CONDITIONAL | Contents, hygiene and anonymous access pass. The repository failed the first access probe because it was private; the owner made it public and the recheck passed (section 3). Item 15, the demo link, waits for M6-T03 |
+| M6-V04 Repository complete and accessible | PASS | Contents, hygiene and anonymous access pass. The repository failed the first access probe because it was private; the owner made it public and the recheck passed (section 3). Item 15, the demo link, was added on 2026-12-22 |
 | M6-V05 Starts with `docker compose up` | PASS | Clean checkout, README commands verbatim |
 | M6-V06 API reproducible | PASS | All README examples return 200 in bash, PowerShell 7 and Windows PowerShell 5.1 |
 | M6-V07 Regression integrity | PASS | Clean checkout: 407 passed, 0 skipped, after one checkout defect was fixed (below) |
-| M6-V08 README independently usable | NOT VERIFIED | Every step works as written, including the anonymous HTTPS `git clone`. The demo link is still pending (M6-T03) |
+| M6-V08 README independently usable | PASS | Every step works as written, including the anonymous HTTPS `git clone`. The demo link was added to section 10 on 2026-12-22 |
 
 ## 1. Release candidate (M6-V03)
 
@@ -36,7 +36,7 @@ All 15 required items are tracked:
 - **Data:** both OSM extracts, the corridor audits, the manifest, the terrain caches, the structural anchors and the scenario fixtures.
 - **Tests:** `tests/` (42 files).
 - **Documents:** `README.md` and `docs/research.md`; `docs/architecture.md` with 5 files under `docs/decisions/`; the elevation methodology and its follow-up; the failure analysis and the limitations list; the traceability matrix; the M2–M5 reports and the M5 audit documents.
-- **Write-up and demo:** `docs/engineering-writeup.pdf`, and a demo slot in the README (link pending).
+- **Write-up and demo:** `docs/engineering-writeup.pdf`, and the demo link in README section 10 (added 2026-12-22).
 
 Hygiene results:
 
@@ -111,4 +111,4 @@ The whole run was then repeated from a fresh clone of `f366b32`:
 ## 5. Open items
 
 1. **Reviewer access:** closed. The repository is public and the anonymous recheck passed (section 3).
-2. **Demo link (M6-T03):** open. It closes M6-V04 item 15, M6-V08 and traceability rows 18 and 19.
+2. **Demo link (M6-T03):** closed on 2026-12-22. It closed M6-V04 item 15, M6-V08 and traceability rows 18 and 19.

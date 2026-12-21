@@ -114,6 +114,11 @@ def run_m5_audit():
 
         audit["main"] = _drive(node, base, devtools, "main")
         _stop(server)
+        # On Windows the venv python.exe is a launcher; its child can hold the socket a moment after wait()
+        # returns, so poll briefly instead of probing once (M6-T05). A port still open after 5 s still fails.
+        closing = time.monotonic() + 5
+        while _port_open(port) and time.monotonic() < closing:
+            time.sleep(0.1)
         audit["port_closed_after_stop"] = not _port_open(port)
         audit["down"] = _drive(node, base, devtools, "down")
         restarted = time.monotonic()
