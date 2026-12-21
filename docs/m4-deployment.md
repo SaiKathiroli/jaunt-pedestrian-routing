@@ -1,0 +1,77 @@
+# M4 deployment: Docker packaging and live checks (M4-T05)
+
+One Compose service, `jaunt`, packages the FastAPI backend, the offline interface in `app/static` and the pinned `data/` assets, and serves them all on port 8000. The run instructions are in the [README](../README.md).
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `Dockerfile` | Builds the image. |
+| `docker-compose.yml` | Defines the one service. The architecture names it this way; the brief's `compose.yaml` would also be found. |
+| `.dockerignore` | An allow-list, so only the build's own files enter the context. |
+| `constraints.txt` | Pins the exact versions the test suite ran with, so the image resolves the same closure. |
+
+**`Dockerfile`:**
+
+- **Base:** `python:3.11.9-slim-bookworm`, matching the test venv, Python 3.11.9.
+- **Environment:** `PYTHONDONTWRITEBYTECODE`, `PYTHONUNBUFFERED` and `JAUNT_DATA_DIR=/app/data`.
+- **Dependencies:** read from `pyproject.toml` with `tomllib` and installed under `constraints.txt`, so there is one list of them. Dev extras are not installed.
+- **Contents:** copies `app/` and `data/` only.
+- **User:** runs as the non-root user `jaunt` (uid 10001).
+- **Server:** binds `uvicorn app.api.main:app` to `0.0.0.0:8000`.
+- **Healthcheck:** standard-library Python, so no curl is needed. It requires a 200 from `/api/health`. Settings: 5 s interval, 3 s timeout, 90 s start period, 12 retries.
+
+**`docker-compose.yml`:**
+
+- **Ports:** publishes `8000:8000`.
+- **Environment:** sets `JAUNT_DATA_DIR`.
+- **Healthcheck:** repeats the Dockerfile's.
+- **Filesystem:** `read_only: true`, with a tmpfs at `/tmp`.
+- **Nothing external:** no `.env`, no volumes and no other services.
+
+**`.dockerignore`** allows in `pyproject.toml`, `constraints.txt`, `app/` and `data/`, without `__pycache__` or `*.pyc`. That keeps `work/`, `.git`, `tests/`, `docs/` and any venv out of the context.
+
+**Line endings.** `.gitattributes` keeps the build files LF. `data/*.osm` keeps its bytes and `data/*.json` is LF, so the manifest and input hashes verify after a Linux checkout.
+
+## Live evidence (2026-12-21)
+
+**Environment:** Docker 29.9.2 and Compose v5.6.1, through Docker Desktop on Windows 11 (WSL 2 engine, 8 CPUs, 8 GB).
+
+**Clean checkout.** The image was built from a clean export, not the working tree: `git -c core.autocrlf=false archive HEAD`, plus the new uncommitted build files. A file git does not track could not make the build pass.
+
+| Check | Command | Observed |
+| --- | --- | --- |
+| DEP-01 config and build | `docker compose config`, `docker compose build` | Config resolved with no warnings. Build took 28 s with a 48.67 MB context. pip installed the pinned closure: fastapi 0.115.6, starlette 0.41.3, pydantic 2.9.2, pydantic-core 2.23.4, networkx 3.4.2, shapely 2.0.6, numpy 2.4.6, uvicorn 0.32.1, and others. Image `jaunt-pedestrian-routing:local`, 433 MB. |
+| DEP-06 startup readiness | `docker compose up -d`, then polling `/api/health` and `docker inspect` | 1 s: refused, `starting`. 4–6 s: **503** `not_ready` / `unchecked`. 8 s: **200** `ready` / `verified`. 12 s: Docker **healthy**. |
+| DEP-03, DEP-04 data and versions | `GET /api/health` | high-line `88b520b2…`, 6,737 nodes, 15,885 edges. brooklyn-bridge `4628016f…`, 15,920 nodes, 35,447 edges. Both `elevation_status: "available"`. |
+| DEP-02, DEP-05 API and presets | All 8 presets from `/api/scenarios`, replayed against the container and compared with an in-process `TestClient` on the same data | Same scenario list. All 8 returned **200** and were **JSON-identical** to the local responses: S2B `distance_delta_m` −282.77, S3 `ascent_delta_m` null, the S5 lift a `Point`. `no_snap` and `outside_coverage` (both 404) were also identical. All four README `curl` lines returned 200. |
+| DEP-02, DEP-05 browser | Headless Chrome over CDP, `http://localhost:8000/#scenario=…` for all 8 presets | Every preset reached *Ready* and rendered map paths, charts, cue lists and the site table. S5 `data-vertical-entry-action` was `elevator`. **144 requests, all to `localhost:8000`, all 200.** No console errors, warnings or exceptions. |
+| DEP-07 offline runtime (M4-V11) | `docker run --rm --network none --read-only --tmpfs /tmp jaunt-pedestrian-routing:local`, with a Python probe inside | Network interfaces: `lo` only. External DNS (`pypi.org`) failed with `gaierror`. Health went refused → 503 → 200 in 8 s, with both sites `available`. `/api/scenarios` returned 8. All 8 presets returned 200 (S2B −282.77, S5 198.22 m, S6 2,372.93 m). `GET /` returned 200. |
+| DEP-08 stop and restart | `docker compose stop` and `start`; `docker compose down` and `up -d --no-build` | After stop, the port refused connections. After start: 200 and healthy in 11 s. After down, no container remained. After `up --no-build`: 200 and healthy in 10 s, and 8 of 8 presets returned 200. Nothing was rebuilt or regenerated. |
+| Least privilege | `docker exec jaunt-jaunt-1 id`, `touch /app/data/x` | `uid=10001(jaunt)`. Writes fail with `Read-only file system`, and `ReadonlyRootfs=true`. The service ran every check above without writing to disk. |
+
+Offline is proved in two parts:
+
+- **No network:** a container with no network interface serves everything, from inside.
+- **Published container:** the Compose container on port 8000 served a browser whose every request stayed on `localhost:8000`.
+
+A container with `--network none` cannot publish a port, so one run cannot show both.
+
+**Result.** DEP-01 to DEP-08 pass on live evidence. M4-V11 (offline runtime) and M4-V12 (deployment) pass.
+
+**Gaps and differences:**
+
+- **DEP criteria:** the repository docs do not define DEP-01 to DEP-08. They follow the M4-T05 brief, and the architecture and ADR-05 require one self-contained Compose service on port 8000 that serves offline.
+- **uvloop:** this Linux-only extra of `uvicorn[standard]` resolved to 0.24.0 in the image. It is outside `constraints.txt`, because the Windows test venv never installs it. The JSON-identical replay above covers that difference.
+- **Startup time:** measured readiness was 8–12 s. The README says 10–30 s to allow for slower hosts.
+- **Local development:** the non-Docker command is carried over from `docs/m3-api.md`. M4-T05 did not re-run it in a fresh venv.
+
+## Automated guards
+
+`tests/test_m4_docker.py` checks the packaging files without running Docker:
+
+- **Dockerfile:** base tag, environment, binding, healthcheck, non-root user, no network fetches at runtime.
+- **Compose:** port, environment, healthcheck start period of at least 45 s, read-only, no `.env` or volumes.
+- **`.dockerignore`:** evaluated against `git ls-files`. Every tracked file under `app/` and `data/` is included, including vendor, map context and every data input. `work/`, `.git`, `tests/`, `docs/` and caches are excluded.
+- **Constraints:** `constraints.txt` agrees with the `pyproject.toml` pins.
+- **README:** the four endpoint examples are present, and the S5 and S2B bodies are exactly the preset requests.

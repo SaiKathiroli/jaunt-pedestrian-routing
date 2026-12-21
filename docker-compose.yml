@@ -1,0 +1,21 @@
+# docker compose up --build, then open http://localhost:8000
+name: jaunt
+
+services:
+  jaunt:
+    build: .
+    image: jaunt-pedestrian-routing:local
+    ports:
+      - "8000:8000"
+    environment:
+      JAUNT_DATA_DIR: /app/data
+    # Everything the service reads is in the image; it writes nothing.
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2).status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      start_period: 90s
+      retries: 12

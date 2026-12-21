@@ -1,0 +1,8 @@
+# Allow-list: the image needs only the package metadata, the app (with app/static) and the pinned data.
+*
+!pyproject.toml
+!constraints.txt
+!app/
+!data/
+**/__pycache__
+**/*.pyc

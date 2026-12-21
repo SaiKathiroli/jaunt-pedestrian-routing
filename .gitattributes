@@ -6,3 +6,8 @@ data/*.json text eol=lf
 app/static/vendor/** -text
 # Generated map context is compared byte for byte with its generator.
 app/static/map-context/*.geojson text eol=lf
+# Container build files are read by Linux tools.
+Dockerfile text eol=lf
+docker-compose.yml text eol=lf
+.dockerignore text eol=lf
+constraints.txt text eol=lf
