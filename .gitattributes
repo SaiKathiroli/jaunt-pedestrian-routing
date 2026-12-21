@@ -2,3 +2,5 @@
 data/*.osm -text
 # JSON provenance includes byte hashes of the audits, fixtures, and terrain evidence.
 data/*.json text eol=lf
+# Vendored frontend libraries keep their upstream bytes (hashes in VERSIONS.json).
+app/static/vendor/** -text

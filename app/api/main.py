@@ -1,16 +1,21 @@
-"""FastAPI service for the T08 contract: route, compare, scenarios and health under `/api`.
+"""FastAPI service for the T08 contract under `/api`, plus the offline M4 interface at `GET /`.
 
-Run with `uvicorn app.api.main:app`. Graphs and assets load once in the lifespan hook. `GET /` is
-left free for the M4 interface.
+Run with `uvicorn app.api.main:app`. The served app loads graphs and assets once on a background
+thread, so the server answers at once: `/api/health` reports 503 `unchecked` while loading and
+200 `ready` afterwards (architecture §4.4). Static assets live under `/static`; every other unknown
+path keeps the JSON error envelope.
 """
 
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 import os
 from pathlib import Path
+import threading
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.errors import (
@@ -20,16 +25,33 @@ from app.api.service import handle_compare, handle_route, supplied_fields
 from app.api.state import DEFAULT_DATA_DIR, AppState, load_app_state, unloaded_state
 from app.models import CompareRequest, RouteRequest, SiteId
 
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+NO_CACHE = {"Cache-Control": "no-cache"}
 
-def create_app(data_dir: Path | str | None = None, *, loader: Callable[[Path], AppState] = load_app_state) -> FastAPI:
+
+def create_app(
+    data_dir: Path | str | None = None, *, loader: Callable[[Path], AppState] = load_app_state,
+    load_in_background: bool = False,
+) -> FastAPI:
     directory = Path(data_dir or os.environ.get("JAUNT_DATA_DIR") or DEFAULT_DATA_DIR)
+
+    def load(app: FastAPI) -> None:
+        try:
+            app.state.jaunt = loader(directory)
+        except Exception as exc:  # noqa: BLE001 - readiness must report any startup failure
+            failed = unloaded_state(directory)
+            app.state.jaunt = AppState(failed.data_dir, "failed", failed.graphs, failed.contexts, None, (),
+                                       failure=type(exc).__name__)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.jaunt = loader(directory)
+        if load_in_background:
+            threading.Thread(target=load, args=(app,), name="jaunt-startup", daemon=True).start()
+        else:
+            load(app)
         yield
 
-    app = FastAPI(title="Jaunt elevation-aware pedestrian routing", version="0.3.0", lifespan=lifespan,
+    app = FastAPI(title="Jaunt elevation-aware pedestrian routing", version="0.4.0", lifespan=lifespan,
                   default_response_class=StrictJSONResponse, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.jaunt = unloaded_state(directory)
     app.add_exception_handler(ApiError, api_error_handler)
@@ -37,8 +59,21 @@ def create_app(data_dir: Path | str | None = None, *, loader: Callable[[Path], A
     app.add_exception_handler(StarletteHTTPException, http_error_handler)
     app.add_exception_handler(Exception, internal_error_handler)
 
+    @app.middleware("http")
+    async def no_cache_for_ui(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path == "/" or request.url.path.startswith("/static/"):
+            response.headers.update(NO_CACHE)
+        return response
+
     def state(request: Request) -> AppState:
         return request.app.state.jaunt
+
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html", media_type="text/html; charset=utf-8")
+
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
     @app.post("/api/route")
     def route(body: RouteRequest, request: Request) -> StrictJSONResponse:
@@ -73,4 +108,4 @@ def create_app(data_dir: Path | str | None = None, *, loader: Callable[[Path], A
     return app
 
 
-app = create_app()
+app = create_app(load_in_background=True)

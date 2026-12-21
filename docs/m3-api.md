@@ -1,6 +1,6 @@
 # M3 HTTP API
 
-`app/api` serves the [T08 contract](architecture.md#4-http-api-contract) with FastAPI. All routes live under `/api`, which leaves `GET /` free for the M4 interface. [App factory](../app/api/main.py) · [Startup state](../app/api/state.py) · [Serialization](../app/api/service.py) · [Errors](../app/api/errors.py)
+`app/api` serves the [T08 contract](architecture.md#4-http-api-contract) with FastAPI. All routes live under `/api`. Since M4-T01, `GET /` serves the offline interface and `/static` serves its local assets ([M4 frontend](m4-frontend.md)). [App factory](../app/api/main.py) · [Startup state](../app/api/state.py) · [Serialization](../app/api/service.py) · [Errors](../app/api/errors.py)
 
 ```
 pip install -e ".[dev]"
@@ -11,7 +11,7 @@ uvicorn app.api.main:app --host 127.0.0.1 --port 8000
 
 ## Startup and readiness
 
-The lifespan hook runs once and loads the following into a frozen `AppState`. Requests only read it.
+Startup runs once and loads the following into a frozen `AppState`. Requests only read it. Uvicorn finishes the lifespan hook before it accepts connections, so the served `app` loads on a background thread: the server answers at once with 503 `unchecked`, then switches to `ready` (about 15–25 s). `create_app()` keeps synchronous loading by default for tests.
 
 - both graphs, through `load_site_graph`, which verifies each OSM extract against `manifest.json`;
 - the elevation contexts;
@@ -20,7 +20,7 @@ The lifespan hook runs once and loads the following into a frozen `AppState`. Re
 
 | Condition | `/api/health` | Route and compare |
 | --- | --- | --- |
-| Loading (lifespan not finished) | 503, `not_ready`, `unchecked`, null site values | 503 `graph_unavailable` |
+| Loading (startup thread still running) | 503, `not_ready`, `unchecked`, null site values | 503 `graph_unavailable` |
 | Manifest or graph failure | 503, `not_ready`, `failed` | 503 `graph_unavailable`, with the manifest status in `details` |
 | Ready | 200, `ready`, `verified` | Served |
 

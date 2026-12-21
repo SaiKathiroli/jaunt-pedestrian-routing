@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaunt — Elevation-Aware Pedestrian Routing Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13h4l3-6h3l2-4h2' fill='none' stroke='%231d4ed8' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the routing workspace</a>
+
+  <header id="app-header" class="app-header">
+    <div class="title-block">
+      <h1>Jaunt — Elevation-Aware Pedestrian Routing Lab</h1>
+      <p class="subtitle">High Line and Brooklyn Bridge, computed offline from pinned OSM, USGS and NOAA data.</p>
+    </div>
+    <div class="header-status">
+      <p id="readiness-pill" class="pill pill-initializing" role="status" aria-live="polite">
+        <span class="pill-symbol" aria-hidden="true">◌</span>
+        <span id="readiness-text">Initializing…</span>
+      </p>
+      <button id="retry-button" type="button" class="button" hidden>Retry connection</button>
+      <button id="diagnostics-toggle" type="button" class="button button-quiet" aria-controls="diagnostics" aria-expanded="false">Show diagnostics</button>
+    </div>
+  </header>
+
+  <section id="error-panel" class="error-panel" role="alert" aria-live="assertive" hidden>
+    <h2 id="error-title">Service unavailable</h2>
+    <p id="error-message"></p>
+    <pre id="error-details" class="error-details" hidden></pre>
+    <button id="error-retry" type="button" class="button">Retry connection</button>
+  </section>
+
+  <nav id="scenario-selector" class="scenario-selector" aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">Scenario</h2>
+    <div class="scenario-controls">
+      <label for="scenario-select">Preset</label>
+      <select id="scenario-select" disabled>
+        <option value="">Waiting for backend readiness…</option>
+      </select>
+      <button id="run-button" type="button" class="button button-primary" disabled>Run</button>
+      <span id="run-status" class="run-status" aria-live="polite"></span>
+    </div>
+  </nav>
+
+  <main id="workspace" class="workspace">
+    <section id="comparison-context" class="panel context-panel" aria-labelledby="context-heading">
+      <h2 id="context-heading">Comparison context</h2>
+      <div id="context-body" class="placeholder">Select a scenario to see what it tests.</div>
+    </section>
+
+    <section id="map-area" class="panel map-panel" aria-labelledby="map-heading">
+      <h2 id="map-heading">Map</h2>
+      <div id="map" class="map-canvas" role="region" aria-label="Route map">
+        <p class="placeholder map-waiting">The route map appears here after a scenario runs.</p>
+      </div>
+      <p id="map-attribution" class="attribution">Map context © OpenStreetMap contributors. No remote tiles are used.</p>
+    </section>
+
+    <aside id="segment-legend" class="panel legend-panel" aria-labelledby="legend-heading">
+      <h2 id="legend-heading">Segment legend</h2>
+      <div id="legend-body" class="placeholder">Segment classes for the active model appear here.</div>
+    </aside>
+
+    <section id="route-summaries" class="panel summaries-panel" aria-labelledby="summaries-heading">
+      <h2 id="summaries-heading">Route summaries</h2>
+      <div id="summaries-body" class="placeholder">Run a scenario to see distance, cost, profile coverage and transitions.</div>
+    </section>
+
+    <section id="comparison-findings" class="panel findings-panel" aria-labelledby="findings-heading" hidden>
+      <h2 id="findings-heading">Comparison findings</h2>
+      <div id="findings-body" class="placeholder">Differences between the two arms appear here.</div>
+    </section>
+
+    <section id="elevation-profiles" class="panel profile-panel" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Elevation profiles <span class="datum-badge">NAVD88 metres</span></h2>
+      <div class="chart-frame"><canvas id="profile-chart" aria-label="Elevation profile chart" role="img"></canvas></div>
+      <p id="profile-gaps" class="placeholder">Gaps in the line are unknown heights, shown as breaks rather than guesses.</p>
+    </section>
+
+    <section id="navigation-instructions" class="panel cues-panel" aria-labelledby="cues-heading">
+      <h2 id="cues-heading">Navigation instructions</h2>
+      <ol id="cue-list" class="cue-list"></ol>
+      <p id="cues-placeholder" class="placeholder">Ordered instructions appear here after a scenario runs.</p>
+    </section>
+  </main>
+
+  <section id="diagnostics" class="panel diagnostics-panel" aria-labelledby="diagnostics-heading" hidden>
+    <h2 id="diagnostics-heading">Details, diagnostics and provenance</h2>
+    <dl class="diagnostics-summary">
+      <dt>Service</dt><dd id="diag-status">Loading…</dd>
+      <dt>Manifest</dt><dd id="diag-manifest">Loading…</dd>
+      <dt>Last health check</dt><dd id="diag-checked">—</dd>
+    </dl>
+    <table class="site-table">
+      <caption>Loaded site graphs</caption>
+      <thead>
+        <tr><th scope="col">Site</th><th scope="col">Graph version</th><th scope="col">Nodes</th><th scope="col">Directed edges</th><th scope="col">Elevation assets</th></tr>
+      </thead>
+      <tbody id="diag-sites">
+        <tr><td colspan="5">Loading…</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Elevation assets describe what is loaded for a site. Whether a route's profile is complete is reported per route.</p>
+    <button id="refresh-health" type="button" class="button button-quiet">Refresh health</button>
+  </section>
+
+  <footer id="app-footer" class="app-footer">
+    <p>Data: © OpenStreetMap contributors (ODbL) · USGS 3DEP 1 m DEM, project NY_CMPG_2013 · NOAA 2017 NYC topobathy lidar, class 17 deck returns.</p>
+    <p>Libraries bundled locally: <a href="/static/vendor/leaflet/LICENSE">Leaflet 1.9.4 (BSD-2-Clause)</a> · <a href="/static/vendor/chartjs/LICENSE.md">Chart.js 4.4.9 (MIT)</a> · <a href="/static/vendor/VERSIONS.json">pinned versions and hashes</a>.</p>
+  </footer>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/vendor/chartjs/chart.umd.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
