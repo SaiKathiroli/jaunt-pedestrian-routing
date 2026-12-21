@@ -98,8 +98,15 @@
 
     <section id="elevation-profiles" class="panel profile-panel" aria-labelledby="profile-heading">
       <h2 id="profile-heading">Elevation profiles <span class="datum-badge">NAVD88 metres</span></h2>
-      <div class="chart-frame"><canvas id="profile-chart" aria-label="Elevation profile chart" role="img"></canvas></div>
+      <p id="profile-note" class="map-note" hidden></p>
+      <div id="profile-charts" class="profile-charts"></div>
       <p id="profile-gaps" class="placeholder">Gaps in the line are unknown heights, shown as breaks rather than guesses.</p>
+    </section>
+
+    <section id="segment-inspection" class="panel segments-panel" aria-labelledby="segments-heading">
+      <h2 id="segments-heading">Segment inspection</h2>
+      <p class="note">Select a row, a map segment or a point on the chart: all three views follow the same segment. Press Escape to clear.</p>
+      <div id="segment-lists" class="segment-lists"><p class="placeholder">Segments of the computed route appear here.</p></div>
     </section>
 
     <section id="navigation-instructions" class="panel cues-panel" aria-labelledby="cues-heading">
@@ -136,7 +143,11 @@
 
   <script src="/static/vendor/leaflet/leaflet.js"></script>
   <script src="/static/vendor/chartjs/chart.umd.js"></script>
+  <script src="/static/jaunt-core.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/map.js"></script>
+  <script src="/static/elevation.js"></script>
+  <script src="/static/segments.js"></script>
+  <script src="/static/summaries.js"></script>
 </body>
 </html>

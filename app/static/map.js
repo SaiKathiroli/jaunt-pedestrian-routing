@@ -14,16 +14,7 @@
   var FIT = { padding: [32, 32], maxZoom: 18 };
   var ATTRIBUTION = "© OpenStreetMap contributors (pinned offline extracts) · Elevation: USGS 3DEP 1 m DEM " +
     "(NY_CMPG_2013) and NOAA 2017 NYC lidar (class 17)";
-  var SEMANTIC_STYLE = {
-    "street": { color: "#4b5563", dashArray: null },
-    "underpass": { color: "#7c3aed", dashArray: "6 5" },
-    "stairs": { color: "#dc2626", dashArray: "2 6" },
-    "ramp": { color: "#c2410c", dashArray: "10 4" },
-    "elevator": { color: "#be185d", dashArray: null },
-    "elevated-path": { color: "#047857", dashArray: null },
-    "bridge": { color: "#1d4ed8", dashArray: null }
-  };
-  var RAW_STYLE = { color: "#334155", dashArray: null };
+  var Core = window.JauntCore;
   var CONTEXT_STYLE = {
     road_major: { color: "#9aa5b1", weight: 2.5, opacity: 0.9 },
     road_minor: { color: "#c4ccd4", weight: 1.5, opacity: 0.9 },
@@ -144,11 +135,11 @@
     }).join("") + "</table>";
   }
 
-  function styleFor(props, semantic, variant) {
-    var base = semantic ? (SEMANTIC_STYLE[props.segment_class] || RAW_STYLE) : RAW_STYLE;
-    if (variant === "casing") { return { color: base.color, weight: 10, opacity: 0.35, dashArray: null, lineCap: "round" }; }
+  function styleFor(props, model, variant) {
+    var base = Core.segmentStyle(props.segment_class, model);
+    if (variant === "casing") { return { color: base.color, weight: 11, opacity: 0.35, dashArray: null, lineCap: "round" }; }
     if (variant === "inner") { return { color: "#111827", weight: 3, opacity: 0.95, dashArray: "8 6" }; }
-    return { color: base.color, weight: 5, opacity: 0.9, dashArray: base.dashArray, lineCap: "round" };
+    return { color: base.color, weight: base.weight, opacity: 0.9, dashArray: base.dash, lineCap: "round" };
   }
 
   function liftIcon() {
@@ -163,10 +154,10 @@
 
   function drawArm(key, armKey, armLabel, route, request, variant) {
     var pane = panes[key];
-    var semantic = route.summary && route.summary.classification_model === "semantic";
+    var model = route.summary && route.summary.classification_model;
     var registry = state.segmentLayers[armKey] = state.segmentLayers[armKey] || {};
     var layer = L.geoJSON(route.geometry, {
-      style: function (feature) { return styleFor(feature.properties, semantic, variant); },
+      style: function (feature) { return styleFor(feature.properties, model, variant); },
       pointToLayer: function (feature, latlng) {
         return L.marker(latlng, { icon: liftIcon(), zIndexOffset: 1000, title: "Point lift, segment " + feature.properties.segment_index,
           alt: "Point lift" });
@@ -174,6 +165,9 @@
       onEachFeature: function (feature, featureLayer) {
         featureLayer.bindPopup(segmentPopup(feature.properties, armLabel));
         if (variant !== "casing") { registry[feature.properties.segment_index] = featureLayer; }
+        featureLayer.on("click", function () {
+          if (Jaunt.selectSegment) { Jaunt.selectSegment(armKey, feature.properties.segment_index, { source: "map" }); }
+        });
       }
     });
     pane.route.addLayer(layer);
@@ -342,7 +336,7 @@
 
   // ---------------------------------------------------------------- hooks for later tasks
 
-  function highlightSegment(armKey, segmentIndex) {
+  function highlightSegment(armKey, segmentIndex, options) {
     clearSegmentHighlight();
     var layer = state.segmentLayers[armKey] && state.segmentLayers[armKey][segmentIndex];
     if (!layer) { return false; }
@@ -353,7 +347,7 @@
     } else {
       state.highlight = { layer: layer, style: null };
     }
-    layer.openPopup();
+    if (!options || options.popup !== false) { layer.openPopup(); }
     return true;
   }
 
