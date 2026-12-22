@@ -36,7 +36,7 @@ The submission revision is the commit that adds this report. Its own hash is not
 - the M4 screenshots, last changed in `f893b8a`;
 - the M5 screenshots, last changed in `0352abc`.
 
-## 3. Outstanding source checks
+## 3. Outstanding source checks 
 
 Recorded in [the bridge follow-up](m5-elevation-followup.md) and [remaining limitations](remaining-limitations.md):
 
